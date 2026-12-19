@@ -240,6 +240,8 @@ pub struct Part {
     pub collision: &'static str,
     /// Mesh volume divided by bounding-box volume (0 when open or degenerate).
     pub fill_ratio: f64,
+    /// Names starting with `decor` are scenery: the Luau script turns off collision and queries.
+    pub decor: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -591,7 +593,8 @@ fn finish_part(
         0.0
     };
     let primitive = detect_block(&data, size);
-    let collision = if primitive.is_some() || fill_ratio >= 0.85 {
+    let name_is_decor = name.starts_with("decor");
+    let collision = if name_is_decor || primitive.is_some() || fill_ratio >= 0.85 {
         "Box"
     } else if data.tris() <= 1500 && is_convex(&data) {
         "Hull"
@@ -613,6 +616,7 @@ fn finish_part(
         primitive,
         collision,
         fill_ratio,
+        decor: name_is_decor,
         mesh: data,
     }
 }

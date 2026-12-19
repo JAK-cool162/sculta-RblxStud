@@ -227,7 +227,7 @@ pub fn manifest(prepared: &Prepared, label: &str, files: &[WrittenFile]) -> Valu
     })
 }
 
-const LUAU_CHAR_BUDGET: usize = 180_000;
+const LUAU_CHAR_BUDGET: usize = 100_000;
 
 /// A Luau script that rebuilds the whole assembly in Studio (paste into the command bar or run
 /// as a plugin). Exact boxes become plain `Part`s. Other parts are cloned from a MeshPart you
@@ -284,7 +284,7 @@ pub fn luau_script(prepared: &Prepared, model_name: &str) -> String {
         let rgb = |x: f32| (x.clamp(0.0, 1.0) * 255.0).round() as u32;
         let _ = writeln!(
             s,
-            "\t{{ name = \"{}\", kind = \"{}\", size = {{{},{},{}}}, pos = {{{},{},{}}}, pivot = {{{},{},{}}}, color = {{{},{},{}}}, material = \"{}\", transparency = {}, collision = \"{}\" }},",
+            "\t{{ name = \"{}\", kind = \"{}\", size = {{{},{},{}}}, pos = {{{},{},{}}}, pivot = {{{},{},{}}}, color = {{{},{},{}}}, material = \"{}\", transparency = {}, collision = \"{}\", decor = {} }},",
             p.name,
             p.primitive.unwrap_or("Mesh"),
             num(p.size[0]), num(p.size[1]), num(p.size[2]),
@@ -294,6 +294,7 @@ pub fn luau_script(prepared: &Prepared, model_name: &str) -> String {
             p.material.roblox_material,
             num(p.material.transparency as f64),
             p.collision,
+            p.decor,
         );
     }
     let _ = writeln!(s, "}}\n");
@@ -343,6 +344,11 @@ for _, d in ipairs(PARTS) do
 	part.Material = Enum.Material[d.material]
 	part.Transparency = d.transparency
 	part.PivotOffset = CFrame.new(d.pivot[1], d.pivot[2], d.pivot[3])
+	if d.decor then
+		part.CanCollide = false -- scenery: no physics cost
+		part.CanQuery = false
+		part.CanTouch = false
+	end
 	part.Parent = model
 end
 

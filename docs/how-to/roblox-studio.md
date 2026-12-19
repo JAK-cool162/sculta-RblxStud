@@ -30,6 +30,13 @@ sculta-roblox build tower.sculta --out-dir out --format all
 - `<name>.luau`: assembly script. Sets `Size`, `Position`, `Color`, `Material`, `PivotOffset` and `CollisionFidelity` on every part. Setting `Size` explicitly means the importer's unit assumption cannot mis-scale a mesh.
 - `preview.png`: quad view of the *prepared* geometry with an ≈5.2-stud avatar for scale (`--view`, `--size`, `--no-ref`). For close-ups use a free camera: `--eye X,Y,Z --look X,Y,Z --fov 60` (Roblox studs, Y-up).
 
+## Scenery meshes (`decor_*`)
+
+A part whose name starts with `decor` is scenery: its collision hint is `Box` and the Luau script sets
+`CanCollide`, `CanQuery` and `CanTouch` to false. Merge repetitive small detail (windows, lamps, trees,
+road markings) per material into one `decor_*` mesh instead of hundreds of parts. A script list is limited
+to 512 items, so chunk big groups. See `examples/roblox/gen_city.py` for a worked example.
+
 ## Getting meshes into Studio
 
 1. Import the `.obj`/`.glb` files with Studio's 3D Importer into a Folder named `SCULTA_IMPORTS`
