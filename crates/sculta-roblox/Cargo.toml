@@ -1,0 +1,18 @@
+[package]
+name = "sculta-roblox"
+version = "0.1.0"
+edition = "2021"
+rust-version.workspace = true
+license = "GPL-3.0-or-later"
+description = "Opt-in Roblox export for Sculta: Y-up stud-scaled meshes as a Luau data module and a Studio-importable .obj"
+
+[[bin]]
+name = "sculta-roblox"
+path = "src/main.rs"
+
+[dependencies]
+sculta-core = { path = "../sculta-core" }
+sculta-lang = { path = "../sculta-lang" }
+
+[lints]
+workspace = true

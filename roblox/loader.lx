@@ -1,0 +1,106 @@
+// Builds Roblox MeshParts from the Luau data module written by `sculta-roblox --luau`.
+//
+// Compile together with the Roblox starter bindings:
+//   luax build lib/roblox.lx roblox/loader.lx --lib -o SculptLoader.luau
+// then, in Studio (a plugin or a Script with EditableMesh access):
+//   local Loader = require(script.SculptLoader)
+//   Loader.build_model(require(script.Model), workspace)
+//
+// UNTESTED against real Roblox: only run against a fake host. The EditableMesh API
+// calls below (CreateEditableMesh, AddVertex, AddTriangle, CreateMeshPartAsync) are
+// from memory; check them against the current Roblox docs before relying on this.
+
+extern type ModelData;
+extern type PartData;
+extern type EditableMesh;
+extern type MeshPart;
+
+impl ModelData {
+    #[lua = "#$0.parts"]
+    extern fn part_count(&self) -> int;
+    #[lua = "$0.parts[$1 + 1]"]
+    extern fn part(&self, i: int) -> PartData;
+}
+
+impl PartData {
+    #[lua = "$0.name"]
+    extern fn name(&self) -> str;
+    #[lua = "$0.color[$1 + 1]"]
+    extern fn color(&self, channel: int) -> float;
+    #[lua = "$0.alpha"]
+    extern fn alpha(&self) -> float;
+    #[lua = "$0.metallic"]
+    extern fn metallic(&self) -> float;
+    #[lua = "#$0.vertices // 3"]
+    extern fn vertex_count(&self) -> int;
+    #[lua = "$0.vertices[$1 * 3 + $2 + 1]"]
+    extern fn coord(&self, vertex: int, axis: int) -> float;
+    #[lua = "#$0.triangles // 3"]
+    extern fn triangle_count(&self) -> int;
+    // Data indices are 1-based; this returns the 0-based vertex number.
+    #[lua = "$0.triangles[$1 * 3 + $2 + 1] - 1"]
+    extern fn corner(&self, triangle: int, corner: int) -> int;
+}
+
+impl EditableMesh {
+    #[lua = "game:GetService(\"AssetService\"):CreateEditableMesh()"]
+    extern fn new() -> EditableMesh;
+    #[lua = "$0:AddVertex(Vector3.new($1, $2, $3))"]
+    extern fn add_vertex(&self, x: float, y: float, z: float) -> int;
+    #[lua = "$0:AddTriangle($1, $2, $3)"]
+    extern fn add_triangle(&self, a: int, b: int, c: int) -> int;
+    #[lua = "game:GetService(\"AssetService\"):CreateMeshPartAsync(Content.fromObject($0))"]
+    extern fn into_mesh_part(&self) -> MeshPart;
+}
+
+impl MeshPart {
+    #[lua = "$0.Name = $1"]
+    extern fn set_name(&mut self, name: str);
+    #[lua = "$0.Color = Color3.new($1, $2, $3)"]
+    extern fn set_color(&mut self, r: float, g: float, b: float);
+    #[lua = "$0.Transparency = $1"]
+    extern fn set_transparency(&mut self, t: float);
+    #[lua = "$0.Anchored = true"]
+    extern fn anchor(&mut self);
+    #[lua = "$0.Material = Enum.Material.Metal"]
+    extern fn set_metal(&mut self);
+    #[lua = "$0.Material = Enum.Material.SmoothPlastic"]
+    extern fn set_plastic(&mut self);
+    #[lua = "$0.Parent = $1"]
+    extern fn set_parent(&mut self, parent: Instance);
+}
+
+fn build_part(p: &PartData) -> MeshPart {
+    let mesh = EditableMesh::new();
+    // Data vertex i (0-based) -> the id Roblox gave it.
+    let mut ids: Vec<int> = Vec::new();
+    for i in 0..p.vertex_count() {
+        ids.push(mesh.add_vertex(p.coord(i, 0), p.coord(i, 1), p.coord(i, 2)));
+    }
+    for t in 0..p.triangle_count() {
+        mesh.add_triangle(ids[p.corner(t, 0)], ids[p.corner(t, 1)], ids[p.corner(t, 2)]);
+    }
+    let mut part = mesh.into_mesh_part();
+    part.set_name(p.name());
+    part.set_color(p.color(0), p.color(1), p.color(2));
+    part.set_transparency(1.0 - p.alpha());
+    if p.metallic() > 0.5 {
+        part.set_metal();
+    } else {
+        part.set_plastic();
+    }
+    part.anchor();
+    part
+}
+
+// Creates a Model under `parent` holding one MeshPart per mesh. Returns the Model.
+pub fn build_model(data: &ModelData, parent: &Instance) -> Instance {
+    let mut model = Instance::new("Model".to_string());
+    model.set_name("SculptModel".to_string());
+    for i in 0..data.part_count() {
+        let mut part = build_part(&data.part(i));
+        part.set_parent(model);
+    }
+    model.set_parent(*parent);
+    model
+}
