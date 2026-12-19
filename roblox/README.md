@@ -70,3 +70,18 @@ Ready-made outputs are in `roblox/examples/out/` (`buggy.obj`, `Buggy.luau`, pre
 (watertight, no non-manifold edges); the lint's `PART_INTERSECTION` warnings are deliberate overlaps between the
 body, glass, pillars and wheels. `roblox/tests/run.sh` loads it through the LuaX loader against the fake host.
 Its look in Roblox (lighting, `Metal` material, translucent glass) has not been checked.
+
+## Example: furnished cottage
+
+`roblox/examples/house.sculta`: an 8 × 6 m single-storey cottage (about 32 × 17 × 26 studs with the roof) with a hollow
+shell, wall openings cut for the door and six windows, an open front door, gable roof and chimney, and three furnished rooms:
+
+- living room and kitchen: sofa, rug, coffee table, bookshelf, counter with sink, fridge, dining table and four chairs;
+- bedroom: bed with pillows and blanket, wardrobe, nightstand and lamp;
+- bathroom: tub, toilet, vanity with basin and mirror, tiled floor.
+
+75 meshes, 3,000 triangles in total. The roof and chimney are separate meshes, so in Studio you can delete the `roof` mesh
+for a cutaway view. `house_cutaway.sculta` is the same script with them removed. Outputs and previews are in
+`roblox/examples/out/` (`house.obj`, `House.luau`, `house_exterior.png`, `house_cutaway.png`, `house_plan.png`).
+All parts are watertight in Sculta; the loader test runs it against the fake host. Not checked in real Roblox.
+Interior walls share the exterior colour, and there is no ceiling other than the roof underside.

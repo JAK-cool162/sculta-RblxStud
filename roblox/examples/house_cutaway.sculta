@@ -1,0 +1,106 @@
+# Small cottage with a furnished interior. Metres, Z-up. Front door faces -y.
+# Footprint 8 x 6 m, walls 2.7 m high, 0.2 m thick; inner faces at x=+-3.8, y=+-2.8.
+# Rooms: living/kitchen (front), bathroom (back-left), bedroom (back-right).
+t = 0.2
+H = 2.7
+
+
+# ---------- Shell ----------
+slab = box(8.6, 6.6, 0.3, at=(0, 0, -0.15)) | mat("concrete", color=(0.55, 0.55, 0.52), metallic=0, roughness=0.7)
+floor_wood = box(7.6, 5.6, 0.03, at=(0, 0, 0.015)) | cut(box(2.4, 2.4, 0.2), at=(-2.55, 1.6, 0.0)) | mat("oak", color=(0.62, 0.45, 0.28), metallic=0, roughness=0.55)
+floor_tile = box(2.4, 2.4, 0.03, at=(-2.55, 1.6, 0.015)) | mat("tile", color=(0.82, 0.86, 0.9), metallic=0.1, roughness=0.3)
+
+walls = box(8, 6, H, at=(0, 0, H/2))
+  | cut(box(8-2*t, 6-2*t, H+1, at=(0, 0, H/2)))
+  | cut(box(1.0, 1.0, 2.1), at=(0, -3.0, 1.05))
+  | cut(box(1.2, 1.0, 1.2), at=[(-2.4, -3.0, 1.5), (2.4, -3.0, 1.5)])
+  | cut(box(1.0, 1.2, 1.2), at=[(4.0, -1.4, 1.5), (-4.0, -0.6, 1.5)])
+  | cut(box(1.4, 1.0, 1.2), at=(1.6, 3.0, 1.5))
+  | cut(box(0.7, 1.0, 0.6), at=(-2.6, 3.0, 1.7))
+  | mat("plaster", color=(0.93, 0.9, 0.82), metallic=0, roughness=0.9)
+
+partitions = [
+    box(7.6, 0.15, H, at=(0, 0.4, H/2)) | cut(box(0.9, 0.5, 2.1), at=[(-1.9, 0.4, 1.05), (0.0, 0.4, 1.05)]),
+    box(0.15, 2.4, H, at=(-1.2, 1.6, H/2))
+  ] | mat("partition", color=(0.86, 0.84, 0.78), metallic=0, roughness=0.9)
+
+# Roof is its own part so it can be deleted for a cutaway view.
+roof = loft([
+    (H,   [(-4.5,-3.5),(4.5,-3.5),(4.5,3.5),(-4.5,3.5)]),
+    (H+1.7, [(-4.5,-0.05),(4.5,-0.05),(4.5,0.05),(-4.5,0.05)])
+  ]) | mat("roof_tile", color=(0.45, 0.2, 0.15), metallic=0, roughness=0.8)
+chimney = box(0.6, 0.6, 1.8, at=(-2.8, 1.6, 3.6)) | mat("brick", color=(0.55, 0.3, 0.25), metallic=0, roughness=0.9)
+
+# Door (open ~70 degrees), step, and window glass
+door = box(0.9, 0.05, 2.05, at=(0.45, 0, 1.025)) | rot(0, 0, -70) | move(-0.45, -3.0, 0) | mat("door", color=(0.3, 0.18, 0.1), metallic=0, roughness=0.6)
+step = box(1.6, 0.6, 0.15, at=(0, -3.3, 0.075)) | mat("concrete", color=(0.55, 0.55, 0.52), metallic=0, roughness=0.7)
+_gf = box(1.2, 0.04, 1.2) | mat("glass", color=(0.6, 0.8, 0.9), metallic=0.1, roughness=0.05, alpha=0.35)
+_gs = box(0.04, 1.2, 1.2) | mat("glass", color=(0.6, 0.8, 0.9), metallic=0.1, roughness=0.05, alpha=0.35)
+glass_front = inst(_gf, at=[(-2.4, -3.0, 1.5), (2.4, -3.0, 1.5), (1.6, 3.0, 1.5)])
+glass_side = inst(_gs, at=[(4.0, -1.4, 1.5), (-4.0, -0.6, 1.5)])
+_sill = box(1.4, 0.3, 0.06) | mat("concrete", color=(0.55, 0.55, 0.52), metallic=0, roughness=0.7)
+sills = inst(_sill, at=[(-2.4, -3.1, 0.87), (2.4, -3.1, 0.87)])
+
+# ---------- Living room / kitchen ----------
+rug = box(2.6, 1.8, 0.02, at=(-2.0, -1.4, 0.04)) | mat("rug", color=(0.2, 0.3, 0.5), metallic=0, roughness=0.95)
+sofa_base = box(2.0, 0.9, 0.42, at=(-2.0, -0.2, 0.21)) | bevel(vertical, 0.05, segs=2) | mat("fabric", color=(0.35, 0.38, 0.42), metallic=0, roughness=0.95)
+sofa_back = box(2.0, 0.22, 0.5, at=(-2.0, 0.17, 0.67)) | bevel(all, 0.04, segs=2) | mat("fabric", color=(0.35, 0.38, 0.42), metallic=0, roughness=0.95)
+_arm = box(0.2, 0.9, 0.3) | bevel(all, 0.04, segs=2) | mat("fabric", color=(0.35, 0.38, 0.42), metallic=0, roughness=0.95)
+sofa_arms = inst(_arm, at=[(-3.0, -0.2, 0.55), (-1.0, -0.2, 0.55)])
+coffee_top = box(1.0, 0.55, 0.05, at=(-2.0, -1.4, 0.4)) | mat("walnut", color=(0.35, 0.22, 0.13), metallic=0, roughness=0.5)
+_leg = box(0.05, 0.05, 0.38) | mat("walnut", color=(0.35, 0.22, 0.13), metallic=0, roughness=0.5)
+coffee_legs = inst(_leg, at=[(-2.45,-1.6,0.19),(-1.55,-1.6,0.19),(-2.45,-1.2,0.19),(-1.55,-1.2,0.19)])
+
+bookshelf = box(0.35, 1.2, 1.9, at=(-3.62, -2.2, 0.95))
+  | cut(box(0.4, 1.05, 0.28), at=[(-3.5, -2.2, 0.3), (-3.5, -2.2, 0.7), (-3.5, -2.2, 1.1), (-3.5, -2.2, 1.5)])
+  | mat("walnut", color=(0.35, 0.22, 0.13), metallic=0, roughness=0.5)
+_book = box(0.2, 0.9, 0.22) | mat("book", color=(0.6, 0.15, 0.15), metallic=0, roughness=0.8)
+books = inst(_book, at=[(-3.55, -2.2, 0.15), (-3.55, -2.2, 0.55), (-3.55, -2.2, 1.35)])
+
+counter = box(0.65, 2.0, 0.9, at=(3.47, -1.7, 0.45))
+  | cut(box(0.45, 0.6, 0.2), at=(3.47, -1.7, 0.88))
+  | mat("counter", color=(0.9, 0.9, 0.88), metallic=0, roughness=0.4)
+counter_top = box(0.7, 2.0, 0.04, at=(3.47, -1.7, 0.92)) | cut(box(0.45, 0.6, 0.2), at=(3.47, -1.7, 0.92)) | mat("steel", color=(0.7, 0.72, 0.75), metallic=1, roughness=0.3)
+fridge = box(0.7, 0.7, 1.8, at=(3.45, -0.05, 0.9)) | bevel(vertical, 0.04, segs=2) | mat("fridge", color=(0.85, 0.87, 0.9), metallic=0.6, roughness=0.3)
+fridge_handle = box(0.03, 0.04, 0.5, at=(3.08, 0.2, 1.1)) | mat("steel", color=(0.7, 0.72, 0.75), metallic=1, roughness=0.3)
+
+dining_top = box(1.3, 0.85, 0.05, at=(1.5, -1.5, 0.75)) | bevel(vertical, 0.03, segs=2) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+_tleg = box(0.07, 0.07, 0.73) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+dining_legs = inst(_tleg, at=[(0.92,-1.85,0.365),(2.08,-1.85,0.365),(0.92,-1.15,0.365),(2.08,-1.15,0.365)])
+_seat = box(0.42, 0.42, 0.05) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+_chback = box(0.42, 0.05, 0.45) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+_chleg = box(0.04, 0.04, 0.45) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+chair_seats = inst(_seat, at=[(1.1,-0.7,0.45),(1.9,-0.7,0.45),(1.1,-2.3,0.45),(1.9,-2.3,0.45)])
+chair_backs = inst(_chback, at=[(1.1,-0.5,0.7),(1.9,-0.5,0.7),(1.1,-2.5,0.7),(1.9,-2.5,0.7)])
+chair_legs = inst(_chleg, at=[(0.93,-0.53,0.22),(1.27,-0.53,0.22),(1.73,-0.53,0.22),(2.07,-0.53,0.22),
+                              (0.93,-2.47,0.22),(1.27,-2.47,0.22),(1.73,-2.47,0.22),(2.07,-2.47,0.22)])
+
+# ---------- Bedroom ----------
+bed_frame = box(2.1, 1.6, 0.3, at=(2.7, 1.65, 0.15)) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+mattress = box(2.0, 1.5, 0.2, at=(2.7, 1.65, 0.4)) | bevel(all, 0.04, segs=2) | mat("sheet", color=(0.92, 0.92, 0.95), metallic=0, roughness=0.9)
+blanket = box(1.3, 1.54, 0.08, at=(2.35, 1.65, 0.54)) | bevel(vertical, 0.03, segs=2) | mat("blanket", color=(0.2, 0.45, 0.4), metallic=0, roughness=0.95)
+_pillow = box(0.35, 0.55, 0.1) | bevel(all, 0.04, segs=2) | mat("sheet", color=(0.92, 0.92, 0.95), metallic=0, roughness=0.9)
+pillows = inst(_pillow, at=[(3.5, 1.3, 0.55), (3.5, 2.0, 0.55)])
+headboard = box(0.1, 1.7, 0.8, at=(3.72, 1.65, 0.6)) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+wardrobe = box(1.2, 0.55, 2.0, at=(-0.5, 2.5, 1.0))
+  | mat("wardrobe", color=(0.55, 0.4, 0.28), metallic=0, roughness=0.6)
+nightstand = box(0.4, 0.4, 0.5, at=(1.45, 2.55, 0.25)) | mat("pine", color=(0.75, 0.6, 0.4), metallic=0, roughness=0.6)
+lamp_base = cyl(0.07, 0.25, at=(1.45, 2.55, 0.625)) | mat("lamp_base", color=(0.2, 0.2, 0.2), metallic=0.5, roughness=0.4)
+lamp_shade = cone(0.15, 0.1, 0.18, at=(1.45, 2.55, 0.84)) | mat("lamp_shade", color=(1.0, 0.92, 0.7), emissive=(1.0, 0.85, 0.5), alpha=0.9)
+
+# ---------- Bathroom ----------
+tub = box(0.8, 1.7, 0.55, at=(-3.38, 1.55, 0.275))
+  | cut(box(0.62, 1.5, 0.5), at=(-3.38, 1.55, 0.37))
+  | mat("porcelain", color=(0.95, 0.95, 0.97), metallic=0.1, roughness=0.2)
+toilet_tank = box(0.4, 0.18, 0.35, at=(-2.6, 2.7, 0.55)) | mat("porcelain", color=(0.95, 0.95, 0.97), metallic=0.1, roughness=0.2)
+toilet_bowl = cyl(0.18, 0.4, at=(-2.6, 2.45, 0.2)) | mat("porcelain", color=(0.95, 0.95, 0.97), metallic=0.1, roughness=0.2)
+vanity = box(0.65, 0.5, 0.8, at=(-1.8, 2.55, 0.4)) | mat("walnut", color=(0.35, 0.22, 0.13), metallic=0, roughness=0.5)
+basin = cyl(0.2, 0.05, at=(-1.8, 2.55, 0.83)) | mat("porcelain", color=(0.95, 0.95, 0.97), metallic=0.1, roughness=0.2)
+mirror = box(0.6, 0.03, 0.7, at=(-1.8, 2.76, 1.5)) | mat("mirror", color=(0.75, 0.85, 0.9), metallic=1, roughness=0.05)
+
+# ---------- Lights ----------
+_bulb = sphere(0.1, segs=12, rings=8) | mat("light", color=(1.0, 0.95, 0.8), emissive=(1.0, 0.9, 0.6))
+lights = inst(_bulb, at=[(-2.0, -1.2, 2.55), (1.5, -1.2, 2.55), (2.3, 1.7, 2.55), (-2.55, 1.6, 2.55)])
+
+del("roof")
+del("chimney")
