@@ -92,6 +92,9 @@ fn params(args: &Value, writing: bool) -> Params {
         view: s(args, "view"),
         size: None,
         no_ref: b(args, "no_ref"),
+        eye: s(args, "eye"),
+        look: s(args, "look"),
+        fov: args.get("fov").and_then(Value::as_f64),
     }
 }
 

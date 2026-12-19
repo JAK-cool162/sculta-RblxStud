@@ -2,6 +2,7 @@
 
 use crate::emit::Format;
 use crate::prepare::{Options, PivotMode, Source, UnitMode};
+use crate::preview::CameraSpec;
 use crate::{BuildRequest, PreviewRequest, Result, RobloxError};
 use std::path::{Component, Path, PathBuf};
 
@@ -28,6 +29,10 @@ pub struct Params {
     pub view: Option<String>,
     pub size: Option<usize>,
     pub no_ref: bool,
+    /// Free camera `x,y,z` positions in Roblox space; set `eye` and `look` together.
+    pub eye: Option<String>,
+    pub look: Option<String>,
+    pub fov: Option<f64>,
 }
 
 /// Reject paths that escape `roots` (empty roots = unrestricted).
@@ -122,6 +127,19 @@ impl Params {
             Some(f) => Format::parse_list(f)?,
             None => vec![Format::Obj, Format::Luau],
         };
+        let camera = match (&self.eye, &self.look) {
+            (Some(e), Some(l)) => Some(CameraSpec {
+                eye: CameraSpec::parse_triple(e)?,
+                look: CameraSpec::parse_triple(l)?,
+                fov_y_degrees: self.fov.unwrap_or(60.0),
+            }),
+            (None, None) => None,
+            _ => {
+                return Err(RobloxError::Usage(
+                    "--eye and --look must be given together".into(),
+                ))
+            }
+        };
         let preview = if self.want_preview || self.preview_path.is_some() {
             let path = match (&self.preview_path, &out_dir) {
                 (Some(p), _) => {
@@ -136,6 +154,7 @@ impl Params {
                 size: self.size.unwrap_or(768),
                 view: self.view.clone().unwrap_or_else(|| "quad".into()),
                 with_ref: !self.no_ref,
+                camera,
                 path,
             })
         } else {

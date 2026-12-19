@@ -16,7 +16,7 @@ pub use prepare::{
     prepare, Issue, MeshData, Options, Part, PartMaterial, PivotMode, Prepared, Severity, Source,
     UnitMode,
 };
-pub use preview::render_preview;
+pub use preview::{render_preview, CameraSpec};
 
 /// Official Roblox scale: one stud is 0.28 metres.
 pub const STUD_METERS: f64 = 0.28;
@@ -62,6 +62,7 @@ pub struct PreviewRequest {
     pub size: usize,
     pub view: String,
     pub with_ref: bool,
+    pub camera: Option<CameraSpec>,
     /// Also written to disk when set.
     pub path: Option<PathBuf>,
 }
@@ -87,7 +88,7 @@ pub fn build(req: BuildRequest) -> Result<BuildReport> {
     }
     let mut preview_png = None;
     if let Some(p) = &req.preview {
-        let png = render_preview(&prepared, p.size, &p.view, p.with_ref)?;
+        let png = render_preview(&prepared, p.size, &p.view, p.with_ref, p.camera)?;
         if let Some(path) = &p.path {
             if let Some(parent) = path.parent() {
                 std::fs::create_dir_all(parent)?;

@@ -28,7 +28,7 @@ sculta-roblox build tower.sculta --out-dir out --format all
 - `<part>.obj` / `<part>.glb`: one per MeshPart, Y-up, centred (`.obj` in studs, `.glb` in metres as glTF requires).
 - `manifest.json`: sizes, positions, pivots, materials, collision, issues.
 - `<name>.luau`: assembly script. Sets `Size`, `Position`, `Color`, `Material`, `PivotOffset` and `CollisionFidelity` on every part. Setting `Size` explicitly means the importer's unit assumption cannot mis-scale a mesh.
-- `preview.png`: quad view of the *prepared* geometry with an ≈5.2-stud avatar for scale (`--view`, `--size`, `--no-ref`).
+- `preview.png`: quad view of the *prepared* geometry with an ≈5.2-stud avatar for scale (`--view`, `--size`, `--no-ref`). For close-ups use a free camera: `--eye X,Y,Z --look X,Y,Z --fov 60` (Roblox studs, Y-up).
 
 ## Getting meshes into Studio
 

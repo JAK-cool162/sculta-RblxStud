@@ -4,7 +4,9 @@ use crate::prepare::Prepared;
 use crate::{Result, RobloxError};
 use sculta_core::math::Vec3;
 use sculta_core::primitives::make_box;
-use sculta_core::render::{render_view_png_with_options, PreviewOptions};
+use sculta_core::render::{
+    render_camera_png_bytes, render_view_png_with_options, Camera, PreviewOptions,
+};
 use sculta_core::{Material, PolyMesh};
 
 /// Roblox (Y-up) → the renderer's Z-up frame, a proper rotation: `(x, y, z) → (x, -z, y)`.
@@ -44,6 +46,25 @@ fn reference_avatar(base: Vec3) -> PolyMesh {
     out
 }
 
+/// A free perspective camera in Roblox space (Y-up studs, assembly coordinates).
+#[derive(Debug, Clone, Copy)]
+pub struct CameraSpec {
+    pub eye: [f64; 3],
+    pub look: [f64; 3],
+    pub fov_y_degrees: f64,
+}
+
+impl CameraSpec {
+    /// Parse `x,y,z` triples as given on the command line.
+    pub fn parse_triple(s: &str) -> Result<[f64; 3]> {
+        let v: Vec<f64> = s.split(',').filter_map(|t| t.trim().parse().ok()).collect();
+        match v[..] {
+            [x, y, z] => Ok([x, y, z]),
+            _ => Err(RobloxError::Usage(format!("expected x,y,z, got '{s}'"))),
+        }
+    }
+}
+
 /// Render `prepared` (after unit conversion, budget fitting and material splitting).
 ///
 /// `view` is one of `quad|front|back|right|left|top|iso`. With `with_ref`, an avatar stands
@@ -53,6 +74,7 @@ pub fn render_preview(
     size: usize,
     view: &str,
     with_ref: bool,
+    camera: Option<CameraSpec>,
 ) -> Result<Vec<u8>> {
     let mut scene = PolyMesh::new();
     for part in &prepared.parts {
@@ -94,6 +116,20 @@ pub fn render_preview(
         let hi = Vec3::new(min.x.max(max.x), min.y.max(max.y), min.z.max(max.z));
         let base = Vec3::new(lo.x - 3.0, (lo.y + hi.y) / 2.0, lo.z);
         scene.append_mesh(&reference_avatar(base));
+    }
+    if let Some(c) = camera {
+        let eye = to_render(c.eye);
+        let target = to_render(c.look);
+        let cam = Camera {
+            eye: eye.to_array(),
+            target: target.to_array(),
+            up: [0.0, 0.0, 1.0],
+            width: size.clamp(64, 2048),
+            height: (size * 3 / 4).clamp(64, 2048),
+            ortho_height: None,
+            fov_y_degrees: Some(c.fov_y_degrees),
+        };
+        return render_camera_png_bytes(&scene, &cam).map_err(RobloxError::Render);
     }
     render_view_png_with_options(&scene, size, view, PreviewOptions::default())
         .map_err(RobloxError::Render)

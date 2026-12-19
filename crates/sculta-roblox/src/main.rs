@@ -31,6 +31,7 @@ fn help() {
            --preview PATH       write preview PNG    --no-preview       skip the default preview.png\n\
            --view V             quad|iso|front|back|left|right|top      --size PX\n\
            --no-ref             omit the reference avatar\n\
+           --eye X,Y,Z --look X,Y,Z [--fov DEG]   free perspective camera (Roblox studs, Y-up) for close-ups\n\
            --json               print the manifest as JSON\n\
          \n\
          Exit codes: 0 ok, 1 runtime error, 2 usage error, 3 audit found errors.",
@@ -126,6 +127,9 @@ fn run(cmd: &str, args: &[String]) {
             "--view" => p.view = Some(val!()),
             "--size" => p.size = Some(num!(usize)),
             "--no-ref" => p.no_ref = true,
+            "--eye" => p.eye = Some(val!()),
+            "--look" => p.look = Some(val!()),
+            "--fov" => p.fov = Some(num!(f64)),
             "--json" => json = true,
             "--code" => p.code = Some(val!()),
             a if a.starts_with("--") => fail(RobloxError::Usage(format!("unknown option '{a}'"))),
