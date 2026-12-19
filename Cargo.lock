@@ -92,6 +92,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "sculta-roblox"
+version = "0.1.0"
+dependencies = [
+ "sculta-core",
+ "sculta-lang",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "sculta-server"
 version = "0.4.8-dev"
 dependencies = [

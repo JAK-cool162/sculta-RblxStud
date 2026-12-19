@@ -96,6 +96,17 @@ Open `assembly.glb` in a glTF viewer. The scene tree should contain two independ
 
 ---
 
+## 2b. Roblox Studio (`sculta-roblox`, opt-in)
+
+Building for Roblox? Use the opt-in `sculta-roblox` crate (`cargo build --release -p sculta-roblox`): scripts are written in **studs**, output is Y-up, split per material, audited against MeshPart budgets and previewed next to a reference avatar. See [`docs/how-to/roblox-studio.md`](docs/how-to/roblox-studio.md).
+
+```bash
+sculta-roblox build part.sculta --out-dir out --format all   # .obj/.glb + manifest.json + .luau + preview.png
+sculta-roblox --mcp                                          # roblox_build / roblox_check / roblox_limits
+```
+
+---
+
 ## 3. Token-Efficient Agent Loop
 
 1. **Batch Into 1 Turn With Fused `eval(out=[...])`**: Write the complete part or assembly parametrically and pass `out: ["preview.png", "assembly.glb", "blueprint.svg"]` (with `scene: true`, `view: "iso"|"quad"`) directly to `eval` to build, render, and export in a single tool call (`6.0 -> 1.0` median turns). Use persistent scalars, `def name(p1, p2=default) = expr` macros, `[expr for i in range(n)]` list comprehensions, `gear(...)`, `tan`/`atan`/`atan2`, and `%`/`floor`/`min`/`max`/`clamp`/`pow`/`rand(i, seed)` for grids and repeatable scatters. Prefix temporary helpers with `_` (`_tmp = ...`); use `del("name")` to remove stale parts.
