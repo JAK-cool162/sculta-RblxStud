@@ -29,9 +29,27 @@ Conversion: Sculta is Z-up, Roblox is Y-up. `(x, y, z) → (x, z, −y)` keeps b
 triangle winding is preserved (a test checks the signed volume). A part with several materials
 becomes one mesh per material, named `part.material`.
 
-## Two ways into Roblox
+## Native Parts for simple shapes
 
-1. **Upload path (most reliable):** import `model.obj` with Studio's 3D Importer. Nothing here depends on
+By default `sculta-roblox` recognises parts that are **exactly** a box, a cylinder (12 or more sides, regular) or a
+sphere, in any orientation, and exports them as real Roblox `Part`s (`Block`, `Cylinder`, `Ball`) with `Size`, `CFrame`,
+colour, transparency and a Roblox `Material`. Everything else (bevelled, cut, scaled, torus, cone, lofts) stays a mesh.
+Native Parts are easier to edit in Studio, cost nothing to upload, and collide cheaply. Axis-aligned boxes get an
+identity rotation. Roblox cylinders run along local X, so an upright cylinder has a 90 degree `CFrame`.
+
+Materials are picked from the Sculta material: emissive becomes `Neon`; glass or transparent becomes `Glass`; name
+hints give `WoodPlanks`, `Concrete`, `Brick`, `Fabric`, `Slate` (roof), `Marble` (tile, porcelain); otherwise `metallic`
+becomes `Metal` and the rest `SmoothPlastic`.
+
+Outputs when primitives are on (the default): `--rbxmx` holds only the Parts, `--obj` holds only the meshes, and
+`--luau` holds both (`parts` for meshes, `primitives` for Parts). Pass `--no-primitives` to get everything as meshes.
+
+## Ways into Roblox
+
+0. **Parts file (no scripts):** drag the `.rbxmx` from `--rbxmx` into Studio, and import the `.obj` for the meshes.
+   Both use the same origin (and `--ground`), so they line up. Untested in Studio; the XML was written from memory.
+
+1. **Upload path (most reliable for the meshes):** import `model.obj` with Studio's 3D Importer. Nothing here depends on
    Roblox's runtime mesh API. Keep each mesh under Roblox's current triangle limit; decimate in Sculta
    (`| decimate(0.5)`) if `sculta-roblox` warns.
 2. **Script path:** compile the loader and build the model from `Model.luau` at run time with `EditableMesh`:
@@ -47,6 +65,8 @@ becomes one mesh per material, named `part.material`.
 
 Tested (`cargo test -p sculta-roblox`, `roblox/tests/run.sh`):
 - axis mapping, stud scale, outward winding, hard vs smooth normals, material splitting, grounding, empty scenes;
+- primitive detection (box, rotated box, cylinder along each axis, sphere; bevelled/cut/cone/torus stay meshes), material
+  mapping, the `.rbxmx` being well-formed XML, and each Part's volume matching Sculta's (checked on the examples);
 - the loader compiled by LuaX runs on Lua 5.4 against a **fake** Roblox host and creates exactly the vertices and
   triangles in the data, with the right colour and material per mesh, and the Luau and OBJ outputs agree.
 
@@ -59,14 +79,14 @@ Colours map `metallic > 0.5` to `Metal`, anything else to `SmoothPlastic`; rough
 ## Example: small buggy
 
 `roblox/examples/buggy.sculta` is a 3.4 m two-seat buggy: bevelled body with wheel arches, glass cabin, roof, seats,
-dash, steering wheel, bumpers, emissive lights, and four wheels (instanced tyre + hub). 31 meshes, 5,716 triangles
+dash, steering wheel, bumpers, emissive lights, and four wheels (instanced tyre + hub). 14 native Parts + 17 meshes (4,556 triangles)
 in total (largest mesh well under the budget), 12.9 × 5.4 × 6.4 studs, wheels on the ground with `--ground`.
 
 ```sh
 target/release/sculta-roblox roblox/examples/buggy.sculta --luau Buggy.luau --obj buggy.obj --ground
 ```
 
-Ready-made outputs are in `roblox/examples/out/` (`buggy.obj`, `Buggy.luau`, preview PNGs). The Sculta checks pass
+Ready-made outputs are in `roblox/examples/out/` (`buggy.obj`, `buggy_parts.rbxmx`, `Buggy.luau`, preview PNGs). The Sculta checks pass
 (watertight, no non-manifold edges); the lint's `PART_INTERSECTION` warnings are deliberate overlaps between the
 body, glass, pillars and wheels. `roblox/tests/run.sh` loads it through the LuaX loader against the fake host.
 Its look in Roblox (lighting, `Metal` material, translucent glass) has not been checked.
@@ -80,8 +100,9 @@ shell, wall openings cut for the door and six windows, an open front door, gable
 - bedroom: bed with pillows and blanket, wardrobe, nightstand and lamp;
 - bathroom: tub, toilet, vanity with basin and mirror, tiled floor.
 
-75 meshes, 3,000 triangles in total. The roof and chimney are separate meshes, so in Studio you can delete the `roof` mesh
-for a cutaway view. `house_cutaway.sculta` is the same script with them removed. Outputs and previews are in
-`roblox/examples/out/` (`house.obj`, `House.luau`, `house_exterior.png`, `house_cutaway.png`, `house_plan.png`).
+56 native Parts (floor, slab, step, tables, chairs, counters, bulbs, ...) plus 19 meshes (walls, partitions, roof, sofa,
+bed, tub, ...), 1,368 triangles in total. The roof and chimney are separate, so in Studio you can delete the `roof`
+mesh for a cutaway view. `house_cutaway.sculta` is the same script with them removed. Outputs and previews are in
+`roblox/examples/out/` (`house.obj`, `house_parts.rbxmx`, `House.luau`, `house_exterior.png`, `house_cutaway.png`, `house_plan.png`).
 All parts are watertight in Sculta; the loader test runs it against the fake host. Not checked in real Roblox.
 Interior walls share the exterior colour, and there is no ceiling other than the roof underside.

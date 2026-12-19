@@ -27,6 +27,8 @@ pub struct Options {
     pub ground: bool,
     /// Triangle budget per output mesh. Exceeding it produces a warning, not an error.
     pub max_tris: usize,
+    /// Export boxes, cylinders and spheres as native Roblox Parts instead of meshes.
+    pub primitives: bool,
 }
 
 impl Default for Options {
@@ -36,6 +38,7 @@ impl Default for Options {
             smooth_deg: 30.0,
             ground: false,
             max_tris: 20_000,
+            primitives: true,
         }
     }
 }
@@ -50,6 +53,8 @@ pub struct RobloxMesh {
     pub alpha: f32,
     pub metallic: f32,
     pub roughness: f32,
+    /// Roblox `Enum.Material` name chosen from the Sculta material.
+    pub rb_material: &'static str,
     /// Flat `x, y, z` triples in studs, Y-up.
     pub positions: Vec<f64>,
     /// Flat unit normals, same length as `positions`.
@@ -67,9 +72,53 @@ impl RobloxMesh {
     }
 }
 
+/// Roblox `Part.Shape` values this exporter can produce.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Shape {
+    Block,
+    /// Roblox cylinders run along the part's local X axis.
+    Cylinder,
+    Ball,
+}
+
+impl Shape {
+    pub fn name(self) -> &'static str {
+        match self {
+            Shape::Block => "Block",
+            Shape::Cylinder => "Cylinder",
+            Shape::Ball => "Ball",
+        }
+    }
+    /// `Enum.PartType` value as stored in `.rbxmx`.
+    pub fn token(self) -> u8 {
+        match self {
+            Shape::Ball => 0,
+            Shape::Block => 1,
+            Shape::Cylinder => 2,
+        }
+    }
+}
+
+/// A native Roblox `Part` recovered from a primitive-shaped Sculta part.
+#[derive(Debug, Clone)]
+pub struct Primitive {
+    pub name: String,
+    pub material: String,
+    pub shape: Shape,
+    /// `Part.Size` in studs (Cylinder: length along X, then diameter twice).
+    pub size: [f64; 3],
+    /// `CFrame.new` arguments: position `x, y, z` then rotation `R00, R01, R02, R10, ..., R22`
+    /// (row-major; the columns are the part's right, up and back axes).
+    pub cframe: [f64; 12],
+    pub color: [f32; 3],
+    pub alpha: f32,
+    pub rb_material: &'static str,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Export {
     pub meshes: Vec<RobloxMesh>,
+    pub primitives: Vec<Primitive>,
     pub warnings: Vec<String>,
     /// Axis-aligned bounds in studs, `[min, max]`, Y-up.
     pub bounds: [[f64; 3]; 2],
@@ -109,29 +158,27 @@ pub fn export_scene(scene: &Scene, opts: &Options) -> Result<Export, String> {
     let parts = scene.collect_scene_meshes().map_err(|e| e.to_string())?;
     let k = scene.unit.meters_per_unit() * opts.studs_per_metre;
     let cos_limit = opts.smooth_deg.to_radians().cos();
-    let mut out = Export::default();
+    let mut out = Export {
+        bounds: [[f64::INFINITY; 3], [f64::NEG_INFINITY; 3]],
+        ..Export::default()
+    };
     for (name, mesh) in &parts {
-        convert_part(name, mesh, k, cos_limit, &mut out);
+        convert_part(name, mesh, k, cos_limit, opts.primitives, &mut out);
     }
-    if out.meshes.is_empty() {
+    if out.meshes.is_empty() && out.primitives.is_empty() {
         return Err("scene has no triangles to export".into());
     }
-    let mut lo = [f64::INFINITY; 3];
-    let mut hi = [f64::NEG_INFINITY; 3];
-    for m in &out.meshes {
-        for p in m.positions.chunks_exact(3) {
-            for i in 0..3 {
-                lo[i] = lo[i].min(p[i]);
-                hi[i] = hi[i].max(p[i]);
-            }
-        }
-    }
+    let mut lo = out.bounds[0];
+    let mut hi = out.bounds[1];
     if opts.ground {
         let dy = -lo[1];
         for m in &mut out.meshes {
             for p in m.positions.chunks_exact_mut(3) {
                 p[1] += dy;
             }
+        }
+        for p in &mut out.primitives {
+            p.cframe[1] += dy;
         }
         lo[1] += dy;
         hi[1] += dy;
@@ -155,6 +202,7 @@ fn convert_part(
     mesh: &PolyMesh,
     k: f64,
     cos_limit: f64,
+    primitives: bool,
     out: &mut Export,
 ) {
     // Triangles in Roblox space, grouped by material id, with one geometric normal each.
@@ -166,6 +214,18 @@ fn convert_part(
             p
         })
         .collect();
+    for p in &pos {
+        for i in 0..3 {
+            out.bounds[0][i] = out.bounds[0][i].min(p[i]);
+            out.bounds[1][i] = out.bounds[1][i].max(p[i]);
+        }
+    }
+    if primitives {
+        if let Some(prim) = detect_primitive(name, mesh, &pos) {
+            out.primitives.push(prim);
+            return;
+        }
+    }
     struct Tri {
         c: [usize; 3],
         n: V3,
@@ -198,15 +258,16 @@ fn convert_part(
     mats.dedup();
     for mat_id in &mats {
         let m = mesh.materials.get(*mat_id as usize);
-        let (material, color, alpha, metallic, roughness) = match m {
+        let (material, color, alpha, metallic, roughness, rb_material) = match m {
             Some(m) => (
                 m.name.clone(),
                 [m.color[0], m.color[1], m.color[2]],
                 m.color[3],
                 m.metallic,
                 m.roughness,
+                roblox_material(&m.name, m.metallic, m.emissive, m.color[3]),
             ),
-            None => ("default".to_string(), [0.8, 0.8, 0.8], 1.0, 0.0, 0.6),
+            None => ("default".to_string(), [0.8, 0.8, 0.8], 1.0, 0.0, 0.6, "SmoothPlastic"),
         };
         let mesh_name = if mats.len() > 1 {
             format!("{name}.{material}")
@@ -220,6 +281,7 @@ fn convert_part(
             alpha,
             metallic,
             roughness,
+            rb_material,
             positions: Vec::new(),
             normals: Vec::new(),
             triangles: Vec::new(),
@@ -256,6 +318,297 @@ fn convert_part(
         }
         out.meshes.push(rm);
     }
+}
+
+/// Pick a Roblox `Enum.Material` from a Sculta material: emissive -> Neon, transparent glass -> Glass,
+/// then name hints (wood, concrete, brick, fabric, ...), then metallic -> Metal, else SmoothPlastic.
+pub fn roblox_material(name: &str, metallic: f32, emissive: [f32; 3], alpha: f32) -> &'static str {
+    let n = name.to_ascii_lowercase();
+    let has = |words: &[&str]| words.iter().any(|w| n.contains(w));
+    if emissive.iter().any(|&e| e > 0.05) {
+        "Neon"
+    } else if has(&["glass"]) || (alpha < 0.9 && metallic < 0.5) {
+        "Glass"
+    } else if has(&["wood", "oak", "pine", "walnut", "timber", "plank", "door"]) {
+        "WoodPlanks"
+    } else if has(&["concrete", "cement"]) {
+        "Concrete"
+    } else if has(&["brick"]) {
+        "Brick"
+    } else if has(&["fabric", "rug", "sheet", "blanket", "cloth", "carpet"]) {
+        "Fabric"
+    } else if has(&["rubber", "tyre", "tire"]) {
+        "SmoothPlastic"
+    } else if has(&["slate", "roof"]) {
+        "Slate"
+    } else if has(&["tile", "porcelain", "marble"]) {
+        "Marble"
+    } else if metallic > 0.5 {
+        "Metal"
+    } else {
+        "SmoothPlastic"
+    }
+}
+
+/// `Enum.Material` value as stored in `.rbxmx`.
+pub fn material_token(name: &str) -> u32 {
+    match name {
+        "Plastic" => 256,
+        "SmoothPlastic" => 272,
+        "Neon" => 288,
+        "Wood" => 512,
+        "WoodPlanks" => 528,
+        "Marble" => 784,
+        "Slate" => 800,
+        "Concrete" => 816,
+        "Granite" => 832,
+        "Brick" => 848,
+        "Metal" => 1088,
+        "Fabric" => 1312,
+        "Glass" => 1568,
+        _ => 256,
+    }
+}
+
+fn len(a: V3) -> f64 {
+    dot(a, a).sqrt()
+}
+fn add(a: V3, b: V3) -> V3 {
+    [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
+}
+fn scale(a: V3, k: f64) -> V3 {
+    [a[0] * k, a[1] * k, a[2] * k]
+}
+
+/// Row-major 3x3 from three column vectors, flattened as `R00 R01 R02 R10 ..`.
+fn rows(right: V3, up: V3, back: V3) -> [f64; 9] {
+    [
+        right[0], up[0], back[0], right[1], up[1], back[1], right[2], up[2], back[2],
+    ]
+}
+
+fn cframe(pos: V3, r: [f64; 9]) -> [f64; 12] {
+    let mut c = [0.0; 12];
+    c[..3].copy_from_slice(&pos);
+    c[3..].copy_from_slice(&r);
+    c
+}
+
+/// Recognise a part that is exactly a box, a cylinder, or a sphere (any orientation) and describe it as
+/// a native Roblox Part. Anything bevelled, cut, scaled non-uniformly, or multi-material stays a mesh.
+fn detect_primitive(name: &str, mesh: &PolyMesh, pos: &[V3]) -> Option<Primitive> {
+    let mat0 = mesh.faces.first()?.mat_id;
+    if mesh.faces.iter().any(|f| f.mat_id != mat0) {
+        return None;
+    }
+    let (shape, size, cf) = detect_box(mesh, pos)
+        .or_else(|| detect_cylinder(mesh, pos))
+        .or_else(|| detect_sphere(mesh, pos))?;
+    let (material, color, alpha, rb_material) = match mesh.materials.get(mat0 as usize) {
+        Some(m) => (
+            m.name.clone(),
+            [m.color[0], m.color[1], m.color[2]],
+            m.color[3],
+            roblox_material(&m.name, m.metallic, m.emissive, m.color[3]),
+        ),
+        None => ("default".to_string(), [0.8, 0.8, 0.8], 1.0, "SmoothPlastic"),
+    };
+    Some(Primitive {
+        name: name.to_string(),
+        material,
+        shape,
+        size,
+        cframe: cf,
+        color,
+        alpha,
+        rb_material,
+    })
+}
+
+type Detected = (Shape, [f64; 3], [f64; 12]);
+
+fn detect_box(mesh: &PolyMesh, pos: &[V3]) -> Option<Detected> {
+    if pos.len() != 8 || mesh.faces.len() != 6 || mesh.faces.iter().any(|f| f.verts.len() != 4) {
+        return None;
+    }
+    let p = pos[0];
+    // Neighbours of vertex 0 along face edges.
+    let mut nb: Vec<usize> = Vec::new();
+    for f in &mesh.faces {
+        let n = f.verts.len();
+        if let Some(i) = f.verts.iter().position(|&v| v == 0) {
+            for j in [f.verts[(i + 1) % n], f.verts[(i + n - 1) % n]] {
+                if !nb.contains(&j) {
+                    nb.push(j);
+                }
+            }
+        }
+    }
+    if nb.len() != 3 {
+        return None;
+    }
+    let e: Vec<V3> = nb.iter().map(|&j| sub(pos[j], p)).collect();
+    let l: Vec<f64> = e.iter().map(|v| len(*v)).collect();
+    let scale_ref = l.iter().cloned().fold(0.0, f64::max);
+    if l.iter().any(|&x| x < 1e-9 * scale_ref.max(1.0)) {
+        return None;
+    }
+    let tol = 1e-5;
+    for (i, j) in [(0, 1), (0, 2), (1, 2)] {
+        if dot(e[i], e[j]).abs() > tol * l[i] * l[j] {
+            return None;
+        }
+    }
+    // Every vertex must be p + {0,1}e0 + {0,1}e1 + {0,1}e2, each corner once.
+    let mut seen = [false; 8];
+    for v in pos {
+        let w = sub(*v, p);
+        let mut code = 0usize;
+        for i in 0..3 {
+            let c = dot(w, e[i]) / (l[i] * l[i]);
+            if c.abs() < 1e-5 {
+            } else if (c - 1.0).abs() < 1e-5 {
+                code |= 1 << i;
+            } else {
+                return None;
+            }
+        }
+        if seen[code] {
+            return None;
+        }
+        seen[code] = true;
+    }
+    let u: Vec<V3> = e.iter().zip(&l).map(|(v, l)| scale(*v, 1.0 / l)).collect();
+    let mut back = u[2];
+    if dot(cross(u[0], u[1]), back) < 0.0 {
+        back = scale(back, -1.0);
+    }
+    let centre = add(p, scale(add(add(e[0], e[1]), e[2]), 0.5));
+    // Axis-aligned boxes get an identity rotation and a permuted Size, which is what a hand-placed Part
+    // looks like in Studio (no rotation to fight when editing).
+    let axis_of = |v: V3| (0..3).find(|&i| v[i].abs() > 1.0 - 1e-6);
+    if let (Some(a0), Some(a1), Some(a2)) = (axis_of(u[0]), axis_of(u[1]), axis_of(u[2])) {
+        if a0 != a1 && a1 != a2 && a0 != a2 {
+            let mut size = [0.0; 3];
+            size[a0] = l[0];
+            size[a1] = l[1];
+            size[a2] = l[2];
+            return Some((
+                Shape::Block,
+                size,
+                cframe(centre, [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]),
+            ));
+        }
+    }
+    Some((Shape::Block, [l[0], l[1], l[2]], cframe(centre, rows(u[0], u[1], back))))
+}
+
+fn detect_cylinder(mesh: &PolyMesh, pos: &[V3]) -> Option<Detected> {
+    let n = pos.len();
+    // Fewer than 24 vertices (12 sides) means the author asked for a visibly faceted prism, which a
+    // smooth Roblox cylinder would not reproduce (a chamfered box is also an 8-gon prism).
+    if n < 24 || n % 2 != 0 {
+        return None;
+    }
+    let k = n / 2;
+    if mesh.faces.len() != k + 2 {
+        return None;
+    }
+    let caps: Vec<&sculta_core::mesh::Face> = mesh.faces.iter().filter(|f| f.verts.len() == k).collect();
+    if caps.len() != 2 || mesh.faces.iter().any(|f| f.verts.len() != k && f.verts.len() != 4) {
+        return None;
+    }
+    let centroid = |f: &sculta_core::mesh::Face| {
+        let mut c = [0.0; 3];
+        for &v in &f.verts {
+            c = add(c, pos[v]);
+        }
+        scale(c, 1.0 / k as f64)
+    };
+    let (c0, c1) = (centroid(caps[0]), centroid(caps[1]));
+    let axis_v = sub(c1, c0);
+    let h = len(axis_v);
+    if h < 1e-9 {
+        return None;
+    }
+    let a = scale(axis_v, 1.0 / h);
+    let mut radii = Vec::with_capacity(n);
+    for (side, cap) in caps.iter().enumerate() {
+        for &v in &cap.verts {
+            let w = sub(pos[v], c0);
+            let t = dot(w, a);
+            if (t - if side == 0 { 0.0 } else { h }).abs() > 1e-5 * h.max(1.0) {
+                return None;
+            }
+            radii.push(len(sub(w, scale(a, t))));
+        }
+    }
+    let r = radii.iter().sum::<f64>() / radii.len() as f64;
+    if r < 1e-9 || radii.iter().any(|x| (x - r).abs() > 1e-5 * r.max(1.0)) {
+        return None;
+    }
+    // The cap must be a regular polygon: equal angular steps around the axis.
+    let helper0 = if a[1].abs() < 0.9 { [0.0, 1.0, 0.0] } else { [1.0, 0.0, 0.0] };
+    let bu = norm(cross(a, helper0));
+    let bv = cross(a, bu);
+    let ang: Vec<f64> = caps[0]
+        .verts
+        .iter()
+        .map(|&v| {
+            let w = sub(pos[v], c0);
+            dot(w, bv).atan2(dot(w, bu))
+        })
+        .collect();
+    let tau = std::f64::consts::TAU;
+    let steps: Vec<f64> = (0..k)
+        .map(|i| (ang[(i + 1) % k] - ang[i]).rem_euclid(tau))
+        .collect();
+    let dir_ok = steps.iter().all(|&d| (d - steps[0]).abs() < 1e-3 || (d - steps[0]).abs() > tau - 1e-3);
+    if !dir_ok || !(steps[0] - tau / k as f64).abs().min((steps[0] - (tau - tau / k as f64)).abs()).lt(&1e-3) {
+        return None;
+    }
+    let helper = if a[1].abs() < 0.9 { [0.0, 1.0, 0.0] } else { [1.0, 0.0, 0.0] };
+    let back = norm(cross(a, helper));
+    let up = cross(back, a);
+    let centre = scale(add(c0, c1), 0.5);
+    Some((Shape::Cylinder, [h, 2.0 * r, 2.0 * r], cframe(centre, rows(a, up, back))))
+}
+
+fn detect_sphere(mesh: &PolyMesh, pos: &[V3]) -> Option<Detected> {
+    if pos.len() < 12 || mesh.faces.len() < 20 {
+        return None;
+    }
+    let mut lo = [f64::INFINITY; 3];
+    let mut hi = [f64::NEG_INFINITY; 3];
+    for p in pos {
+        for i in 0..3 {
+            lo[i] = lo[i].min(p[i]);
+            hi[i] = hi[i].max(p[i]);
+        }
+    }
+    let c = scale(add(lo, hi), 0.5);
+    let d: Vec<f64> = pos.iter().map(|p| len(sub(*p, c))).collect();
+    let r = d.iter().sum::<f64>() / d.len() as f64;
+    if r < 1e-9 || d.iter().any(|x| (x - r).abs() > 0.01 * r) {
+        return None;
+    }
+    // A cylinder or box also has all vertices on a sphere; real spheres have face centres near the surface.
+    for f in &mesh.faces {
+        let mut fc = [0.0; 3];
+        for &v in &f.verts {
+            fc = add(fc, pos[v]);
+        }
+        fc = scale(fc, 1.0 / f.verts.len() as f64);
+        if len(sub(fc, c)) < 0.9 * r {
+            return None;
+        }
+    }
+    for i in 0..3 {
+        if ((hi[i] - lo[i]) - 2.0 * r).abs() > 0.05 * r {
+            return None;
+        }
+    }
+    Some((Shape::Ball, [2.0 * r; 3], cframe(c, [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0])))
 }
 
 fn num(x: f64) -> String {
@@ -319,6 +672,7 @@ pub fn to_luau(ex: &Export) -> String {
         o.push_str("\t\t{\n");
         let _ = writeln!(o, "\t\t\tname = {},", luau_str(&m.name));
         let _ = writeln!(o, "\t\t\tmaterial = {},", luau_str(&m.material));
+        let _ = writeln!(o, "\t\t\trobloxMaterial = {},", luau_str(m.rb_material));
         let _ = writeln!(
             o,
             "\t\t\tcolor = {{ {}, {}, {} }},",
@@ -339,7 +693,62 @@ pub fn to_luau(ex: &Export) -> String {
         flat_nums(&mut o, &tri, 15);
         o.push_str("\n\t\t\t},\n\t\t},\n");
     }
+    o.push_str("\t},\n\tprimitives = {\n");
+    for p in &ex.primitives {
+        let nums = |xs: &[f64]| xs.iter().map(|x| num(*x)).collect::<Vec<_>>().join(", ");
+        let _ = writeln!(
+            o,
+            "\t\t{{ name = {}, shape = {}, material = {}, size = {{ {} }}, color = {{ {} }}, alpha = {}, cframe = {{ {} }} }},",
+            luau_str(&p.name),
+            luau_str(p.shape.name()),
+            luau_str(p.rb_material),
+            nums(&p.size),
+            nums(&[p.color[0] as f64, p.color[1] as f64, p.color[2] as f64]),
+            num(p.alpha as f64),
+            nums(&p.cframe)
+        );
+    }
     o.push_str("\t},\n}\n");
+    o
+}
+
+fn xml_escape(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+}
+
+/// Roblox XML model (`.rbxmx`) holding the native Parts. Drag it into Studio. Meshes cannot be
+/// embedded in this format, so they travel separately in the `.obj`.
+pub fn to_rbxmx(ex: &Export, model_name: &str) -> String {
+    let mut o = String::from("<roblox version=\"4\">\n");
+    let _ = writeln!(
+        o,
+        "<Item class=\"Model\" referent=\"RBX0\"><Properties><string name=\"Name\">{}</string></Properties>",
+        xml_escape(model_name)
+    );
+    for (i, p) in ex.primitives.iter().enumerate() {
+        let c = &p.cframe;
+        let rgb = |x: f32| (x.clamp(0.0, 1.0) * 255.0).round() as u32;
+        let argb = 0xFF00_0000 | (rgb(p.color[0]) << 16) | (rgb(p.color[1]) << 8) | rgb(p.color[2]);
+        let _ = writeln!(o, "<Item class=\"Part\" referent=\"RBX{}\"><Properties>", i + 1);
+        let _ = writeln!(o, "<string name=\"Name\">{}</string>", xml_escape(&p.name));
+        let _ = writeln!(o, "<bool name=\"Anchored\">true</bool>");
+        let _ = writeln!(
+            o,
+            "<CoordinateFrame name=\"CFrame\"><X>{}</X><Y>{}</Y><Z>{}</Z><R00>{}</R00><R01>{}</R01><R02>{}</R02><R10>{}</R10><R11>{}</R11><R12>{}</R12><R20>{}</R20><R21>{}</R21><R22>{}</R22></CoordinateFrame>",
+            num(c[0]), num(c[1]), num(c[2]), num(c[3]), num(c[4]), num(c[5]), num(c[6]), num(c[7]), num(c[8]), num(c[9]), num(c[10]), num(c[11])
+        );
+        let _ = writeln!(o, "<Color3uint8 name=\"Color3uint8\">{argb}</Color3uint8>");
+        let _ = writeln!(o, "<token name=\"Material\">{}</token>", material_token(p.rb_material));
+        let _ = writeln!(o, "<float name=\"Transparency\">{}</float>", num(1.0 - p.alpha as f64));
+        let _ = writeln!(o, "<token name=\"shape\">{}</token>", p.shape.token());
+        let _ = writeln!(
+            o,
+            "<Vector3 name=\"size\"><X>{}</X><Y>{}</Y><Z>{}</Z></Vector3>",
+            num(p.size[0]), num(p.size[1]), num(p.size[2])
+        );
+        o.push_str("</Properties></Item>\n");
+    }
+    o.push_str("</Item>\n</roblox>\n");
     o
 }
 

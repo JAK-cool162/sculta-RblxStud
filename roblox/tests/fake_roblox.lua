@@ -1,7 +1,10 @@
 -- Minimal fake of the Roblox APIs the loader uses. Records calls so the test can check them.
 Vector3 = { new = function(x, y, z) return { X = x, Y = y, Z = z } end }
 Color3 = { new = function(r, g, b) return { R = r, G = g, B = b } end }
-Enum = { Material = { Metal = "Metal", SmoothPlastic = "SmoothPlastic" } }
+-- Enum.Material.X and Enum.PartType.X both just evaluate to the name "X".
+local names = setmetatable({}, { __index = function(_, k) return k end })
+Enum = { Material = names, PartType = names }
+CFrame = { new = function(...) return { ... } end }
 Content = { fromObject = function(o) return { object = o } end }
 local Inst = {}
 Inst.__index = Inst

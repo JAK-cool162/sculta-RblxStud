@@ -1,4 +1,4 @@
-// Builds Roblox MeshParts from the Luau data module written by `sculta-roblox --luau`.
+// Builds Roblox Parts (boxes, cylinders, spheres) and MeshParts (everything else) from the Luau data module written by `sculta-roblox --luau`.
 //
 // Compile together with the Roblox starter bindings:
 //   luax build lib/roblox.lx roblox/loader.lx --lib -o SculptLoader.luau
@@ -12,6 +12,8 @@
 
 extern type ModelData;
 extern type PartData;
+extern type PrimData;
+extern type Part;
 extern type EditableMesh;
 extern type MeshPart;
 
@@ -20,6 +22,28 @@ impl ModelData {
     extern fn part_count(&self) -> int;
     #[lua = "$0.parts[$1 + 1]"]
     extern fn part(&self, i: int) -> PartData;
+    #[lua = "#$0.primitives"]
+    extern fn primitive_count(&self) -> int;
+    #[lua = "$0.primitives[$1 + 1]"]
+    extern fn primitive(&self, i: int) -> PrimData;
+}
+
+// A native Part: a box, cylinder or sphere that Sculta recognised in the model.
+impl PrimData {
+    #[lua = "$0.name"]
+    extern fn name(&self) -> str;
+    #[lua = "$0.shape"]
+    extern fn shape(&self) -> str;
+    #[lua = "$0.material"]
+    extern fn material(&self) -> str;
+    #[lua = "$0.size[$1 + 1]"]
+    extern fn size(&self, axis: int) -> float;
+    #[lua = "$0.color[$1 + 1]"]
+    extern fn color(&self, channel: int) -> float;
+    #[lua = "$0.alpha"]
+    extern fn alpha(&self) -> float;
+    #[lua = "$0.cframe[$1 + 1]"]
+    extern fn cf(&self, i: int) -> float;
 }
 
 impl PartData {
@@ -29,8 +53,8 @@ impl PartData {
     extern fn color(&self, channel: int) -> float;
     #[lua = "$0.alpha"]
     extern fn alpha(&self) -> float;
-    #[lua = "$0.metallic"]
-    extern fn metallic(&self) -> float;
+    #[lua = "$0.robloxMaterial"]
+    extern fn material(&self) -> str;
     #[lua = "#$0.vertices // 3"]
     extern fn vertex_count(&self) -> int;
     #[lua = "$0.vertices[$1 * 3 + $2 + 1]"]
@@ -62,10 +86,31 @@ impl MeshPart {
     extern fn set_transparency(&mut self, t: float);
     #[lua = "$0.Anchored = true"]
     extern fn anchor(&mut self);
-    #[lua = "$0.Material = Enum.Material.Metal"]
-    extern fn set_metal(&mut self);
-    #[lua = "$0.Material = Enum.Material.SmoothPlastic"]
-    extern fn set_plastic(&mut self);
+    #[lua = "$0.Material = Enum.Material[$1]"]
+    extern fn set_material(&mut self, name: str);
+    #[lua = "$0.Parent = $1"]
+    extern fn set_parent(&mut self, parent: Instance);
+}
+
+impl Part {
+    #[lua = "Instance.new(\"Part\")"]
+    extern fn new() -> Part;
+    #[lua = "$0.Name = $1"]
+    extern fn set_name(&mut self, name: str);
+    #[lua = "$0.Shape = Enum.PartType[$1]"]
+    extern fn set_shape(&mut self, shape: str);
+    #[lua = "$0.Size = Vector3.new($1, $2, $3)"]
+    extern fn set_size(&mut self, x: float, y: float, z: float);
+    #[lua = "$0.CFrame = CFrame.new($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"]
+    extern fn set_cframe(&mut self, x: float, y: float, z: float, r00: float, r01: float, r02: float, r10: float, r11: float, r12: float, r20: float, r21: float, r22: float);
+    #[lua = "$0.Color = Color3.new($1, $2, $3)"]
+    extern fn set_color(&mut self, r: float, g: float, b: float);
+    #[lua = "$0.Transparency = $1"]
+    extern fn set_transparency(&mut self, t: float);
+    #[lua = "$0.Material = Enum.Material[$1]"]
+    extern fn set_material(&mut self, name: str);
+    #[lua = "$0.Anchored = true"]
+    extern fn anchor(&mut self);
     #[lua = "$0.Parent = $1"]
     extern fn set_parent(&mut self, parent: Instance);
 }
@@ -84,21 +129,34 @@ fn build_part(p: &PartData) -> MeshPart {
     part.set_name(p.name());
     part.set_color(p.color(0), p.color(1), p.color(2));
     part.set_transparency(1.0 - p.alpha());
-    if p.metallic() > 0.5 {
-        part.set_metal();
-    } else {
-        part.set_plastic();
-    }
+    part.set_material(p.material());
     part.anchor();
     part
 }
 
-// Creates a Model under `parent` holding one MeshPart per mesh. Returns the Model.
+fn build_primitive(p: &PrimData) -> Part {
+    let mut part = Part::new();
+    part.set_name(p.name());
+    part.set_shape(p.shape());
+    part.set_size(p.size(0), p.size(1), p.size(2));
+    part.set_cframe(p.cf(0), p.cf(1), p.cf(2), p.cf(3), p.cf(4), p.cf(5), p.cf(6), p.cf(7), p.cf(8), p.cf(9), p.cf(10), p.cf(11));
+    part.set_color(p.color(0), p.color(1), p.color(2));
+    part.set_transparency(1.0 - p.alpha());
+    part.set_material(p.material());
+    part.anchor();
+    part
+}
+
+// Creates a Model under `parent` holding one MeshPart per mesh and one Part per primitive. Returns the Model.
 pub fn build_model(data: &ModelData, parent: &Instance) -> Instance {
     let mut model = Instance::new("Model".to_string());
     model.set_name("SculptModel".to_string());
     for i in 0..data.part_count() {
         let mut part = build_part(&data.part(i));
+        part.set_parent(model);
+    }
+    for i in 0..data.primitive_count() {
+        let mut part = build_primitive(&data.primitive(i));
         part.set_parent(model);
     }
     model.set_parent(*parent);

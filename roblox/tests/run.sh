@@ -9,7 +9,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 (cd "$LUAX_DIR/luax" && cargo build -q --release)
 gcc -O1 -o "$tmp/host" "$LUAX_DIR/luax/../luau/tests/host.c" /usr/lib/x86_64-linux-gnu/liblua5.4.so.0
 for model in "$here/model.sculta" "$root/roblox/examples/buggy.sculta" "$root/roblox/examples/house.sculta"; do
-  "$root/target/release/sculta-roblox" "$model" --luau "$tmp/Model.luau" --obj "$tmp/model.obj" --ground
+  "$root/target/release/sculta-roblox" "$model" --luau "$tmp/Model.luau" --obj "$tmp/model.obj" --rbxmx "$tmp/Parts.rbxmx" --ground
   "$LUAX_DIR/luax/target/release/luax" build "$LUAX_DIR/luax/lib/roblox.lx" "$root/roblox/loader.lx" --lib --target lua54 -o "$tmp/loader.lua"
   {
     cat "$here/fake_roblox.lua"
