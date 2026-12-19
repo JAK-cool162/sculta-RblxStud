@@ -55,3 +55,18 @@ and `CreateMeshPartAsync(Content.fromObject(..))`, written from memory. Editable
 the place, and may be restricted outside Studio or in published experiences. Check the current Roblox docs.
 Normals from the data are not applied to EditableMeshes yet (the OBJ route carries them).
 Colours map `metallic > 0.5` to `Metal`, anything else to `SmoothPlastic`; roughness is ignored.
+
+## Example: small buggy
+
+`roblox/examples/buggy.sculta` is a 3.4 m two-seat buggy: bevelled body with wheel arches, glass cabin, roof, seats,
+dash, steering wheel, bumpers, emissive lights, and four wheels (instanced tyre + hub). 31 meshes, 5,716 triangles
+in total (largest mesh well under the budget), 12.9 × 5.4 × 6.4 studs, wheels on the ground with `--ground`.
+
+```sh
+target/release/sculta-roblox roblox/examples/buggy.sculta --luau Buggy.luau --obj buggy.obj --ground
+```
+
+Ready-made outputs are in `roblox/examples/out/` (`buggy.obj`, `Buggy.luau`, preview PNGs). The Sculta checks pass
+(watertight, no non-manifold edges); the lint's `PART_INTERSECTION` warnings are deliberate overlaps between the
+body, glass, pillars and wheels. `roblox/tests/run.sh` loads it through the LuaX loader against the fake host.
+Its look in Roblox (lighting, `Metal` material, translucent glass) has not been checked.

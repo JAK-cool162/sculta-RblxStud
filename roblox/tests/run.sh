@@ -8,13 +8,16 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 (cd "$root" && cargo build -q --release -p sculta-roblox)
 (cd "$LUAX_DIR/luax" && cargo build -q --release)
 gcc -O1 -o "$tmp/host" "$LUAX_DIR/luax/../luau/tests/host.c" /usr/lib/x86_64-linux-gnu/liblua5.4.so.0
-"$root/target/release/sculta-roblox" "$here/model.sculta" --luau "$tmp/Model.luau" --obj "$tmp/model.obj" --ground
-"$LUAX_DIR/luax/target/release/luax" build "$LUAX_DIR/luax/lib/roblox.lx" "$root/roblox/loader.lx" --lib --target lua54 -o "$tmp/loader.lua"
-{
-  cat "$here/fake_roblox.lua"
-  echo "local data = (function()"; sed 's/^--!strict//' "$tmp/Model.luau"; echo "end)()"
-  echo "local Loader = (function()"; cat "$tmp/loader.lua"; echo "end)()"
-  echo "local expect = { objv = $(grep -c '^v ' "$tmp/model.obj"), objf = $(grep -c '^f ' "$tmp/model.obj") }"
-  cat "$here/check.lua"
-} > "$tmp/all.lua"
-"$tmp/host" "$tmp/all.lua"
+for model in "$here/model.sculta" "$root/roblox/examples/buggy.sculta"; do
+  "$root/target/release/sculta-roblox" "$model" --luau "$tmp/Model.luau" --obj "$tmp/model.obj" --ground
+  "$LUAX_DIR/luax/target/release/luax" build "$LUAX_DIR/luax/lib/roblox.lx" "$root/roblox/loader.lx" --lib --target lua54 -o "$tmp/loader.lua"
+  {
+    cat "$here/fake_roblox.lua"
+    echo "local data = (function()"; sed 's/^--!strict//' "$tmp/Model.luau"; echo "end)()"
+    echo "local Loader = (function()"; cat "$tmp/loader.lua"; echo "end)()"
+    echo "local expect = { objv = $(grep -c '^v ' "$tmp/model.obj"), objf = $(grep -c '^f ' "$tmp/model.obj") }"
+    cat "$here/check.lua"
+  } > "$tmp/all.lua"
+  "$tmp/host" "$tmp/all.lua"
+
+done

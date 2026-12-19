@@ -1,0 +1,64 @@
+# Small buggy. Front is +x, up is +z, metres. About 3.4 m long.
+L = 3.4
+W = 1.6
+wr = 0.36        # wheel radius
+ww = 0.28        # wheel width
+ax = 1.05        # axle offset from centre
+ty = 0.76        # wheel centre distance from centre line
+
+# Lower body with wheel arches cut out
+body = box(L, W, 0.55, at=(0, 0, 0.62))
+  | bevel(vertical, 0.18, segs=3)
+  | bevel(top_rim, 0.06, segs=2)
+  | cut(cyl(wr+0.07, 0.42, axis=y), at=[(ax, ty, 0.42), (ax, -ty, 0.42), (-ax, ty, 0.42), (-ax, -ty, 0.42)])
+  | mat("paint", color=(0.85, 0.18, 0.12), metallic=0.3, roughness=0.35)
+
+# Sloped hood and boot using a loft over the body
+hood = loft([
+    (0.90, [(0.25,-0.72),(1.55,-0.72),(1.55,0.72),(0.25,0.72)]),
+    (1.02, [(0.30,-0.66),(1.45,-0.66),(1.45,0.66),(0.30,0.66)])
+  ]) | bevel(all, 0.03) | mat("paint", color=(0.85, 0.18, 0.12), metallic=0.3, roughness=0.35)
+
+# Cabin: tapering greenhouse in glass, with a roof slab
+cabin = loft([
+    (0.88, [(-1.15,-0.62),(0.35,-0.62),(0.35,0.62),(-1.15,0.62)]),
+    (1.45, [(-0.95,-0.58),(0.05,-0.58),(0.05,0.58),(-0.95,0.58)])
+  ]) | mat("glass", color=(0.35, 0.55, 0.65), metallic=0.1, roughness=0.05, alpha=0.55)
+
+roof = box(1.1, 1.22, 0.07, at=(-0.45, 0, 1.485))
+  | bevel(vertical, 0.05, segs=2)
+  | mat("paint", color=(0.85, 0.18, 0.12), metallic=0.3, roughness=0.35)
+
+# Roll bar pillars at the cabin corners
+_pillar = cyl(0.04, 0.62, at=(0, 0, 1.17)) | mat("trim", color=(0.1,0.1,0.1), roughness=0.6)
+pillars = inst(_pillar, at=[(0.05,0.58,0),(0.05,-0.58,0),(-0.95,0.58,0),(-0.95,-0.58,0)])
+
+# Bumpers and lights
+bumper_f = box(0.16, 1.7, 0.16, at=(L/2+0.02, 0, 0.45)) | bevel(vertical, 0.06, segs=2) | mat("chrome", color=(0.8,0.8,0.85), metallic=1, roughness=0.15)
+bumper_r = box(0.16, 1.7, 0.16, at=(-L/2-0.02, 0, 0.45)) | bevel(vertical, 0.06, segs=2) | mat("chrome", color=(0.8,0.8,0.85), metallic=1, roughness=0.15)
+_head = cyl(0.12, 0.08, axis=x) | mat("lamp", color=(1.0,0.95,0.7), emissive=(1.0,0.9,0.5))
+headlights = inst(_head, at=[(L/2+0.0, 0.52, 0.72),(L/2+0.0, -0.52, 0.72)])
+_tail = box(0.06, 0.28, 0.1) | mat("tail", color=(0.9,0.05,0.05), emissive=(0.6,0,0))
+taillights = inst(_tail, at=[(-L/2-0.0, 0.55, 0.74),(-L/2-0.0, -0.55, 0.74)])
+
+# Wheels: black tyre torus + chrome hub, shared via instances
+_tyre = torus(wr-0.1, 0.1, segs=32, rings=12) | rot(90,0,0) | mat("rubber", color=(0.05,0.05,0.05), roughness=0.9)
+_hub = cyl(wr-0.12, ww, axis=y, segs=24) | mat("rim", color=(0.75,0.75,0.8), metallic=0.9, roughness=0.3)
+wheel_pos = [(ax, ty, wr), (ax, -ty, wr), (-ax, ty, wr), (-ax, -ty, wr)]
+tyres = inst(_tyre, at=wheel_pos)
+hubs = inst(_hub, at=wheel_pos)
+
+# Axles
+axle = cyl(0.05, 2*ty, axis=y, at=[(ax,0,wr),(-ax,0,wr)]) | mat("trim", color=(0.1,0.1,0.1), roughness=0.6)
+
+# Interior: two seats, dash and steering wheel, visible through the glass
+_seat = box(0.42, 0.5, 0.12) | bevel(all, 0.03) | mat("seat", color=(0.15,0.12,0.1), roughness=0.9)
+_back = box(0.1, 0.5, 0.42) | bevel(all, 0.03) | mat("seat", color=(0.15,0.12,0.1), roughness=0.9)
+seats = inst(_seat, at=[(-0.45, 0.32, 0.96),(-0.45, -0.32, 0.96)])
+seatbacks = inst(_back, at=[(-0.68, 0.32, 1.17),(-0.68, -0.32, 1.17)])
+dash = box(0.16, 1.2, 0.2, at=(0.0, 0, 1.0)) | mat("seat", color=(0.15,0.12,0.1), roughness=0.9)
+wheel_steer = torus(0.13, 0.015, segs=24, rings=8) | rot(0,70,0) | move(-0.12, -0.32, 1.12) | mat("trim", color=(0.1,0.1,0.1), roughness=0.6)
+
+# Grille and hood scoop
+grille = box(0.04, 0.9, 0.26, at=(L/2-0.01, 0, 0.62)) | mat("trim", color=(0.1,0.1,0.1), roughness=0.6)
+scoop = box(0.5, 0.4, 0.07, at=(1.0, 0, 1.06)) | bevel(all, 0.02) | mat("trim", color=(0.1,0.1,0.1), roughness=0.6)

@@ -1,6 +1,6 @@
 local model = Loader.build_model(data, workspace)
 assert(model.ClassName == "Model" and model.Parent == workspace)
-assert(#model.children == #data.parts and #data.parts == 2)
+assert(#model.children == #data.parts and #data.parts >= 1)
 local v, t = 0, 0
 for i, mp in ipairs(model.children) do
   local d = data.parts[i]
@@ -19,10 +19,12 @@ for i, mp in ipairs(model.children) do
   end
   v = v + #mp.mesh.verts; t = t + #mp.mesh.tris
 end
-assert(model.children[1].Material == "Metal", "steel should be Metal")
-assert(model.children[2].Material == "SmoothPlastic", "red should be SmoothPlastic")
-assert(math.abs(model.children[2].Color.R - 0.9) < 1e-6)
-assert(model.children[2].Transparency == 0)
+for i, mp in ipairs(model.children) do
+  local d = data.parts[i]
+  assert(mp.Material == (d.metallic > 0.5 and "Metal" or "SmoothPlastic"), "material " .. d.name)
+  assert(math.abs(mp.Color.R - d.color[1]) < 1e-6 and math.abs(mp.Color.B - d.color[3]) < 1e-6, "colour " .. d.name)
+  assert(math.abs(mp.Transparency - (1 - d.alpha)) < 1e-9, "transparency " .. d.name)
+end
 assert(v == expect.objv, "obj and luau disagree on vertices: " .. v .. " vs " .. expect.objv)
 assert(t == expect.objf, "obj and luau disagree on triangles")
 -- ground: lowest Y is 0
