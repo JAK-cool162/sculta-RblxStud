@@ -1,0 +1,66 @@
+fn finite(v: &V3) -> bool { v.x == v.x && v.y == v.y && v.z == v.z && v.x.abs() < 1000000.0 && v.y.abs() < 1000000.0 && v.z.abs() < 1000000.0 }
+
+fn main() {
+    for sp in vec!["oak", "pine", "birch"] {
+        let p = tree_preset(sp, 30.0, 7);
+        let t = grow_tree(&p);
+        let (lo, hi) = tree_bounds(&t);
+        println!("{}: {} segments, {} leaf clusters, height {:.1}, crown width {:.1}x{:.1}", sp, t.segs.len(), t.leaves.len(), hi.y, hi.x - lo.x, hi.z - lo.z);
+        assert!(t.segs.len() > 20 && t.segs.len() < 900);
+        assert!(t.leaves.len() > 10 && t.leaves.len() < 700);
+        for s in &t.segs {
+            assert!(finite(&s.a) && finite(&s.b));
+            assert!(s.ra >= s.rb - 0.000001);            // every segment tapers (or stays) toward its tip
+            assert!(s.rb > 0.0);
+            assert!(s.b.y > -0.001);                      // nothing below the ground (trunk base is at 0)
+            let l = vlen(&vsub(&s.b, &s.a));
+            assert!(l > 0.1 && l < 30.0);                  // no zero-length or runaway segments
+        }
+        for l in &t.leaves { assert!(finite(&l.pos) && l.r > 0.0 && l.pos.y > 0.0); }
+        // the trunk starts at the origin, thickest at the base, and the tree is taller than half the trunk
+        assert!(vlen(&t.segs[0].a) < 0.000001);
+        assert!((t.segs[0].ra - p.trunk_r).abs() < 0.000001);
+        assert!(hi.y > p.trunk_len * 0.8);
+        // trunk is thicker than any outer branch
+        let mut max_outer = 0.0;
+        for s in &t.segs { if s.level >= 2 && s.ra > max_outer { max_outer = s.ra; } }
+        assert!(max_outer < p.trunk_r);
+    }
+
+    // species differ in shape: a pine is narrower for its height than an oak
+    let oak = grow_tree(&tree_preset("oak", 30.0, 3));
+    let pine = grow_tree(&tree_preset("pine", 30.0, 3));
+    let (ol, oh) = tree_bounds(&oak);
+    let (pl, ph) = tree_bounds(&pine);
+    let oak_ratio = (oh.x - ol.x).max(oh.z - ol.z) / oh.y;
+    let pine_ratio = (ph.x - pl.x).max(ph.z - pl.z) / ph.y;
+    println!("width/height: oak {:.2}, pine {:.2}", oak_ratio, pine_ratio);
+    assert!(oak_ratio > pine_ratio);
+
+    // a pine is conical: the leaves in the upper third sit closer to the trunk than those in the lower third
+    let mut low_sum = 0.0; let mut low_n = 0.0; let mut high_sum = 0.0; let mut high_n = 0.0;
+    for l in &pine.leaves {
+        let off = (l.pos.x * l.pos.x + l.pos.z * l.pos.z).sqrt();
+        if l.pos.y < ph.y * 0.4 { low_sum += off; low_n += 1.0; }
+        if l.pos.y > ph.y * 0.7 { high_sum += off; high_n += 1.0; }
+    }
+    assert!(low_n > 3.0 && high_n > 3.0);
+    println!("pine mean leaf offset: low {:.1}, high {:.1}", low_sum / low_n, high_sum / high_n);
+    assert!(low_sum / low_n > high_sum / high_n);
+
+    // deterministic: same seed, same tree; different seed, different tree
+    let a = grow_tree(&tree_preset("oak", 30.0, 11));
+    let b = grow_tree(&tree_preset("oak", 30.0, 11));
+    let c = grow_tree(&tree_preset("oak", 30.0, 12));
+    assert_eq!(a.segs.len(), b.segs.len());
+    assert!(vlen(&vsub(&a.segs[a.segs.len() - 1].b, &b.segs[b.segs.len() - 1].b)) < 0.0000001);
+    assert!(a.segs.len() != c.segs.len() || vlen(&vsub(&a.segs[a.segs.len() - 1].b, &c.segs[c.segs.len() - 1].b)) > 0.001);
+
+    // many seeds: no NaNs or absurd sizes
+    for s in 1..40 {
+        let t = grow_tree(&tree_preset("oak", 20.0 + (s as float), s));
+        let (lo, hi) = tree_bounds(&t);
+        assert!(finite(&lo) && finite(&hi) && hi.y > 5.0);
+    }
+    println!("tree ok");
+}

@@ -106,3 +106,9 @@ mesh for a cutaway view. `house_cutaway.sculta` is the same script with them rem
 `roblox/examples/out/` (`house.obj`, `house_parts.rbxmx`, `House.luau`, `house_exterior.png`, `house_cutaway.png`, `house_plan.png`).
 All parts are watertight in Sculta; the loader test runs it against the fake host. Not checked in real Roblox.
 Interior walls share the exterior colour, and there is no ceiling other than the roof underside.
+
+## Studio plugin
+
+`roblox/plugin/` holds **Sculpt Tools**, a Studio plugin (Decylinder, Cut, DeZfight, NotClip, Cam Showcase, Tree). See
+[`roblox/plugin/README.md`](plugin/README.md). Parts named `cam_1`, `cam_2`, ... in a Sculta script become camera
+waypoints for its Cam Showcase tool instead of geometry.

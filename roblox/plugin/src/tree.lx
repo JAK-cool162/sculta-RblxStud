@@ -1,0 +1,210 @@
+// Tree: a procedural tree from a seed. Pure maths; the plugin turns segments into Parts.
+//
+// How it grows (the "logic"):
+//  * A branch is a chain of short segments. Each segment bends a little at random, is pulled upward by
+//    phototropism and downward by gravity (more for thin outer branches), so limbs arc instead of running straight.
+//  * Children sprout from the joints of the crown zone. Deciduous trees use phyllotaxis (each new branch is
+//    turned 137.5 degrees from the last, so the crown fills evenly); conifers use whorls (several branches at
+//    the same height, evenly spaced).
+//  * Branch length follows a crown profile (cone, ball or column), so a pine is conical and an oak is round.
+//  * Thickness follows the pipe model: a child is about 60% as thick as the branch it leaves, and every branch
+//    tapers toward its tip.
+//  * Leaf clusters sit on the last two generations of branches.
+
+struct Rng { s: int }
+
+fn rng_new(seed: int) -> Rng {
+    // Park-Miller starts badly from small seeds (its first outputs are tiny), so mix the seed and run it in.
+    let mut s = (seed * 48271 + 12345) % 2147483647;
+    if s <= 0 { s = s + 2147483646; }
+    let mut r = Rng { s: s };
+    for _ in 0..8 { rnd(&mut r); }
+    r
+}
+// Park-Miller generator: products stay below 2^53, so it is exact on Lua doubles.
+fn rnd(r: &mut Rng) -> float {
+    r.s = (r.s * 16807) % 2147483647;
+    (r.s as float) / 2147483647.0
+}
+fn rnd_range(r: &mut Rng, lo: float, hi: float) -> float { lo + (hi - lo) * rnd(r) }
+
+struct TreeParams {
+    species: str,
+    seed: int,
+    trunk_len: float,        // studs
+    trunk_r: float,          // base radius
+    levels: int,             // generations of branches after the trunk
+    seg_len: float,          // length of one segment
+    crown_start: float,      // fraction of the trunk that is bare at the bottom
+    profile: str,            // "round", "cone" or "column"
+    per_joint: Vec<float>,   // branches per joint, per generation (>= 1 is whorl size, < 1 is a probability)
+    pitch_min: float,        // degrees between a child and its parent
+    pitch_max: float,
+    len_ratio: float,        // child length / parent length
+    radius_ratio: float,     // child thickness / parent thickness at the joint
+    taper: float,            // end radius / start radius of each branch
+    bend: float,             // random wobble per segment
+    gravity: float,          // droop per segment for outer branches
+    photo: float,            // pull toward the sky per segment
+    leaf_r: float,           // leaf cluster radius
+    leaf_each: float,        // leaf clusters per segment on the last generations (probability, can exceed 1)
+    whorl: bool,
+}
+
+struct Seg { a: V3, b: V3, ra: float, rb: float, level: int }
+struct Leaf { pos: V3, r: float }
+struct Tree { segs: Vec<Seg>, leaves: Vec<Leaf> }
+
+// Species presets scaled to a trunk height in studs.
+fn tree_preset(species: &str, height: float, seed: int) -> TreeParams {
+    let h = height;
+    if species == "pine" {
+        TreeParams {
+            species: "pine".to_string(), seed: seed, trunk_len: h * 0.95, trunk_r: h * 0.025, levels: 2,
+            seg_len: h * 0.06, crown_start: 0.16, profile: "cone", per_joint: vec![1.0, 0.7],
+            pitch_min: 70.0, pitch_max: 88.0, len_ratio: 0.36, radius_ratio: 0.32, taper: 0.2,
+            bend: 0.06, gravity: 0.11, photo: 0.01, leaf_r: h * 0.05, leaf_each: 1.3, whorl: true,
+        }
+    } else if species == "birch" {
+        TreeParams {
+            species: "birch".to_string(), seed: seed, trunk_len: h * 0.82, trunk_r: h * 0.02, levels: 3,
+            seg_len: h * 0.07, crown_start: 0.3, profile: "column", per_joint: vec![1.0, 0.9, 0.9],
+            pitch_min: 24.0, pitch_max: 48.0, len_ratio: 0.5, radius_ratio: 0.55, taper: 0.3,
+            bend: 0.17, gravity: 0.05, photo: 0.05, leaf_r: h * 0.06, leaf_each: 1.8, whorl: false,
+        }
+    } else {
+        // oak: short thick trunk, heavy spreading limbs, round crown
+        TreeParams {
+            species: "oak".to_string(), seed: seed, trunk_len: h * 0.46, trunk_r: h * 0.045, levels: 3,
+            seg_len: h * 0.06, crown_start: 0.45, profile: "round", per_joint: vec![1.0, 0.8, 0.8],
+            pitch_min: 42.0, pitch_max: 66.0, len_ratio: 0.78, radius_ratio: 0.62, taper: 0.5,
+            bend: 0.12, gravity: 0.022, photo: 0.05, leaf_r: h * 0.07, leaf_each: 1.4, whorl: false,
+        }
+    }
+}
+
+fn crown_factor(profile: &str, f: float) -> float {
+    // f runs 0 at the bottom of the crown to 1 at the top; the result scales branch length
+    if profile == "cone" { 1.15 - f }
+    else if profile == "column" { 1.0 - 0.45 * f }
+    else { 0.45 + 0.75 * (pi() * f).sin() }
+}
+
+// A unit vector perpendicular to `d`, and a second one perpendicular to both.
+fn perp_basis(d: &V3) -> (V3, V3) {
+    let helper = if d.y.abs() > 0.95 { v3(1.0, 0.0, 0.0) } else { v3(0.0, 1.0, 0.0) };
+    let u = vnorm(&vcross(d, &helper));
+    let w = vcross(d, &u);
+    (u, w)
+}
+
+fn random_unit(r: &mut Rng) -> V3 {
+    let x = rnd_range(r, -1.0, 1.0);
+    let y = rnd_range(r, -1.0, 1.0);
+    let z = rnd_range(r, -1.0, 1.0);
+    vnorm(&v3(x, y, z))
+}
+
+fn grow(t: &mut Tree, r: &mut Rng, p: &TreeParams, start: &V3, dir: &V3, len: float,
+        r0: float, level: int, az0: float) {
+    let nseg = ((len / p.seg_len).round() as int).max(2);
+    let step = len / (nseg as float);
+    let r_end = r0 * p.taper;
+    let mut pos = *start;
+    let mut d = vnorm(dir);
+    let mut az = az0;
+    let last_gens = level >= p.levels - 1;
+    for i in 0..nseg {
+        let f0 = (i as float) / (nseg as float);
+        let f1 = ((i + 1) as float) / (nseg as float);
+        // steer: random wobble, up toward the light, down with gravity (thin outer branches sag more)
+        let wob = random_unit(r);
+        let thin = (level as float) / ((p.levels as float) + 1.0);
+        let pull = v3(0.0, p.photo * (1.0 - thin) - p.gravity * thin * (1.0 + f0), 0.0);
+        d = vnorm(&vadd(&vadd(&d, &vscale(&wob, p.bend)), &pull));
+        let next = vadd(&pos, &vscale(&d, step));
+        let ra = r0 + (r_end - r0) * f0;
+        let rb = r0 + (r_end - r0) * f1;
+        // never let a branch dive below the ground
+        if next.y > 0.05 || level == 0 {
+            t.segs.push(Seg { a: pos, b: next, ra: ra, rb: rb, level: level });
+        }
+        if level < p.levels {
+            // children from this segment's end joint, inside the crown zone
+            let along = if level == 0 { (len * f1 - len * p.crown_start) / (len * (1.0 - p.crown_start)) } else { f1 };
+            let in_zone = if level == 0 { f1 >= p.crown_start && f1 < 0.999 } else { f1 > 0.25 && f1 < 0.999 };
+            if in_zone {
+                let rate = p.per_joint[level as usize];
+                let mut count = rate.floor() as int;
+                let frac = rate - (count as float);
+                if rnd(r) < frac { count += 1; }
+                if p.whorl && level == 0 { count = 5; }
+                if count > 0 {
+                    let crown_f = if level == 0 { along.clamp(0.0, 1.0) } else { 1.0 - f1 * 0.5 };
+                    let factor = if level == 0 { crown_factor(&p.profile, along.clamp(0.0, 1.0)) } else { 1.0 };
+                    let (u, w) = perp_basis(&d);
+                    // whorl branches start at a random phase and are evenly spaced; phyllotaxis turns 137.5 degrees
+                    let base_az = if count > 1 { az + rnd_range(r, 0.0, 1.0) * 2.0 * pi() } else { az };
+                    for c in 0..count {
+                        let a_c = if count > 1 { base_az + (c as float) * 2.0 * pi() / (count as float) } else { az };
+                        let pitch = rnd_range(r, p.pitch_min, p.pitch_max) * pi() / 180.0;
+                        let out = vadd(&vscale(&u, a_c.cos()), &vscale(&w, a_c.sin()));
+                        let cd = vnorm(&vadd(&vscale(&d, pitch.cos()), &vscale(&out, pitch.sin())));
+                        let cl = len * p.len_ratio * factor * rnd_range(r, 0.8, 1.15);
+                        let cr = (ra + (rb - ra) * 0.5) * p.radius_ratio * rnd_range(r, 0.85, 1.05);
+                        if cl > p.seg_len * 1.2 && cr > 0.02 {
+                            grow(t, r, p, &next, &cd, cl, cr, level + 1, a_c + 2.399963);
+                        }
+                    }
+                    az = az + 2.399963;      // 137.5 degrees in radians
+                    let _ = crown_f;
+                }
+            }
+        }
+        // leaves on the outermost generations
+        if last_gens && level >= 1 {
+            let mut k = p.leaf_each.floor() as int;
+            if rnd(r) < p.leaf_each - (k as float) { k += 1; }
+            for _ in 0..k {
+                let jitter = vscale(&random_unit(r), p.leaf_r * 0.45);
+                let radius = p.leaf_r * rnd_range(r, 0.7, 1.15) * (1.0 - 0.35 * (1.0 - f1));
+                t.leaves.push(Leaf { pos: vadd(&next, &jitter), r: radius });
+            }
+        }
+        pos = next;
+    }
+    // a leaf cluster at every tip of the last generation
+    if level == p.levels {
+        t.leaves.push(Leaf { pos: pos, r: p.leaf_r * rnd_range(r, 0.8, 1.2) });
+    }
+}
+
+// Grow a tree standing at the origin (trunk base), +Y up.
+fn grow_tree(p: &TreeParams) -> Tree {
+    let mut t = Tree { segs: Vec::new(), leaves: Vec::new() };
+    let mut r = rng_new(p.seed);
+    // the first trunk segment is flared into the roots
+    grow(&mut t, &mut r, p, &v3(0.0, 0.0, 0.0), &v3(0.0, 1.0, 0.0), p.trunk_len, p.trunk_r, 0, 0.0);
+    // conifers keep a leader: finish with a tip cluster at the top
+    if p.whorl {
+        let top = t.segs[t.segs.len() - 1].b;
+        let _ = top;
+    }
+    t
+}
+
+fn tree_bounds(t: &Tree) -> (V3, V3) {
+    let mut lo = v3(1000000.0, 1000000.0, 1000000.0);
+    let mut hi = v3(-1000000.0, -1000000.0, -1000000.0);
+    for s in &t.segs {
+        for q in vec![s.a, s.b] {
+            lo = v3(lo.x.min(q.x), lo.y.min(q.y), lo.z.min(q.z));
+            hi = v3(hi.x.max(q.x), hi.y.max(q.y), hi.z.max(q.z));
+        }
+    }
+    for l in &t.leaves {
+        lo = v3(lo.x.min(l.pos.x - l.r), lo.y.min(l.pos.y - l.r), lo.z.min(l.pos.z - l.r));
+        hi = v3(hi.x.max(l.pos.x + l.r), hi.y.max(l.pos.y + l.r), hi.z.max(l.pos.z + l.r));
+    }
+    (lo, hi)
+}

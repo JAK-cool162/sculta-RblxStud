@@ -119,6 +119,9 @@ pub struct Primitive {
 pub struct Export {
     pub meshes: Vec<RobloxMesh>,
     pub primitives: Vec<Primitive>,
+    /// Camera waypoints from parts named `cam_1`, `cam_2`, ... (studs, Y-up). Those parts are not exported
+    /// as geometry; the Cam Showcase plugin tool walks them in order.
+    pub cam_points: Vec<[f64; 3]>,
     pub warnings: Vec<String>,
     /// Axis-aligned bounds in studs, `[min, max]`, Y-up.
     pub bounds: [[f64; 3]; 2],
@@ -162,9 +165,32 @@ pub fn export_scene(scene: &Scene, opts: &Options) -> Result<Export, String> {
         bounds: [[f64::INFINITY; 3], [f64::NEG_INFINITY; 3]],
         ..Export::default()
     };
+    let mut cams: Vec<(u64, [f64; 3])> = Vec::new();
     for (name, mesh) in &parts {
+        if let Some(n) = name.strip_prefix("cam_").and_then(|d| d.parse::<u64>().ok()) {
+            if mesh.verts.is_empty() {
+                continue;
+            }
+            let (mut lo, mut hi) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
+            for v in &mesh.verts {
+                let p = [v.x, v.y, v.z];
+                for i in 0..3 {
+                    lo[i] = lo[i].min(p[i]);
+                    hi[i] = hi[i].max(p[i]);
+                }
+            }
+            let c = to_roblox([
+                (lo[0] + hi[0]) / 2.0 * k,
+                (lo[1] + hi[1]) / 2.0 * k,
+                (lo[2] + hi[2]) / 2.0 * k,
+            ]);
+            cams.push((n, c));
+            continue;
+        }
         convert_part(name, mesh, k, cos_limit, opts.primitives, &mut out);
     }
+    cams.sort_by_key(|c| c.0);
+    out.cam_points = cams.into_iter().map(|c| c.1).collect();
     if out.meshes.is_empty() && out.primitives.is_empty() {
         return Err("scene has no triangles to export".into());
     }
@@ -179,6 +205,9 @@ pub fn export_scene(scene: &Scene, opts: &Options) -> Result<Export, String> {
         }
         for p in &mut out.primitives {
             p.cframe[1] += dy;
+        }
+        for c in &mut out.cam_points {
+            c[1] += dy;
         }
         lo[1] += dy;
         hi[1] += dy;
@@ -708,6 +737,10 @@ pub fn to_luau(ex: &Export) -> String {
             nums(&p.cframe)
         );
     }
+    o.push_str("\t},\n\tcamera = {\n");
+    for c in &ex.cam_points {
+        let _ = writeln!(o, "\t\t{{ {}, {}, {} }},", num(c[0]), num(c[1]), num(c[2]));
+    }
     o.push_str("\t},\n}\n");
     o
 }
@@ -746,6 +779,23 @@ pub fn to_rbxmx(ex: &Export, model_name: &str) -> String {
             "<Vector3 name=\"size\"><X>{}</X><Y>{}</Y><Z>{}</Z></Vector3>",
             num(p.size[0]), num(p.size[1]), num(p.size[2])
         );
+        o.push_str("</Properties></Item>\n");
+    }
+    for (i, c) in ex.cam_points.iter().enumerate() {
+        let _ = writeln!(o, "<Item class=\"Part\" referent=\"RBXC{}\"><Properties>", i + 1);
+        let _ = writeln!(o, "<string name=\"Name\">cam_{}</string>", i + 1);
+        let _ = writeln!(o, "<bool name=\"Anchored\">true</bool>");
+        let _ = writeln!(o, "<bool name=\"CanCollide\">false</bool>");
+        let _ = writeln!(
+            o,
+            "<CoordinateFrame name=\"CFrame\"><X>{}</X><Y>{}</Y><Z>{}</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>",
+            num(c[0]), num(c[1]), num(c[2])
+        );
+        let _ = writeln!(o, "<Color3uint8 name=\"Color3uint8\">{}</Color3uint8>", 0xFFFF_C833u32);
+        let _ = writeln!(o, "<token name=\"Material\">{}</token>", material_token("Neon"));
+        let _ = writeln!(o, "<float name=\"Transparency\">0.5</float>");
+        let _ = writeln!(o, "<token name=\"shape\">0</token>");
+        let _ = writeln!(o, "<Vector3 name=\"size\"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>");
         o.push_str("</Properties></Item>\n");
     }
     o.push_str("</Item>\n</roblox>\n");

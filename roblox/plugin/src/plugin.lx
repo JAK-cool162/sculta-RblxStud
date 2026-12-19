@@ -1,0 +1,522 @@
+// The Sculpt tools plugin: builds the dock widget and wires each button to the tool logic.
+
+fn vec3_of(v: &Vec<float>) -> V3 { v3(v[0], v[1], v[2]) }
+fn part_obb(p: &Part) -> Obb { obb_from_cframe(&cframe_of(p), &vec3_of(&size_of(p))) }
+fn float_vec3(v: &V3) -> Vec<float> { vec![v.x, v.y, v.z] }
+fn plural(n: int, one: &str, many: &str) -> String { if n == 1 { format!("{} {}", n, one) } else { format!("{} {}", n, many) } }
+fn changed(a: &Vec<float>, b: &Vec<float>) -> bool {
+    for i in 0..12 { if (a[i] - b[i]).abs() > 0.0001 { return true; } }
+    false
+}
+
+// Parts to work on: the selection (and everything inside selected Models), or the whole workspace.
+fn work_parts() -> Vec<Part> {
+    let sel = selection_deep();
+    if sel.len() > 0 { sel } else { all_parts(1500) }
+}
+
+// ----------------------------------------------------------------------------- Decylinder
+
+fn spawn_blocks(blocks: &Vec<BlockSpec>, name: &str, color: &Vec<float>, material: &str, transparency: float, parent: &Holder) -> int {
+    let model = new_model(name.to_string(), parent);
+    let mut n = 0;
+    for b in blocks {
+        let size = float_vec3(&b.size);
+        make_part(format!("{}_{}", name, n + 1), &b.cf, &size, color, material.to_string(), "Block".to_string(), transparency, &model);
+        n += 1;
+    }
+    n
+}
+
+fn do_decylinder_selected() {
+    let sides = get_number("dc_sides".to_string(), 12.0).floor() as int;
+    let thick = get_number("dc_thick".to_string(), 0.0);
+    let wall = if thick <= 0.0 { 1000000.0 } else { thick };
+    let mut done = 0;
+    let mut blocks_total = 0;
+    waypoint("Decylinder (before)".to_string());
+    let sel = selection();
+    for p in &sel {
+        if kind_of(p) == "Cylinder" {
+            let blocks = decylinder_part(&cframe_of(p), &vec3_of(&size_of(p)), sides, wall);
+            let parent = parent_of(p);
+            blocks_total += spawn_blocks(&blocks, &format!("{}_faceted", name_of(p)), &color_of(p), &material_of(p), transparency_of(p), &parent);
+            destroy(p);
+            done += 1;
+        }
+    }
+    waypoint("Decylinder".to_string());
+    if done == 0 { say("Select one or more Cylinder-shaped Parts first.".to_string()); }
+    else { say(format!("Replaced {} with {} blocks.", plural(done, "cylinder", "cylinders"), blocks_total)); }
+}
+
+fn do_decylinder_new() {
+    let sides = get_number("dc_sides".to_string(), 12.0).floor() as int;
+    let thick = get_number("dc_thick".to_string(), 0.0);
+    let radius = get_number("dc_radius".to_string(), 6.0);
+    let height = get_number("dc_height".to_string(), 12.0);
+    let wall = if thick <= 0.0 { 1000000.0 } else { thick };
+    let sel = selection();
+    let mut centre = v3(0.0, height / 2.0, 0.0);
+    if sel.len() > 0 {
+        let o = part_obb(&sel[0]);
+        centre = v3(o.c.x, o.c.y + o.hy + height / 2.0, o.c.z);   // stand it on the first selected part
+    }
+    waypoint("Decylinder (before)".to_string());
+    let blocks = decylinder_upright(centre.x, centre.y, centre.z, radius, height, sides, wall);
+    let n = spawn_blocks(&blocks, "FacetedCylinder", &vec![0.7, 0.7, 0.72], "SmoothPlastic", 0.0, &workspace());
+    waypoint("Decylinder".to_string());
+    say(format!("Made a {}-sided cylinder from {} blocks.", sides.max(4), n));
+}
+
+// ----------------------------------------------------------------------------- Cut
+
+fn do_mark_cutters() {
+    let sel = selection();
+    for p in &sel { mark_cutter(p); }
+    say(format!("Marked {} as cutters (red, see-through). Move them over what to cut, then press Cut.", plural(sel.len(), "part", "parts")));
+}
+
+fn do_unmark_cutters() {
+    let sel = selection();
+    for p in &sel { unmark_cutter(p); }
+    say(format!("Unmarked {}.", plural(sel.len(), "part", "parts")));
+}
+
+fn contains_part(list: &Vec<Part>, p: &Part) -> bool {
+    for q in list { if same(q, p) { return true; } }
+    false
+}
+
+fn do_cut() {
+    let cs = cutters();
+    if cs.len() == 0 { say("No cutters. Select parts and press Mark as cutter first.".to_string()); return; }
+    let keep = get_toggle("cut_keep".to_string());
+    // every target part that touches a cutter, once
+    let mut targets: Vec<Part> = Vec::new();
+    let mut touched: Vec<Vec<Part>> = Vec::new();
+    for c in &cs {
+        let t = touching(c);
+        touched.push(t);
+    }
+    for t in &touched { for p in t { if !contains_part(&targets, p) { targets.push(*p); } } }
+    if targets.len() == 0 { say("The cutters do not touch any part.".to_string()); return; }
+    waypoint("Cut (before)".to_string());
+    let mut ok = 0;
+    let mut failed = 0;
+    let mut results: Vec<Part> = Vec::new();
+    for target in &targets {
+        let mut mine: Vec<Part> = Vec::new();
+        for i in 0..cs.len() { if contains_part(&touched[i], target) { mine.push(cs[i]); } }
+        match subtract(target, &mine) {
+            Some(res) => { replace(target, &res); results.push(res); ok += 1; }
+            None => { failed += 1; }
+        }
+    }
+    if !keep { for c in &cs { destroy(c); } }
+    waypoint("Cut".to_string());
+    select(&results);
+    if failed > 0 { say(format!("Cut {}; {} could not be cut (see Output).", plural(ok, "part", "parts"), failed)); }
+    else { say(format!("Cut {}. The result is a solid union you can still edit.", plural(ok, "part", "parts"))); }
+}
+
+// ----------------------------------------------------------------------------- DeZfight
+
+fn zparts_from(parts: &Vec<Part>) -> (Vec<ZPart>, Vec<int>) {
+    let mut zs: Vec<ZPart> = Vec::new();
+    let mut which: Vec<int> = Vec::new();
+    let mut i = 0;
+    for p in parts {
+        if kind_of(p) == "Block" { zs.push(ZPart { id: i, obb: part_obb(p) }); which.push(i); }
+        i += 1;
+    }
+    (zs, which)
+}
+
+fn do_zscan(fix: bool) {
+    let parts = work_parts();
+    let (zs, which) = zparts_from(&parts);
+    let policy = get_choice("z_policy".to_string());
+    let delta = get_number("z_delta".to_string(), 0.02);
+    let tol = get_number("z_tol".to_string(), 0.01);
+    let found = find_zfights(&zs, tol, 0.0001);
+    if !fix {
+        let mut hit: Vec<Part> = Vec::new();
+        for c in &found { hit.push(parts[which[c.a.part as usize] as usize]); hit.push(parts[which[c.b.part as usize] as usize]); }
+        select(&hit);
+        say(format!("{} fighting in {} checked. The parts involved are selected.", plural(found.len(), "pair is", "pairs are"), plural(zs.len(), "block", "blocks")));
+        return;
+    }
+    let mut cfs: Vec<Vec<float>> = Vec::new();
+    let mut sizes: Vec<V3> = Vec::new();
+    for z in &zs {
+        let p = &parts[which[z.id as usize] as usize];
+        cfs.push(cframe_of(p));
+        sizes.push(vec3_of(&size_of(p)));
+    }
+    waypoint("DeZfight (before)".to_string());
+    let r = dezfight(&zs, &cfs, &sizes, &policy, tol, delta, 6);
+    let mut touched = 0;
+    for (k, z) in zs.iter().enumerate() {
+        let p = &parts[which[z.id as usize] as usize];
+        let b = &r.parts[k];
+        if changed(&cfs[k], &b.cf) || (sizes[k].x - b.size.x).abs() + (sizes[k].y - b.size.y).abs() + (sizes[k].z - b.size.z).abs() > 0.0001 {
+            set_cframe_size(p, &b.cf, &float_vec3(&b.size));
+            touched += 1;
+        }
+    }
+    waypoint("DeZfight".to_string());
+    say(format!("Fixed {} fights by moving {}. {} left.", found.len(), plural(touched, "part", "parts"), r.remaining));
+}
+
+// ----------------------------------------------------------------------------- NotClip
+
+fn clip_items(parts: &Vec<Part>) -> Vec<Item> {
+    let by_model = get_toggle("nc_samemodel".to_string());
+    let lock_anchored = get_toggle("nc_anchored".to_string());
+    let mut items: Vec<Item> = Vec::new();
+    let mut i = 0;
+    for p in parts {
+        let k = kind_of(p);
+        if k == "Block" || k == "Cylinder" || k == "Mesh" || k == "Union" || k == "Wedge" {
+            items.push(Item { id: i, obb: part_obb(p), group: if by_model { group_of(p) } else { 0 }, locked: lock_anchored && anchored_of(p) });
+        }
+        i += 1;
+    }
+    items
+}
+
+fn do_clip_scan() {
+    let parts = work_parts();
+    let items = clip_items(&parts);
+    let clips = find_clips(&items, get_number("nc_eps".to_string(), 0.02), get_toggle("nc_samemodel".to_string()));
+    let mut hit: Vec<Part> = Vec::new();
+    for c in &clips { hit.push(parts[items[c.a as usize].id as usize]); hit.push(parts[items[c.b as usize].id as usize]); }
+    select(&hit);
+    say(format!("{} clip in {} checked. The parts involved are selected.", plural(clips.len(), "pair", "pairs"), plural(items.len(), "part", "parts")));
+}
+
+fn do_clip_fix() {
+    let parts = work_parts();
+    let items = clip_items(&parts);
+    let policy = get_choice("nc_policy".to_string());
+    let eps = get_number("nc_eps".to_string(), 0.02);
+    waypoint("NotClip (before)".to_string());
+    let r = resolve_clips(&items, &policy, eps, 30, get_toggle("nc_samemodel".to_string()));
+    let mut moved_n = 0;
+    let mut deleted = 0;
+    for a in &r.actions {
+        let p = &parts[a.id as usize];
+        if a.kind == "delete" { destroy(p); deleted += 1; }
+        else {
+            let mut cf = cframe_of(p);
+            cf[0] = cf[0] + a.d.x; cf[1] = cf[1] + a.d.y; cf[2] = cf[2] + a.d.z;
+            set_cframe(p, &cf);
+            moved_n += 1;
+        }
+    }
+    waypoint("NotClip".to_string());
+    say(format!("Moved {}, deleted {}. {} still clip.", plural(moved_n, "part", "parts"), deleted, r.unresolved));
+}
+
+// Live guard: while on, a tracked part that is moved into another part is put back where it was.
+struct Guard { parts: Vec<Part>, last: Vec<Vec<float>>, handle: Vec<Handle> }
+
+fn guard_frame(g: &mut Guard) {
+    let eps = get_number("nc_eps".to_string(), 0.02);
+    for i in 0..g.parts.len() {
+        let now = cframe_of(&g.parts[i]);
+        if !changed(&now, &g.last[i]) { continue; }
+        let me = obb_from_cframe(&now, &vec3_of(&size_of(&g.parts[i])));
+        let others = all_parts(1500);
+        let mut blocked = false;
+        for o in &others {
+            if same(o, &g.parts[i]) { continue; }
+            let ob = part_obb(o);
+            if obb_near(&me, &ob) { match obb_overlap(&me, &ob, eps) { Some(_) => { blocked = true; } None => {} } }
+            if blocked { break; }
+        }
+        if blocked {
+            set_cframe(&g.parts[i], &g.last[i]);
+            say(format!("{} can't go there: it would clip another part.", name_of(&g.parts[i])));
+        } else {
+            g.last[i] = now;
+        }
+    }
+}
+
+fn toggle_guard(g: &mut Guard) {
+    if g.handle.len() > 0 {
+        stop(&g.handle[0]);
+        g.handle = Vec::new();
+        say("Clip guard off.".to_string());
+        return;
+    }
+    g.parts = selection();
+    g.last = Vec::new();
+    for p in &g.parts { g.last.push(cframe_of(p)); }
+    if g.parts.len() == 0 { say("Select the parts to guard first.".to_string()); return; }
+    g.handle.push(frames(|_dt: float| { guard_frame(g); }));
+    say(format!("Guarding {}. Press again to stop.", plural(g.parts.len(), "part", "parts")));
+}
+
+// ----------------------------------------------------------------------------- Cam Showcase
+
+struct Cam { waypoints: Vec<V3>, handle: Vec<Handle>, saved: Vec<Vec<float>>, dist: float, angle: float }
+
+fn cam_stop(c: &mut Cam, restore: bool) {
+    if c.handle.len() > 0 { stop(&c.handle[0]); c.handle = Vec::new(); }
+    if restore && c.saved.len() > 0 { cam_restore(&c.saved[0]); }
+    c.saved = Vec::new();
+}
+
+fn cam_begin(c: &mut Cam) {
+    cam_stop(c, false);
+    c.saved.push(cam_cframe());
+}
+
+fn cam_add_waypoint(c: &mut Cam) {
+    let cf = cam_cframe();
+    c.waypoints.push(v3(cf[0], cf[1], cf[2]));
+    say(format!("Waypoint {} added at the camera position.", c.waypoints.len()));
+}
+
+fn cam_clear(c: &mut Cam) {
+    c.waypoints = Vec::new();
+    say("Waypoints cleared.".to_string());
+}
+
+// Save waypoints as small invisible parts cam_1, cam_2, ... so they stay in the place file.
+fn cam_save(c: &mut Cam) {
+    let model = new_model("ShowcasePath".to_string(), &workspace());
+    let mut i = 0;
+    for w in &c.waypoints {
+        i += 1;
+        make_part(format!("cam_{}", i), &identity_cf(w.x, w.y, w.z), &vec![0.5, 0.5, 0.5], &vec![1.0, 0.8, 0.2], "Neon".to_string(), "Ball".to_string(), 0.4, &model);
+    }
+    say(format!("Saved {} as parts in a ShowcasePath model.", plural(c.waypoints.len(), "waypoint", "waypoints")));
+}
+
+// Waypoints from parts named cam_1, cam_2, ... (from the selection, or the whole place), in numeric order.
+fn cam_load(c: &mut Cam) {
+    let parts = work_parts();
+    let mut numbered: Vec<(int, V3)> = Vec::new();
+    for p in &parts {
+        let n = name_of(p);
+        if n.starts_with("cam_") {
+            match n.replace("cam_", "").parse_int() {
+                Some(k) => { let cf = cframe_of(p); numbered.push((k, v3(cf[0], cf[1], cf[2]))); }
+                None => {}
+            }
+        }
+    }
+    // insertion sort by number (lists are short)
+    for i in 1..numbered.len() {
+        let mut j = i;
+        while j > 0 && numbered[j - 1].0 > numbered[j].0 {
+            let tmp = numbered[j];
+            numbered[j] = numbered[j - 1];
+            numbered[j - 1] = tmp;
+            j -= 1;
+        }
+    }
+    c.waypoints = Vec::new();
+    for (_, w) in &numbered { c.waypoints.push(*w); }
+    say(format!("Loaded {} from parts named cam_N.", plural(c.waypoints.len(), "waypoint", "waypoints")));
+}
+
+fn run_path(c: &mut Cam, path: Path) {
+    let speed = get_number("cam_speed".to_string(), 8.0);
+    let ahead = get_number("cam_ahead".to_string(), 6.0);
+    c.dist = 0.0;
+    cam_begin(c);
+    c.handle.push(frames(|dt: float| {
+        let s = eased_speed(&path, c.dist, speed, 6.0);
+        c.dist = advance(&path, c.dist, dt, s);
+        let pose = walk_pose(&path, c.dist, ahead);
+        cam_look_at(pose.pos.x, pose.pos.y, pose.pos.z, pose.look.x, pose.look.y, pose.look.z);
+        if !path.closed && c.dist >= path.total - 0.001 { say("Walk-through finished.".to_string()); cam_stop(c, false); }
+    }));
+}
+
+fn cam_walk(c: &mut Cam) {
+    if c.waypoints.len() < 2 { say("Add at least 2 waypoints (fly the camera there, press Add waypoint).".to_string()); return; }
+    let path = make_path(&c.waypoints, get_toggle("cam_loop".to_string()), 24);
+    say(format!("Walking {:.0} studs. Press Stop to end and restore the camera.", path.total));
+    run_path(c, path);
+}
+
+fn bounds_of(parts: &Vec<Part>) -> (V3, V3) {
+    let mut lo = v3(1000000.0, 1000000.0, 1000000.0);
+    let mut hi = v3(-1000000.0, -1000000.0, -1000000.0);
+    for p in parts {
+        let o = part_obb(p);
+        for sx in vec![-1.0, 1.0] { for sy in vec![-1.0, 1.0] { for sz in vec![-1.0, 1.0] {
+            let q = vadd(&o.c, &vadd(&vadd(&vscale(&o.ax, sx * o.hx), &vscale(&o.ay, sy * o.hy)), &vscale(&o.az, sz * o.hz)));
+            lo = v3(lo.x.min(q.x), lo.y.min(q.y), lo.z.min(q.z));
+            hi = v3(hi.x.max(q.x), hi.y.max(q.y), hi.z.max(q.z));
+        } } }
+    }
+    (lo, hi)
+}
+
+fn cam_perimeter(c: &mut Cam) {
+    let parts = work_parts();
+    if parts.len() == 0 { say("Nothing to circle.".to_string()); return; }
+    let (lo, hi) = bounds_of(&parts);
+    let eye = get_number("cam_eye".to_string(), 5.0);
+    let margin = 0.35 * (hi.x - lo.x).max(hi.z - lo.z) + 6.0;
+    let wps = perimeter_waypoints(&lo, &hi, margin, lo.y, eye);
+    let path = make_path(&wps, true, 16);
+    say("Flying around the outside. Press Stop to end.".to_string());
+    // look at the model's centre instead of ahead
+    let centre = vlerp(&lo, &hi, 0.5);
+    let speed = get_number("cam_speed".to_string(), 8.0);
+    c.dist = 0.0;
+    cam_begin(c);
+    c.handle.push(frames(|dt: float| {
+        c.dist = advance(&path, c.dist, dt, speed * 1.5);
+        let p = path_at(&path, c.dist);
+        cam_look_at(p.x, p.y, p.z, centre.x, centre.y, centre.z);
+    }));
+}
+
+fn cam_orbit(c: &mut Cam) {
+    let parts = work_parts();
+    if parts.len() == 0 { say("Nothing to orbit.".to_string()); return; }
+    let (lo, hi) = bounds_of(&parts);
+    let centre = vlerp(&lo, &hi, 0.5);
+    let radius = frame_radius(&lo, &hi, cam_fov());
+    let height = (hi.y - lo.y) * 0.35;
+    let period = get_number("cam_period".to_string(), 20.0).max(2.0);
+    c.angle = 0.0;
+    cam_begin(c);
+    say("Orbiting the selection. Press Stop to end.".to_string());
+    c.handle.push(frames(|dt: float| {
+        c.angle = c.angle + dt * 2.0 * pi() / period;
+        let pose = orbit_pose(&centre, radius, height, c.angle);
+        cam_look_at(pose.pos.x, pose.pos.y, pose.pos.z, pose.look.x, pose.look.y, pose.look.z);
+    }));
+}
+
+// ----------------------------------------------------------------------------- Tree
+
+fn bark_color(species: &str, level: int) -> Vec<float> {
+    if species == "birch" { if level <= 1 { vec![0.88, 0.86, 0.8] } else { vec![0.3, 0.24, 0.2] } }
+    else if species == "pine" { vec![0.33, 0.21, 0.14] }
+    else { vec![0.38, 0.27, 0.17] }
+}
+
+fn leaf_color(species: &str, r: &mut Rng) -> Vec<float> {
+    let j = rnd_range(r, -0.07, 0.07);
+    if species == "birch" { vec![0.5 + j, 0.72 + j, 0.22] }
+    else if species == "pine" { vec![0.12 + j * 0.5, 0.32 + j, 0.16 + j * 0.5] }
+    else { vec![0.2 + j, 0.5 + j, 0.16 + j * 0.5] }
+}
+
+fn do_tree() {
+    let species = get_choice("tree_species".to_string());
+    let height = get_number("tree_height".to_string(), 30.0).max(6.0);
+    let mut seed = get_number("tree_seed".to_string(), 0.0).floor() as int;
+    if seed <= 0 { seed = ((clock() * 1000.0).floor() as int) % 100000 + 1; }
+    let p = tree_preset(&species, height, seed);
+    let tree = grow_tree(&p);
+    let sel = selection();
+    let mut base = v3(0.0, 0.0, 0.0);
+    if sel.len() > 0 { let o = part_obb(&sel[0]); base = v3(o.c.x, o.c.y + o.hy, o.c.z); }
+    waypoint("Tree (before)".to_string());
+    let model = new_model(format!("Tree_{}_{}", species, seed), &workspace());
+    let mut n = 0;
+    for s in &tree.segs {
+        let d = vsub(&s.b, &s.a);
+        let len = vlen(&d);
+        let radius = ((s.ra + s.rb) / 2.0).max(0.12);
+        let (u, w) = perp_basis(&vnorm(&d));
+        let mid = vadd(&base, &vlerp(&s.a, &s.b, 0.5));
+        let cf = cf_from_axes(&mid, &vnorm(&d), &u, &w);       // Roblox cylinders run along local X
+        make_part(format!("branch_{}", n + 1), &cf, &vec![len * 1.06 + radius * 0.3, radius * 2.0, radius * 2.0],
+                  &bark_color(&species, s.level), "Wood".to_string(), "Cylinder".to_string(), 0.0, &model);
+        n += 1;
+    }
+    let mut rc = rng_new(seed + 99);
+    let mut m = 0;
+    for l in &tree.leaves {
+        m += 1;
+        let pos = vadd(&base, &l.pos);
+        make_part(format!("leaves_{}", m), &identity_cf(pos.x, pos.y, pos.z), &vec![l.r * 2.0, l.r * 2.0, l.r * 2.0],
+                  &leaf_color(&species, &mut rc), "Grass".to_string(), "Ball".to_string(), 0.0, &model);
+    }
+    waypoint("Tree".to_string());
+    say(format!("Planted a {} (seed {}): {} branches and {} leaf clusters. Press again for a different one.", species, seed, n, m));
+}
+
+// ----------------------------------------------------------------------------- UI
+
+fn build_ui(guard: &mut Guard, cam: &mut Cam) {
+    ui_open();
+    ui_status();
+
+    ui_section("Decylinder".to_string());
+    ui_note("Turns a Cylinder part into flat, sharp-edged blocks (low-poly look), or makes a new faceted cylinder.".to_string());
+    ui_number("dc_sides".to_string(), "Sides (4 or more)".to_string(), 12.0);
+    ui_number("dc_thick".to_string(), "Wall thickness (0 = solid)".to_string(), 0.0);
+    ui_button("Decylinder selected cylinders".to_string(), || { do_decylinder_selected(); });
+    ui_number("dc_radius".to_string(), "New: radius".to_string(), 6.0);
+    ui_number("dc_height".to_string(), "New: height".to_string(), 12.0);
+    ui_button("Make faceted cylinder".to_string(), || { do_decylinder_new(); });
+
+    ui_section("Cut".to_string());
+    ui_note("Mark parts as cutters, drag them over what you want to cut, press Cut. Parts they touch get a hole.".to_string());
+    ui_button("Mark selected as cutter".to_string(), || { do_mark_cutters(); });
+    ui_button("Unmark selected".to_string(), || { do_unmark_cutters(); });
+    ui_toggle("cut_keep".to_string(), "Keep cutters after cutting".to_string(), false);
+    ui_button("Cut".to_string(), || { do_cut(); });
+
+    ui_section("DeZfight".to_string());
+    ui_note("Finds faces in the same place that flicker, and moves one by a hair. Uses the selection, or every part.".to_string());
+    ui_choice("z_policy".to_string(), "Who moves".to_string(), "smaller_up,larger_down,later_up".to_string(), 0);
+    ui_number("z_delta".to_string(), "Nudge (studs)".to_string(), 0.02);
+    ui_number("z_tol".to_string(), "Same plane within".to_string(), 0.01);
+    ui_button("Scan Z-fighting (select the parts)".to_string(), || { do_zscan(false); });
+    ui_button("Fix Z-fighting".to_string(), || { do_zscan(true); });
+
+    ui_section("NotClip".to_string());
+    ui_note("Finds parts that go through each other. Fix pushes the smaller one out, or deletes it. Guard blocks moves that would clip.".to_string());
+    ui_choice("nc_policy".to_string(), "When parts clip".to_string(), "push,delete,push_delete".to_string(), 0);
+    ui_number("nc_eps".to_string(), "Overlap allowed (studs)".to_string(), 0.02);
+    ui_toggle("nc_samemodel".to_string(), "Ignore overlaps inside one Model".to_string(), false);
+    ui_toggle("nc_anchored".to_string(), "Anchored parts never move".to_string(), false);
+    ui_button("Scan clipping (select the parts)".to_string(), || { do_clip_scan(); });
+    ui_button("Fix clipping".to_string(), || { do_clip_fix(); });
+    ui_button("Guard selected parts on/off".to_string(), || { toggle_guard(guard); });
+
+    ui_section("Cam Showcase".to_string());
+    ui_note("Fly the Studio camera there, press Add waypoint at each spot, then Walk. Or orbit / circle a model.".to_string());
+    ui_number("cam_speed".to_string(), "Speed (studs/s)".to_string(), 8.0);
+    ui_number("cam_ahead".to_string(), "Look ahead (studs)".to_string(), 6.0);
+    ui_number("cam_eye".to_string(), "Eye height (studs)".to_string(), 5.0);
+    ui_number("cam_period".to_string(), "Orbit seconds per turn".to_string(), 20.0);
+    ui_toggle("cam_loop".to_string(), "Loop the walk".to_string(), false);
+    ui_button("Add waypoint (camera position)".to_string(), || { cam_add_waypoint(cam); });
+    ui_button("Walk through waypoints".to_string(), || { cam_walk(cam); });
+    ui_button("Orbit selection".to_string(), || { cam_orbit(cam); });
+    ui_button("Fly around selection (outside)".to_string(), || { cam_perimeter(cam); });
+    ui_button("Stop and restore camera".to_string(), || { cam_stop(cam, true); say("Stopped.".to_string()); });
+    ui_button("Load waypoints from parts named cam_N".to_string(), || { cam_load(cam); });
+    ui_button("Save waypoints as parts".to_string(), || { cam_save(cam); });
+    ui_button("Clear waypoints".to_string(), || { cam_clear(cam); });
+
+    ui_section("Tree".to_string());
+    ui_note("Grows a tree from branches and leaf clusters. Select a part (the ground) to plant on its top.".to_string());
+    ui_choice("tree_species".to_string(), "Species".to_string(), "oak,pine,birch".to_string(), 0);
+    ui_number("tree_height".to_string(), "Height (studs)".to_string(), 30.0);
+    ui_number("tree_seed".to_string(), "Seed (0 = random)".to_string(), 0.0);
+    ui_button("Plant tree".to_string(), || { do_tree(); });
+}
+
+fn main() {
+    let mut guard = Guard { parts: Vec::new(), last: Vec::new(), handle: Vec::new() };
+    let mut cam = Cam { waypoints: Vec::new(), handle: Vec::new(), saved: Vec::new(), dist: 0.0, angle: 0.0 };
+    build_ui(&mut guard, &mut cam);
+    say("Sculpt tools ready.".to_string());
+}

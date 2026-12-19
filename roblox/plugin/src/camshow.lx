@@ -1,0 +1,110 @@
+// Cam Showcase: smooth camera paths. Pure maths; the plugin applies the result to the Studio camera.
+//
+//  * walk-through: a Catmull-Rom spline through recorded waypoints, driven at constant speed
+//  * orbit: a turntable around a model
+//  * perimeter: a loop around a model's bounding box, for a quick exterior fly-by
+
+struct Path { pts: Vec<V3>, cum: Vec<float>, total: float, closed: bool }
+struct Pose { pos: V3, look: V3 }
+
+fn catmull(p0: &V3, p1: &V3, p2: &V3, p3: &V3, t: float) -> V3 {
+    let t2 = t * t;
+    let t3 = t2 * t;
+    let f = |a: float, b: float, c: float, d: float| -> float {
+        0.5 * ((2.0 * b) + (c - a) * t + (2.0 * a - 5.0 * b + 4.0 * c - d) * t2 + (3.0 * b - a - 3.0 * c + d) * t3)
+    };
+    v3(f(p0.x, p1.x, p2.x, p3.x), f(p0.y, p1.y, p2.y, p3.y), f(p0.z, p1.z, p2.z, p3.z))
+}
+
+// Dense polyline along the spline through `wps`, with its cumulative length.
+fn make_path(wps: &Vec<V3>, closed: bool, per_seg: int) -> Path {
+    let n = wps.len();
+    let mut pts: Vec<V3> = Vec::new();
+    if n == 0 { return Path { pts: pts, cum: Vec::new(), total: 0.0, closed: closed }; }
+    if n == 1 { pts.push(wps[0]); return Path { pts: pts, cum: vec![0.0], total: 0.0, closed: closed }; }
+    let segs = if closed { n } else { n - 1 };
+    for s in 0..segs {
+        let i1 = s;
+        let i2 = (s + 1) % n;
+        let i0 = if closed { (s + n - 1) % n } else if s == 0 { 0 } else { s - 1 };
+        let i3 = if closed { (s + 2) % n } else if s + 2 >= n { n - 1 } else { s + 2 };
+        for k in 0..per_seg {
+            let t = (k as float) / (per_seg as float);
+            pts.push(catmull(&wps[i0], &wps[i1], &wps[i2], &wps[i3], t));
+        }
+    }
+    if closed { pts.push(wps[0]); } else { pts.push(wps[n - 1]); }
+    let mut cum: Vec<float> = vec![0.0];
+    let mut total = 0.0;
+    for i in 1..pts.len() {
+        total += vlen(&vsub(&pts[i], &pts[i - 1]));
+        cum.push(total);
+    }
+    Path { pts: pts, cum: cum, total: total, closed: closed }
+}
+
+// Position at arc length `d` (wraps on a closed path, clamps on an open one).
+fn path_at(p: &Path, d: float) -> V3 {
+    let n = p.pts.len();
+    if n == 0 { return v3(0.0, 0.0, 0.0); }
+    if n == 1 || p.total <= 0.0 { return p.pts[0]; }
+    let mut dist = d;
+    if p.closed {
+        dist = dist - (dist / p.total).floor() * p.total;
+    } else {
+        dist = dist.clamp(0.0, p.total);
+    }
+    // binary search for the segment containing dist
+    let mut lo = 0;
+    let mut hi = n - 1;
+    while hi - lo > 1 {
+        let mid = (lo + hi) / 2;
+        if p.cum[mid] <= dist { lo = mid; } else { hi = mid; }
+    }
+    let span = p.cum[hi] - p.cum[lo];
+    let t = if span > 0.0000001 { (dist - p.cum[lo]) / span } else { 0.0 };
+    vlerp(&p.pts[lo], &p.pts[hi], t)
+}
+
+// Walk-through pose: stand at `d`, look at the point `look_ahead` studs further on, which makes the camera
+// turn into corners smoothly before reaching them.
+fn walk_pose(p: &Path, d: float, look_ahead: float) -> Pose {
+    let here = path_at(p, d);
+    let ahead = path_at(p, d + look_ahead);
+    Pose { pos: here, look: ahead }
+}
+
+fn orbit_pose(centre: &V3, radius: float, height: float, angle: float) -> Pose {
+    Pose { pos: v3(centre.x + radius * angle.cos(), centre.y + height, centre.z + radius * angle.sin()), look: *centre }
+}
+
+// Distance at which a box with the given extents fills the view (vertical field of view in degrees).
+fn frame_radius(min: &V3, max: &V3, fov_deg: float) -> float {
+    let ext = vsub(max, min);
+    let half = 0.5 * (ext.x * ext.x + ext.y * ext.y + ext.z * ext.z).sqrt();
+    let t = (fov_deg * pi() / 360.0).tan();
+    1.15 * half / t
+}
+
+// A closed loop of waypoints around a bounding box at `margin` studs out and `eye` studs above `floor_y`.
+fn perimeter_waypoints(min: &V3, max: &V3, margin: float, floor_y: float, eye: float) -> Vec<V3> {
+    let y = floor_y + eye;
+    let (x0, x1, z0, z1) = (min.x - margin, max.x + margin, min.z - margin, max.z + margin);
+    let (xm, zm) = ((x0 + x1) / 2.0, (z0 + z1) / 2.0);
+    vec![v3(x0, y, z0), v3(xm, y, z0), v3(x1, y, z0), v3(x1, y, zm), v3(x1, y, z1), v3(xm, y, z1),
+         v3(x0, y, z1), v3(x0, y, zm)]
+}
+
+// Move along the path for `dt` seconds at `speed` studs/second. Returns the new distance; an open path stops at its end.
+fn advance(p: &Path, d: float, dt: float, speed: float) -> float {
+    let nd = d + dt * speed;
+    if p.closed { nd - (nd / p.total).floor() * p.total } else { nd.min(p.total) }
+}
+
+// Ease in and out over the first and last `ramp` studs, so the walk starts and stops gently.
+fn eased_speed(p: &Path, d: float, speed: float, ramp: float) -> float {
+    if p.closed || ramp <= 0.0 { return speed; }
+    let a = (d / ramp).clamp(0.15, 1.0);
+    let b = ((p.total - d) / ramp).clamp(0.15, 1.0);
+    speed * a.min(b)
+}

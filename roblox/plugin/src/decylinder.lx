@@ -1,0 +1,51 @@
+// Decylinder: approximate a cylinder with flat, sharp-edged Block parts.
+//
+// A ring of `sides` blocks around a vertical axis. Each block is as long as the outer side of the
+// regular polygon, so neighbours meet in an exact mitre (the overlap sits inside the wall, hidden).
+// With `thickness` equal to the full apothem the wall becomes a solid prism.
+
+// `radius` is the circle the polygon corners touch (what a Cylinder Part of that radius covers).
+// The axis is the local Y of `axes` (right, up, back unit vectors), centred at `centre`.
+fn decylinder_blocks(centre: &V3, right: &V3, up: &V3, back: &V3,
+                     radius: float, height: float, sides: int, thickness: float) -> Vec<BlockSpec> {
+    // 4 is the minimum: with square blocks a 3-sided prism would need mitred ends (wedges).
+    let n = if sides < 4 { 4 } else { sides };
+    let step = 2.0 * pi() / (n as float);
+    let apothem = radius * (step / 2.0).cos();
+    let side_len = 2.0 * apothem * (step / 2.0).tan();
+    let t = thickness.clamp(0.001, apothem);
+    let mut out: Vec<BlockSpec> = Vec::new();
+    for i in 0..n {
+        let a = step * (i as float);
+        // d points from the axis out to the middle of side i, e along the side (local frame)
+        let dx = a.cos();
+        let dz = a.sin();
+        let d = vadd(&vscale(right, dx), &vscale(back, dz));
+        let e = vadd(&vscale(right, 0.0 - dz), &vscale(back, dx));
+        let mid = vadd(centre, &vscale(&d, apothem - t / 2.0));
+        // columns right=e, up=up, back=-d keep the frame right-handed
+        let cf = cf_from_axes(&mid, &e, up, &vscale(&d, -1.0));
+        out.push(BlockSpec { cf: cf, size: v3(side_len, height, t) });
+    }
+    out
+}
+
+// Upright cylinder at (x, y, z) with no rotation.
+fn decylinder_upright(x: float, y: float, z: float, radius: float, height: float,
+                      sides: int, thickness: float) -> Vec<BlockSpec> {
+    decylinder_blocks(&v3(x, y, z), &v3(1.0, 0.0, 0.0), &v3(0.0, 1.0, 0.0), &v3(0.0, 0.0, 1.0),
+                      radius, height, sides, thickness)
+}
+
+// A Roblox Cylinder Part runs along its local X axis, with Size = (length, diameter, diameter).
+// Converts it: the polygon's axis is the part's right vector.
+fn decylinder_part(cf: &Vec<float>, size: &V3, sides: int, thickness: float) -> Vec<BlockSpec> {
+    let right = v3(cf[3], cf[6], cf[9]);
+    let up = v3(cf[4], cf[7], cf[10]);
+    let back = v3(cf[5], cf[8], cf[11]);
+    let radius = (size.y.min(size.z)) / 2.0;
+    // polygon axis (its "up") is the part's right; build a right-handed frame (up, -right... ) around it
+    // frame: p_right = up, p_up = right, p_back = right x up... = -back? right x up = back, so p_back = -back
+    decylinder_blocks(&v3(cf[0], cf[1], cf[2]), &up, &right, &vscale(&back, -1.0),
+                      radius, size.x, sides, thickness)
+}

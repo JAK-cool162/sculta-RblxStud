@@ -1,0 +1,72 @@
+fn zp(id: int, x: float, y: float, z: float, sx: float, sy: float, sz: float) -> ZPart {
+    ZPart { id: id, obb: obb_from_cframe(&identity_cf(x, y, z), &v3(sx, sy, sz)) }
+}
+
+fn run(parts: &Vec<ZPart>, policy: &str) -> ZResult {
+    let mut cfs: Vec<Vec<float>> = Vec::new();
+    let mut sizes: Vec<V3> = Vec::new();
+    for p in parts {
+        cfs.push(vec![p.obb.c.x, p.obb.c.y, p.obb.c.z, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]);
+        sizes.push(v3(p.obb.hx * 2.0, p.obb.hy * 2.0, p.obb.hz * 2.0));
+    }
+    dezfight(parts, &cfs, &sizes, policy, 0.01, 0.02, 10)
+}
+
+fn main() {
+    // a plate lying on a slab: both top faces are at y = 2 and overlap -> Z-fight
+    let slab_and_plate = vec![zp(1, 0.0, 1.0, 0.0, 10.0, 2.0, 10.0), zp(2, 0.0, 1.5, 0.0, 4.0, 1.0, 4.0)];
+    let c = find_zfights(&slab_and_plate, 0.01, 0.0001);
+    assert_eq!(c.len(), 1);
+    assert!((c[0].area - 16.0).abs() < 0.0001);
+    println!("overlap area {:.2}", c[0].area);
+
+    // back-to-back faces (opposite normals) do not fight; neither do side-by-side parts
+    let stacked = vec![zp(1, 0.0, 0.5, 0.0, 4.0, 1.0, 4.0), zp(2, 0.0, 1.5, 0.0, 4.0, 1.0, 4.0)];
+    assert_eq!(find_zfights(&stacked, 0.01, 0.0001).len(), 0);
+    let apart = vec![zp(1, 0.0, 1.0, 0.0, 4.0, 2.0, 4.0), zp(2, 10.0, 1.0, 0.0, 4.0, 2.0, 4.0)];
+    assert_eq!(find_zfights(&apart, 0.01, 0.0001).len(), 0);
+    // coplanar tops that do not overlap (edge to edge) are fine
+    let edge = vec![zp(1, 0.0, 1.0, 0.0, 4.0, 2.0, 4.0), zp(2, 4.0, 1.0, 0.0, 4.0, 2.0, 4.0)];
+    assert_eq!(find_zfights(&edge, 0.01, 0.0001).len(), 0);
+    // partly overlapping coplanar faces: overlap area is the intersection only
+    let part = vec![zp(1, 0.0, 1.0, 0.0, 4.0, 2.0, 4.0), zp(2, 3.0, 1.0, 0.0, 4.0, 2.0, 4.0)];
+    let pc = find_zfights(&part, 0.01, 0.0001);
+    assert!(pc.len() >= 1);
+    let mut top = 0.0;
+    for k in &pc { if k.normal.y > 0.99 { top = k.area; } }
+    assert!((top - 4.0).abs() < 0.0001);
+
+    // smaller_up: the plate rises 0.02, the slab does not change; its bottom stays put
+    let r = run(&slab_and_plate, "smaller_up");
+    assert_eq!(r.remaining, 0);
+    assert_eq!(r.fixed, 1);
+    let plate = &r.parts[1];
+    assert!((plate.size.y - 1.02).abs() < 0.000001);
+    assert!((plate.cf[1] - 1.51).abs() < 0.000001);   // centre up 0.01, so bottom still at 1.0
+    assert!((plate.cf[1] - plate.size.y / 2.0 - 1.0).abs() < 0.000001);
+    assert!((r.parts[0].size.y - 2.0).abs() < 0.000001);
+
+    // larger_down: the slab's top sinks 0.02 instead
+    let r2 = run(&slab_and_plate, "larger_down");
+    assert_eq!(r2.remaining, 0);
+    assert!((r2.parts[0].size.y - 1.98).abs() < 0.000001);
+    assert!((r2.parts[1].size.y - 1.0).abs() < 0.000001);
+
+    // three parts in one plane: needs two passes, ends with three different heights
+    let three = vec![zp(1, 0.0, 1.0, 0.0, 10.0, 2.0, 10.0), zp(2, 0.0, 1.5, 0.0, 6.0, 1.0, 6.0), zp(3, 0.0, 1.75, 0.0, 3.0, 0.5, 3.0)];
+    let r3 = run(&three, "smaller_up");
+    println!("three coplanar: {} fixes in {} passes", r3.fixed, r3.passes);
+    assert_eq!(r3.remaining, 0);
+    let top1 = r3.parts[0].cf[1] + r3.parts[0].size.y / 2.0;
+    let top2 = r3.parts[1].cf[1] + r3.parts[1].size.y / 2.0;
+    let top3 = r3.parts[2].cf[1] + r3.parts[2].size.y / 2.0;
+    assert!(top2 - top1 > 0.0099 && top3 - top2 > 0.0099);
+
+    // rotated part: a box turned 90 degrees about Y still has its top at the same height
+    let rotated = ZPart { id: 2, obb: obb_from_cframe(&vec![0.0, 1.5, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0], &v3(4.0, 1.0, 2.0)) };
+    let mixed = vec![zp(1, 0.0, 1.0, 0.0, 10.0, 2.0, 10.0), rotated];
+    let mc = find_zfights(&mixed, 0.01, 0.0001);
+    assert_eq!(mc.len(), 1);
+    assert!((mc[0].area - 8.0).abs() < 0.0001);
+    println!("dezfight ok");
+}

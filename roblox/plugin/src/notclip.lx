@@ -1,0 +1,113 @@
+// NotClip: find parts that interpenetrate and resolve each overlap by pushing a part out or deleting it.
+// Flush contact (touching faces, overlap no deeper than `eps`) is allowed.
+
+struct Item { id: int, obb: Obb, group: int, locked: bool }
+struct Clip { a: int, b: int, depth: float, axis: V3 }   // axis points from a to b
+struct Action { kind: str, id: int, d: V3 }              // kind is "move" (d = total offset) or "delete"
+struct Resolution { actions: Vec<Action>, unresolved: int, passes: int }
+
+fn skip_pair(a: &Item, b: &Item, ignore_groups: bool) -> bool {
+    ignore_groups && a.group != 0 && a.group == b.group
+}
+
+fn find_clips(items: &Vec<Item>, eps: float, ignore_groups: bool) -> Vec<Clip> {
+    let mut out: Vec<Clip> = Vec::new();
+    let n = items.len();
+    for i in 0..n {
+        for j in (i + 1)..n {
+            if skip_pair(&items[i], &items[j], ignore_groups) { continue; }
+            if !obb_near(&items[i].obb, &items[j].obb) { continue; }
+            match obb_overlap(&items[i].obb, &items[j].obb, eps) {
+                Some(h) => out.push(Clip { a: i, b: j, depth: h.depth, axis: h.axis }),
+                None => {}
+            }
+        }
+    }
+    out
+}
+
+fn moved(it: &Item, d: &V3) -> Item {
+    let o = &it.obb;
+    Item {
+        id: it.id,
+        group: it.group,
+        locked: it.locked,
+        obb: Obb { c: vadd(&o.c, d), ax: o.ax, ay: o.ay, az: o.az, hx: o.hx, hy: o.hy, hz: o.hz },
+    }
+}
+
+// Which side of a clip gives way: an unlocked part, and the smaller of two unlocked ones.
+// Returns 0 for the first part, 1 for the second, -1 when neither can move.
+fn mover(a: &Item, b: &Item) -> int {
+    if a.locked && b.locked { return -1; }
+    if a.locked { return 1; }
+    if b.locked { return 0; }
+    if obb_volume(&a.obb) <= obb_volume(&b.obb) { 0 } else { 1 }
+}
+
+// policy: "push" moves the smaller part out along the shortest way; "delete" removes the smaller part;
+// "push_delete" pushes, then deletes whatever still clips after `max_passes`.
+fn resolve_clips(items: &Vec<Item>, policy: &str, eps: float, max_passes: int, ignore_groups: bool) -> Resolution {
+    let mut work: Vec<Item> = Vec::new();
+    for it in items { work.push(moved(it, &v3(0.0, 0.0, 0.0))); }
+    let mut offset: Vec<V3> = Vec::new();
+    let mut gone: Vec<bool> = Vec::new();
+    for _ in 0..work.len() { offset.push(v3(0.0, 0.0, 0.0)); gone.push(false); }
+    let mut passes = 0;
+    let mut unresolved = 0;
+    loop {
+        // live items only
+        let mut live: Vec<Item> = Vec::new();
+        let mut index: Vec<int> = Vec::new();
+        for i in 0..work.len() {
+            if !gone[i] { live.push(moved(&work[i], &v3(0.0, 0.0, 0.0))); index.push(i); }
+        }
+        let clips = find_clips(&live, eps, ignore_groups);
+        if clips.len() == 0 { unresolved = 0; break; }
+        if policy == "push" && passes >= max_passes { unresolved = clips.len(); break; }
+        if policy == "push_delete" && passes >= max_passes {
+            // delete the smaller part of every remaining clip
+            let mut deleted_any = false;
+            for c in &clips {
+                let m = mover(&live[c.a], &live[c.b]);
+                if m < 0 { continue; }
+                let who = if m == 0 { index[c.a] } else { index[c.b] };
+                if !gone[who] { gone[who] = true; deleted_any = true; }
+            }
+            if !deleted_any { unresolved = clips.len(); break; }
+            passes += 1;
+            continue;
+        }
+        let mut touched: Vec<bool> = Vec::new();
+        for _ in 0..work.len() { touched.push(false); }
+        let mut progressed = false;
+        for c in &clips {
+            let m = mover(&live[c.a], &live[c.b]);
+            if m < 0 { continue; }
+            let who = if m == 0 { index[c.a] } else { index[c.b] };
+            if gone[who] || touched[who] { continue; }
+            if policy == "delete" {
+                gone[who] = true;
+            } else {
+                let sign = if m == 0 { -1.0 } else { 1.0 };
+                let d = vscale(&c.axis, sign * (c.depth + 0.005));
+                work[who] = moved(&work[who], &d);
+                offset[who] = vadd(&offset[who], &d);
+            }
+            touched[who] = true;
+            progressed = true;
+        }
+        passes += 1;
+        if !progressed { unresolved = clips.len(); break; }
+        if passes > max_passes + 50 { unresolved = clips.len(); break; }
+    }
+    let mut actions: Vec<Action> = Vec::new();
+    for i in 0..work.len() {
+        if gone[i] {
+            actions.push(Action { kind: "delete".to_string(), id: work[i].id, d: v3(0.0, 0.0, 0.0) });
+        } else if vlen(&offset[i]) > 0.0000001 {
+            actions.push(Action { kind: "move".to_string(), id: work[i].id, d: offset[i] });
+        }
+    }
+    Resolution { actions: actions, unresolved: unresolved, passes: passes }
+}

@@ -1,0 +1,61 @@
+// Typed bindings to SculptHost (host.luau). Each template is one call; all the Studio-specific
+// code lives in host.luau so a change in the Studio API is fixed in one place.
+
+extern type Part;       // any BasePart
+extern type Holder;     // a Model, Folder or Workspace
+extern type Handle;     // a running frame callback
+
+#[lua = "SculptHost.selection()"] extern fn selection() -> Vec<Part>;
+#[lua = "SculptHost.selectionDeep()"] extern fn selection_deep() -> Vec<Part>;
+#[lua = "SculptHost.allParts($0)"] extern fn all_parts(limit: int) -> Vec<Part>;
+
+#[lua = "SculptHost.cframeOf($0)"] extern fn cframe_of(p: &Part) -> Vec<float>;
+#[lua = "SculptHost.sizeOf($0)"] extern fn size_of(p: &Part) -> Vec<float>;
+#[lua = "SculptHost.colorOf($0)"] extern fn color_of(p: &Part) -> Vec<float>;
+#[lua = "SculptHost.materialOf($0)"] extern fn material_of(p: &Part) -> str;
+#[lua = "SculptHost.nameOf($0)"] extern fn name_of(p: &Part) -> str;
+#[lua = "SculptHost.anchoredOf($0)"] extern fn anchored_of(p: &Part) -> bool;
+#[lua = "SculptHost.transparencyOf($0)"] extern fn transparency_of(p: &Part) -> float;
+#[lua = "SculptHost.kindOf($0)"] extern fn kind_of(p: &Part) -> str;
+#[lua = "SculptHost.groupOf($0)"] extern fn group_of(p: &Part) -> int;
+#[lua = "SculptHost.parentOf($0)"] extern fn parent_of(p: &Part) -> Holder;
+#[lua = "($0 == $1)"] extern fn same(a: &Part, b: &Part) -> bool;
+
+#[lua = "SculptHost.makePart($0, $1, $2, $3, $4, $5, $6, $7)"]
+extern fn make_part(name: str, cf: &Vec<float>, size: &Vec<float>, color: &Vec<float>, material: str,
+                    shape: str, transparency: float, parent: &Holder) -> Part;
+#[lua = "SculptHost.setCFrame($0, $1)"] extern fn set_cframe(p: &Part, cf: &Vec<float>);
+#[lua = "SculptHost.setCFrameSize($0, $1, $2)"] extern fn set_cframe_size(p: &Part, cf: &Vec<float>, size: &Vec<float>);
+#[lua = "SculptHost.destroy($0)"] extern fn destroy(p: &Part);
+#[lua = "SculptHost.newModel($0, $1)"] extern fn new_model(name: str, parent: &Holder) -> Holder;
+#[lua = "SculptHost.workspace()"] extern fn workspace() -> Holder;
+#[lua = "SculptHost.select($0)"] extern fn select(parts: &Vec<Part>);
+#[lua = "SculptHost.waypoint($0)"] extern fn waypoint(name: str);
+
+#[lua = "SculptHost.markCutter($0)"] extern fn mark_cutter(p: &Part);
+#[lua = "SculptHost.unmarkCutter($0)"] extern fn unmark_cutter(p: &Part);
+#[lua = "SculptHost.cutters()"] extern fn cutters() -> Vec<Part>;
+#[lua = "SculptHost.touching($0)"] extern fn touching(p: &Part) -> Vec<Part>;
+#[lua = "SculptHost.subtract($0, $1)"] #[nilable] extern fn subtract(target: &Part, cutters: &Vec<Part>) -> Option<Part>;
+#[lua = "SculptHost.replace($0, $1)"] extern fn replace(old: &Part, new: &Part);
+
+#[lua = "SculptHost.camCFrame()"] extern fn cam_cframe() -> Vec<float>;
+#[lua = "SculptHost.camLookAt($0, $1, $2, $3, $4, $5)"] extern fn cam_look_at(px: float, py: float, pz: float, tx: float, ty: float, tz: float);
+#[lua = "SculptHost.camRestore($0)"] extern fn cam_restore(cf: &Vec<float>);
+#[lua = "SculptHost.camFov()"] extern fn cam_fov() -> float;
+#[lua = "SculptHost.frames($0)"] extern fn frames(callback: fn(float)) -> Handle;
+#[lua = "SculptHost.stop($0)"] extern fn stop(h: &Handle);
+#[lua = "SculptHost.clock()"] extern fn clock() -> float;
+
+#[lua = "SculptHost.uiOpen()"] extern fn ui_open();
+#[lua = "SculptHost.uiSection($0)"] extern fn ui_section(title: str);
+#[lua = "SculptHost.uiNote($0)"] extern fn ui_note(text: str);
+#[lua = "SculptHost.uiButton($0, $1)"] extern fn ui_button(text: str, callback: fn());
+#[lua = "SculptHost.uiNumber($0, $1, $2)"] extern fn ui_number(id: str, text: str, default: float);
+#[lua = "SculptHost.uiChoice($0, $1, $2, $3)"] extern fn ui_choice(id: str, text: str, options: str, default_index: int);
+#[lua = "SculptHost.uiToggle($0, $1, $2)"] extern fn ui_toggle(id: str, text: str, default: bool);
+#[lua = "SculptHost.uiStatus()"] extern fn ui_status();
+#[lua = "SculptHost.say($0)"] extern fn say(text: str);
+#[lua = "SculptHost.getNumber($0, $1)"] extern fn get_number(id: str, fallback: float) -> float;
+#[lua = "SculptHost.getChoice($0)"] extern fn get_choice(id: str) -> str;
+#[lua = "SculptHost.getToggle($0)"] extern fn get_toggle(id: str) -> bool;

@@ -1,0 +1,79 @@
+fn item(id: int, x: float, y: float, z: float, s: float, locked: bool) -> Item {
+    Item { id: id, obb: obb_from_cframe(&identity_cf(x, y, z), &v3(s, s, s)), group: 0, locked: locked }
+}
+
+fn count_clips(items: &Vec<Item>) -> int { find_clips(items, 0.01, false).len() }
+
+fn apply(items: &Vec<Item>, r: &Resolution) -> Vec<Item> {
+    let mut out: Vec<Item> = Vec::new();
+    for it in items {
+        let mut keep = true;
+        let mut cur = Item { id: it.id, obb: it.obb, group: it.group, locked: it.locked };
+        for a in &r.actions {
+            if a.id == it.id {
+                if a.kind == "delete" { keep = false; } else { cur = moved(&cur, &a.d); }
+            }
+        }
+        if keep { out.push(cur); }
+    }
+    out
+}
+
+fn main() {
+    // two overlapping boxes: the smaller one is pushed out along the shortest axis
+    let items = vec![item(1, 0.0, 0.0, 0.0, 4.0, false), item(2, 2.5, 0.0, 0.0, 2.0, false)];
+    assert_eq!(count_clips(&items), 1);
+    let r = resolve_clips(&items, "push", 0.01, 20, false);
+    assert_eq!(r.actions.len(), 1);
+    assert_eq!(r.actions[0].id, 2);
+    assert_eq!(r.unresolved, 0);
+    assert_eq!(count_clips(&apply(&items, &r)), 0);
+    println!("pushed part 2 by {:.3},{:.3},{:.3}", r.actions[0].d.x, r.actions[0].d.y, r.actions[0].d.z);
+
+    // touching is allowed
+    let touching = vec![item(1, 0.0, 0.0, 0.0, 2.0, false), item(2, 2.0, 0.0, 0.0, 2.0, false)];
+    assert_eq!(count_clips(&touching), 0);
+    assert_eq!(resolve_clips(&touching, "push", 0.01, 20, false).actions.len(), 0);
+
+    // locked parts never move: the unlocked one gives way even if it is bigger
+    let locked = vec![item(1, 0.0, 0.0, 0.0, 2.0, true), item(2, 1.0, 0.0, 0.0, 6.0, false)];
+    let r2 = resolve_clips(&locked, "push", 0.01, 20, false);
+    assert_eq!(r2.actions.len(), 1);
+    assert_eq!(r2.actions[0].id, 2);
+    assert_eq!(count_clips(&apply(&locked, &r2)), 0);
+    // both locked: cannot resolve, nothing moves
+    let both = vec![item(1, 0.0, 0.0, 0.0, 2.0, true), item(2, 1.0, 0.0, 0.0, 2.0, true)];
+    let r3 = resolve_clips(&both, "push", 0.01, 20, false);
+    assert_eq!(r3.actions.len(), 0);
+    assert_eq!(r3.unresolved, 1);
+
+    // delete policy removes the smaller part
+    let r4 = resolve_clips(&items, "delete", 0.01, 20, false);
+    assert_eq!(r4.actions.len(), 1);
+    assert_eq!(r4.actions[0].kind, "delete");
+    assert_eq!(r4.actions[0].id, 2);
+
+    // a crowd: many boxes on a small grid; pushing must end with zero clips
+    let mut crowd: Vec<Item> = Vec::new();
+    let mut k = 0;
+    for i in 0..6 {
+        for j in 0..6 {
+            k += 1;
+            crowd.push(item(k, (i as float) * 1.5, 0.0, (j as float) * 1.5, 2.0 + ((k % 3) as float), false));
+        }
+    }
+    let before = count_clips(&crowd);
+    let rc = resolve_clips(&crowd, "push_delete", 0.01, 30, false);
+    let after = count_clips(&apply(&crowd, &rc));
+    println!("crowd: {} clips before, {} after, {} actions, {} passes", before, after, rc.actions.len(), rc.passes);
+    assert!(before > 20);
+    assert_eq!(after, 0);
+
+    // groups: parts of the same model may overlap when ignore_groups is set
+    let a = Item { id: 1, obb: obb_from_cframe(&identity_cf(0.0, 0.0, 0.0), &v3(2.0, 2.0, 2.0)), group: 7, locked: false };
+    let b = Item { id: 2, obb: obb_from_cframe(&identity_cf(0.5, 0.0, 0.0), &v3(2.0, 2.0, 2.0)), group: 7, locked: false };
+    let pair = vec![a, b];
+    assert_eq!(find_clips(&pair, 0.01, true).len(), 0);
+    assert_eq!(find_clips(&pair, 0.01, false).len(), 1);
+    println!("notclip ok");
+}

@@ -1,0 +1,68 @@
+fn near(a: float, b: float, e: float) -> bool { (a - b).abs() < e }
+
+fn main() {
+    // a path passes through its waypoints and has the right total length for a straight line
+    let line = vec![v3(0.0, 5.0, 0.0), v3(10.0, 5.0, 0.0), v3(20.0, 5.0, 0.0), v3(30.0, 5.0, 0.0)];
+    let p = make_path(&line, false, 16);
+    assert!(near(p.total, 30.0, 0.0001));
+    assert!(near(path_at(&p, 0.0).x, 0.0, 0.0001) && near(path_at(&p, 10.0).x, 10.0, 0.001) && near(path_at(&p, 30.0).x, 30.0, 0.0001));
+    assert!(near(path_at(&p, 99.0).x, 30.0, 0.0001));      // open path clamps at the end
+
+    // an L-shaped walk: the spline passes exactly through the corner waypoint and stays continuous
+    let l = vec![v3(0.0, 5.0, 0.0), v3(20.0, 5.0, 0.0), v3(20.0, 5.0, 20.0)];
+    let lp = make_path(&l, false, 24);
+    let mut min_corner = 1000000.0;
+    let mut max_step = 0.0;
+    let mut prev = path_at(&lp, 0.0);
+    let steps = 400;
+    for i in 1..(steps + 1) {
+        let q = path_at(&lp, lp.total * (i as float) / (steps as float));
+        let dc = vlen(&vsub(&q, &v3(20.0, 5.0, 0.0)));
+        if dc < min_corner { min_corner = dc; }
+        let st = vlen(&vsub(&q, &prev));
+        if st > max_step { max_step = st; }
+        prev = q;
+    }
+    println!("corner miss {:.3}, longest step {:.3}", min_corner, max_step);
+    assert!(min_corner < 0.2);
+    assert!(max_step < lp.total / (steps as float) * 1.05);   // constant speed: equal arc length per step
+
+    // looking ahead turns the camera into the corner before the path reaches it
+    let before = walk_pose(&lp, 15.0, 8.0);
+    assert!(before.look.z > 0.0 || before.look.x > 20.0 - 0.0001);
+    let end = walk_pose(&lp, lp.total, 8.0);
+    assert!(near(end.pos.z, 20.0, 0.001));
+
+    // closed loop wraps
+    let sq = perimeter_waypoints(&v3(0.0, 0.0, 0.0), &v3(10.0, 5.0, 8.0), 6.0, 0.0, 5.0);
+    assert_eq!(sq.len(), 8);
+    let loop_path = make_path(&sq, true, 12);
+    assert!(near(vlen(&vsub(&path_at(&loop_path, 0.0), &path_at(&loop_path, loop_path.total))), 0.0, 0.0001));
+    assert!(near(path_at(&loop_path, 1.0).y, 5.0, 0.0001));      // eye height preserved
+    let a = path_at(&loop_path, 3.0);
+    let b = path_at(&loop_path, 3.0 + loop_path.total);
+    assert!(near(vlen(&vsub(&a, &b)), 0.0, 0.0001));
+    // every point stays outside the box
+    for i in 0..100 {
+        let q = path_at(&loop_path, loop_path.total * (i as float) / 100.0);
+        assert!(q.x < -0.5 || q.x > 10.5 || q.z < -0.5 || q.z > 8.5);
+    }
+
+    // orbit: constant radius, looks at the centre
+    let c = v3(4.0, 2.0, -3.0);
+    for k in 0..8 {
+        let o = orbit_pose(&c, 12.0, 6.0, (k as float) * 0.8);
+        assert!(near(vlen(&v3(o.pos.x - c.x, 0.0, o.pos.z - c.z)), 12.0, 0.0001));
+        assert!(near(o.pos.y, 8.0, 0.0001));
+        assert!(near(vlen(&vsub(&o.look, &c)), 0.0, 0.0001));
+    }
+    let r = frame_radius(&v3(0.0, 0.0, 0.0), &v3(30.0, 17.0, 26.0), 70.0);
+    println!("frame radius {:.1}", r);
+    assert!(r > 30.0 && r < 60.0);
+
+    // advance and easing
+    assert!(near(advance(&lp, 10.0, 0.5, 8.0), 14.0, 0.0001));
+    assert!(near(advance(&lp, lp.total - 1.0, 1.0, 8.0), lp.total, 0.0001));
+    assert!(eased_speed(&lp, 0.0, 10.0, 5.0) < 2.0 && near(eased_speed(&lp, 20.0, 10.0, 5.0), 10.0, 0.0001));
+    println!("camshow ok");
+}

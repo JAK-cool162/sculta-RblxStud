@@ -1,0 +1,202 @@
+// DeZfight: find faces of two parts that lie in the same plane, face the same way and overlap, which is what
+// makes Roblox flicker (Z-fighting), then separate them by nudging one face outward or the other inward.
+
+struct Face { part: int, axis: int, sign: float }   // axis 0..2 (right/up/back), sign +1 or -1
+struct ZConflict { a: Face, b: Face, area: float, normal: V3 }
+struct ZPart { id: int, obb: Obb }
+struct P2 { x: float, y: float }
+
+fn face_normal(b: &Obb, axis: int, sign: float) -> V3 { vscale(&obb_axis(b, axis), sign) }
+fn face_offset(b: &Obb, axis: int, sign: float) -> float {
+    // signed position of the face plane along its own normal
+    let n = face_normal(b, axis, sign);
+    vdot(&b.c, &n) + obb_half(b, axis)
+}
+
+fn poly_area(p: &Vec<P2>) -> float {
+    let n = p.len();
+    if n < 3 { return 0.0; }
+    let mut s = 0.0;
+    for i in 0..n {
+        let j = (i + 1) % n;
+        s += p[i].x * p[j].y - p[j].x * p[i].y;
+    }
+    s / 2.0
+}
+
+// Sutherland-Hodgman: clip `subject` by the convex counter-clockwise polygon `clip`.
+fn clip_polygon(subject: &Vec<P2>, clip: &Vec<P2>) -> Vec<P2> {
+    let mut out: Vec<P2> = Vec::new();
+    for p in subject { out.push(P2 { x: p.x, y: p.y }); }
+    let n = clip.len();
+    for i in 0..n {
+        if out.len() == 0 { return out; }
+        let a = &clip[i];
+        let b = &clip[(i + 1) % n];
+        let input = out;
+        out = Vec::new();
+        let m = input.len();
+        for k in 0..m {
+            let cur = &input[k];
+            let prev = &input[(k + m - 1) % m];
+            let side_cur = (b.x - a.x) * (cur.y - a.y) - (b.y - a.y) * (cur.x - a.x);
+            let side_prev = (b.x - a.x) * (prev.y - a.y) - (b.y - a.y) * (prev.x - a.x);
+            if side_cur >= 0.0 {
+                if side_prev < 0.0 { out.push(cross_point(prev, cur, a, b)); }
+                out.push(P2 { x: cur.x, y: cur.y });
+            } else if side_prev >= 0.0 {
+                out.push(cross_point(prev, cur, a, b));
+            }
+        }
+    }
+    out
+}
+
+fn cross_point(p: &P2, q: &P2, a: &P2, b: &P2) -> P2 {
+    let (dx1, dy1) = (q.x - p.x, q.y - p.y);
+    let (dx2, dy2) = (b.x - a.x, b.y - a.y);
+    let den = dx1 * dy2 - dy1 * dx2;
+    if den.abs() < 0.000000000001 { return P2 { x: q.x, y: q.y }; }
+    let t = ((a.x - p.x) * dy2 - (a.y - p.y) * dx2) / den;
+    P2 { x: p.x + t * dx1, y: p.y + t * dy1 }
+}
+
+// Corners of a face projected into the 2D basis (u, w) around `origin`, counter-clockwise.
+fn face_poly(b: &Obb, axis: int, sign: float, origin: &V3, u: &V3, w: &V3) -> Vec<P2> {
+    let n = face_normal(b, axis, sign);
+    let centre = vadd(&b.c, &vscale(&n, obb_half(b, axis)));
+    let a1 = (axis + 1) % 3;
+    let a2 = (axis + 2) % 3;
+    let e1 = vscale(&obb_axis(b, a1), obb_half(b, a1));
+    let e2 = vscale(&obb_axis(b, a2), obb_half(b, a2));
+    let corners = vec![
+        vsub(&vsub(&centre, &e1), &e2),
+        vadd(&vsub(&centre, &e2), &e1),
+        vadd(&vadd(&centre, &e1), &e2),
+        vadd(&vsub(&centre, &e1), &e2),
+    ];
+    let mut pts: Vec<P2> = Vec::new();
+    for c in &corners {
+        let d = vsub(c, origin);
+        pts.push(P2 { x: vdot(&d, u), y: vdot(&d, w) });
+    }
+    if poly_area(&pts) < 0.0 { pts.reverse(); }
+    pts
+}
+
+// Overlap area of two coplanar, same-facing faces (0 when they do not overlap).
+fn face_overlap_area(a: &Obb, fa: &Face, b: &Obb, fb: &Face) -> float {
+    let n = face_normal(a, fa.axis, fa.sign);
+    let a1 = (fa.axis + 1) % 3;
+    let u = obb_axis(a, a1);
+    let w = vcross(&n, &u);
+    let origin = vadd(&a.c, &vscale(&n, obb_half(a, fa.axis)));
+    let pa = face_poly(a, fa.axis, fa.sign, &origin, &u, &w);
+    let pb = face_poly(b, fb.axis, fb.sign, &origin, &u, &w);
+    poly_area(&clip_polygon(&pb, &pa)).abs()
+}
+
+// All Z-fighting pairs. `tol` is how close two planes must be (studs), `min_area` the smallest overlap that counts.
+fn find_zfights(parts: &Vec<ZPart>, tol: float, min_area: float) -> Vec<ZConflict> {
+    let mut out: Vec<ZConflict> = Vec::new();
+    let n = parts.len();
+    for i in 0..n {
+        for j in (i + 1)..n {
+            if !obb_near(&parts[i].obb, &parts[j].obb) { continue; }
+            for ka in 0..3 {
+                for sa in vec![-1.0, 1.0] {
+                    let na = face_normal(&parts[i].obb, ka, sa);
+                    for kb in 0..3 {
+                        for sb in vec![-1.0, 1.0] {
+                            let nb = face_normal(&parts[j].obb, kb, sb);
+                            if vdot(&na, &nb) < 0.99999 { continue; }
+                            let da = face_offset(&parts[i].obb, ka, sa);
+                            // plane position of B measured along A's normal
+                            let db = vdot(&parts[j].obb.c, &na) + obb_half(&parts[j].obb, kb);
+                            if (da - db).abs() > tol { continue; }
+                            let fa = Face { part: i, axis: ka, sign: sa };
+                            let fb = Face { part: j, axis: kb, sign: sb };
+                            let area = face_overlap_area(&parts[i].obb, &fa, &parts[j].obb, &fb);
+                            if area >= min_area {
+                                out.push(ZConflict { a: fa, b: fb, area: area, normal: na });
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+// Move one face of a part by `delta` along its outward normal (positive = raise, negative = sink)
+// by resizing the part, so its other five faces stay where they are.
+fn nudge_face(cf: &Vec<float>, size: &V3, axis: int, sign: float, delta: float) -> BlockSpec {
+    let c = obb_from_cframe(cf, size);
+    let n = face_normal(&c, axis, sign);
+    let centre = vadd(&c.c, &vscale(&n, delta / 2.0));
+    let mut s = vec![size.x, size.y, size.z];
+    s[axis] = s[axis] + delta;
+    let mut out = cf.clone();
+    out[0] = centre.x;
+    out[1] = centre.y;
+    out[2] = centre.z;
+    BlockSpec { cf: out, size: v3(s[0], s[1], s[2]) }
+}
+
+// One fix decided for one conflict: which part's face moves and by how much.
+struct ZFix { part: int, axis: int, sign: float, delta: float }
+
+// policy: "smaller_up" raises the smaller part's face, "larger_down" sinks the larger part's face,
+// "later_up" raises the part that comes later in the list (the newer one).
+fn choose_fix(parts: &Vec<ZPart>, c: &ZConflict, policy: &str, delta: float) -> ZFix {
+    let va = obb_volume(&parts[c.a.part].obb);
+    let vb = obb_volume(&parts[c.b.part].obb);
+    let a_smaller = va <= vb;
+    if policy == "larger_down" {
+        if a_smaller { ZFix { part: c.b.part, axis: c.b.axis, sign: c.b.sign, delta: 0.0 - delta } }
+        else { ZFix { part: c.a.part, axis: c.a.axis, sign: c.a.sign, delta: 0.0 - delta } }
+    } else if policy == "later_up" {
+        ZFix { part: c.b.part, axis: c.b.axis, sign: c.b.sign, delta: delta }
+    } else {
+        if a_smaller { ZFix { part: c.a.part, axis: c.a.axis, sign: c.a.sign, delta: delta } }
+        else { ZFix { part: c.b.part, axis: c.b.axis, sign: c.b.sign, delta: delta } }
+    }
+}
+
+struct ZResult { parts: Vec<BlockSpec>, fixed: int, remaining: int, passes: int }
+
+// Fix every conflict, repeating until none is left (three parts in one plane need two passes).
+fn dezfight(parts: &Vec<ZPart>, cfs: &Vec<Vec<float>>, sizes: &Vec<V3>, policy: &str,
+            tol: float, delta: float, max_passes: int) -> ZResult {
+    let mut cur_cf: Vec<Vec<float>> = Vec::new();
+    let mut cur_size: Vec<V3> = Vec::new();
+    for i in 0..parts.len() { cur_cf.push(cfs[i].clone()); cur_size.push(sizes[i]); }
+    let mut fixed = 0;
+    let mut passes = 0;
+    let mut remaining = 0;
+    loop {
+        let mut work: Vec<ZPart> = Vec::new();
+        for i in 0..parts.len() {
+            work.push(ZPart { id: parts[i].id, obb: obb_from_cframe(&cur_cf[i], &cur_size[i]) });
+        }
+        let conflicts = find_zfights(&work, tol, 0.0001);
+        remaining = conflicts.len();
+        if remaining == 0 || passes >= max_passes { break; }
+        let mut done: Vec<bool> = Vec::new();
+        for _ in 0..parts.len() { done.push(false); }
+        for c in &conflicts {
+            let f = choose_fix(&work, c, policy, delta);
+            if done[f.part] { continue; }
+            let nb = nudge_face(&cur_cf[f.part], &cur_size[f.part], f.axis, f.sign, f.delta);
+            cur_cf[f.part] = nb.cf;
+            cur_size[f.part] = nb.size;
+            done[f.part] = true;
+            fixed += 1;
+        }
+        passes += 1;
+    }
+    let mut out: Vec<BlockSpec> = Vec::new();
+    for i in 0..parts.len() { out.push(BlockSpec { cf: cur_cf[i].clone(), size: cur_size[i] }); }
+    ZResult { parts: out, fixed: fixed, remaining: remaining, passes: passes }
+}

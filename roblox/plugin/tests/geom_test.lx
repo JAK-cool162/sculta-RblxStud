@@ -1,0 +1,37 @@
+fn near(a: float, b: float) -> bool { (a - b).abs() < 0.000001 }
+
+fn box_at(x: float, y: float, z: float, sx: float, sy: float, sz: float) -> Obb {
+    obb_from_cframe(&identity_cf(x, y, z), &v3(sx, sy, sz))
+}
+
+fn main() {
+    // separated, touching, overlapping
+    assert!(obb_overlap(&box_at(0.0, 0.0, 0.0, 2.0, 2.0, 2.0), &box_at(5.0, 0.0, 0.0, 2.0, 2.0, 2.0), 0.001).is_none());
+    assert!(obb_overlap(&box_at(0.0, 0.0, 0.0, 2.0, 2.0, 2.0), &box_at(2.0, 0.0, 0.0, 2.0, 2.0, 2.0), 0.001).is_none());
+    match obb_overlap(&box_at(0.0, 0.0, 0.0, 2.0, 2.0, 2.0), &box_at(1.5, 0.0, 0.0, 2.0, 2.0, 2.0), 0.001) {
+        Some(h) => {
+            assert!(near(h.depth, 0.5));
+            assert!(near(h.axis.x, 1.0) && near(h.axis.y, 0.0));
+            println!("overlap {:.2} along {:.0},{:.0},{:.0}", h.depth, h.axis.x, h.axis.y, h.axis.z);
+        }
+        None => panic!("should overlap"),
+    }
+    // a rotated box: 45 degrees about Y, its corner reaches sqrt(2)
+    let s = 0.7071067811865476;
+    let rot = vec![0.0, 0.0, 0.0, s, 0.0, s, 0.0, 1.0, 0.0, 0.0 - s, 0.0, s];
+    let r = obb_from_cframe(&rot, &v3(2.0, 2.0, 2.0));
+    assert!(obb_overlap(&box_at(2.2, 0.0, 0.0, 2.0, 2.0, 2.0), &r, 0.001).is_some());
+    assert!(obb_overlap(&box_at(2.6, 0.0, 0.0, 2.0, 2.0, 2.0), &r, 0.001).is_none());
+    // two boxes that only look overlapping on the XY axes but are apart in Z
+    assert!(obb_overlap(&box_at(0.0, 0.0, 0.0, 2.0, 2.0, 2.0), &box_at(0.5, 0.5, 3.0, 2.0, 2.0, 2.0), 0.001).is_none());
+    assert!(obb_contains(&box_at(0.0, 0.0, 0.0, 2.0, 2.0, 2.0), &v3(0.9, -0.9, 0.9)));
+    assert!(!obb_contains(&box_at(0.0, 0.0, 0.0, 2.0, 2.0, 2.0), &v3(1.1, 0.0, 0.0)));
+    // cf_looking: a camera looking along +X has right = -Z... check it is a proper rotation
+    let cf = cf_looking(&v3(0.0, 0.0, 0.0), &v3(1.0, 0.0, 0.0));
+    let right = v3(cf[3], cf[6], cf[9]);
+    let up = v3(cf[4], cf[7], cf[10]);
+    let back = v3(cf[5], cf[8], cf[11]);
+    assert!(near(vdot(&vcross(&right, &up), &back), 1.0));
+    assert!(near(back.x, -1.0));
+    println!("geom ok");
+}

@@ -560,5 +560,82 @@
 <token name="shape">1</token>
 <Vector3 name="size"><X>0.25</X><Y>2.6071</Y><Z>0.25</Z></Vector3>
 </Properties></Item>
+<Item class="Part" referent="RBXC1"><Properties>
+<string name="Name">cam_1</string>
+<bool name="Anchored">true</bool>
+<bool name="CanCollide">false</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>6.7857</Y><Z>19.6429</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4294953011</Color3uint8>
+<token name="Material">288</token>
+<float name="Transparency">0.5</float>
+<token name="shape">0</token>
+<Vector3 name="size"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBXC2"><Properties>
+<string name="Name">cam_2</string>
+<bool name="Anchored">true</bool>
+<bool name="CanCollide">false</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>6.7857</Y><Z>10.7143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4294953011</Color3uint8>
+<token name="Material">288</token>
+<float name="Transparency">0.5</float>
+<token name="shape">0</token>
+<Vector3 name="size"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBXC3"><Properties>
+<string name="Name">cam_3</string>
+<bool name="Anchored">true</bool>
+<bool name="CanCollide">false</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>6.7857</Y><Z>6.7857</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4294953011</Color3uint8>
+<token name="Material">288</token>
+<float name="Transparency">0.5</float>
+<token name="shape">0</token>
+<Vector3 name="size"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBXC4"><Properties>
+<string name="Name">cam_4</string>
+<bool name="Anchored">true</bool>
+<bool name="CanCollide">false</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>6.7857</Y><Z>1.4286</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4294953011</Color3uint8>
+<token name="Material">288</token>
+<float name="Transparency">0.5</float>
+<token name="shape">0</token>
+<Vector3 name="size"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBXC5"><Properties>
+<string name="Name">cam_5</string>
+<bool name="Anchored">true</bool>
+<bool name="CanCollide">false</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>6.7857</Y><Z>-1.4286</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4294953011</Color3uint8>
+<token name="Material">288</token>
+<float name="Transparency">0.5</float>
+<token name="shape">0</token>
+<Vector3 name="size"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBXC6"><Properties>
+<string name="Name">cam_6</string>
+<bool name="Anchored">true</bool>
+<bool name="CanCollide">false</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>6.7857</Y><Z>-4.6429</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4294953011</Color3uint8>
+<token name="Material">288</token>
+<float name="Transparency">0.5</float>
+<token name="shape">0</token>
+<Vector3 name="size"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBXC7"><Properties>
+<string name="Name">cam_7</string>
+<bool name="Anchored">true</bool>
+<bool name="CanCollide">false</bool>
+<CoordinateFrame name="CFrame"><X>3.5714</X><Y>6.7857</Y><Z>-5.7143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4294953011</Color3uint8>
+<token name="Material">288</token>
+<float name="Transparency">0.5</float>
+<token name="shape">0</token>
+<Vector3 name="size"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>
+</Properties></Item>
 </Item>
 </roblox>

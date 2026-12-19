@@ -181,3 +181,24 @@ fn ground_moves_primitives_and_outputs_are_well_formed() {
     assert!(xml.contains("<token name=\"shape\">2</token>") && xml.contains("<token name=\"Material\">288</token>"));
     assert!(xml.starts_with("<roblox version=\"4\">") && xml.trim_end().ends_with("</roblox>"));
 }
+
+#[test]
+fn cam_markers_become_waypoints_not_geometry() {
+    let s = scene(
+        "floor = box(10, 10, 0.2)\ncam_2 = box(0.05, 0.05, 0.05, at=(2, 0, 1.6))\ncam_1 = box(0.05, 0.05, 0.05, at=(0, -3, 1.6))\ncam_10 = box(0.05, 0.05, 0.05, at=(5, 5, 1.6))",
+    );
+    let ex = export_scene(&s, &Options { ground: true, ..Options::default() }).expect("export");
+    let k = 1.0 / METRES_PER_STUD;
+    assert_eq!(ex.primitives.len() + ex.meshes.len(), 1, "markers are not geometry");
+    assert_eq!(ex.cam_points.len(), 3);
+    // numeric order (1, 2, 10), and Sculta (x, y, z) becomes Roblox (x, z, -y), grounded on the floor's bottom (-0.1 m)
+    assert!((ex.cam_points[0][0]).abs() < 1e-9 && (ex.cam_points[0][2] - 3.0 * k).abs() < 1e-9);
+    assert!((ex.cam_points[0][1] - (1.6 + 0.1) * k).abs() < 1e-6, "{:?}", ex.cam_points[0]);
+    assert!((ex.cam_points[1][0] - 2.0 * k).abs() < 1e-9);
+    assert!((ex.cam_points[2][0] - 5.0 * k).abs() < 1e-9);
+    let luau = to_luau(&ex);
+    assert!(luau.contains("camera = {"));
+    let xml = to_rbxmx(&ex, "T");
+    assert!(xml.contains("<string name=\"Name\">cam_3</string>"));
+    assert_eq!(xml.matches("<Item ").count(), xml.matches("</Item>").count());
+}

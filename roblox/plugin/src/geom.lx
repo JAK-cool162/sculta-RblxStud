@@ -1,0 +1,116 @@
+// Shared geometry for the Sculpt tools. Pure LuaX: no Roblox calls, so everything here is
+// tested on plain Lua. Units are studs. A CFrame is passed around as 12 floats:
+// x, y, z, R00, R01, R02, R10, R11, R12, R20, R21, R22 (the arguments of CFrame.new);
+// its columns are the part's right, up and back axes.
+
+struct V3 { x: float, y: float, z: float }
+
+fn pi() -> float { 3.141592653589793 }
+fn v3(x: float, y: float, z: float) -> V3 { V3 { x: x, y: y, z: z } }
+fn vadd(a: &V3, b: &V3) -> V3 { v3(a.x + b.x, a.y + b.y, a.z + b.z) }
+fn vsub(a: &V3, b: &V3) -> V3 { v3(a.x - b.x, a.y - b.y, a.z - b.z) }
+fn vscale(a: &V3, k: float) -> V3 { v3(a.x * k, a.y * k, a.z * k) }
+fn vdot(a: &V3, b: &V3) -> float { a.x * b.x + a.y * b.y + a.z * b.z }
+fn vcross(a: &V3, b: &V3) -> V3 {
+    v3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x)
+}
+fn vlen(a: &V3) -> float { vdot(a, a).sqrt() }
+fn vnorm(a: &V3) -> V3 {
+    let l = vlen(a);
+    if l < 0.000000001 { v3(0.0, 1.0, 0.0) } else { vscale(a, 1.0 / l) }
+}
+fn vlerp(a: &V3, b: &V3, t: float) -> V3 { vadd(&vscale(a, 1.0 - t), &vscale(b, t)) }
+
+// Oriented box: centre, three unit axes, half extents along each.
+struct Obb { c: V3, ax: V3, ay: V3, az: V3, hx: float, hy: float, hz: float }
+
+// `cf` holds the 12 CFrame numbers; `size` is Part.Size.
+fn obb_from_cframe(cf: &Vec<float>, size: &V3) -> Obb {
+    Obb {
+        c: v3(cf[0], cf[1], cf[2]),
+        ax: v3(cf[3], cf[6], cf[9]),
+        ay: v3(cf[4], cf[7], cf[10]),
+        az: v3(cf[5], cf[8], cf[11]),
+        hx: size.x / 2.0,
+        hy: size.y / 2.0,
+        hz: size.z / 2.0,
+    }
+}
+
+fn obb_axis(b: &Obb, k: int) -> V3 {
+    if k == 0 { b.ax } else if k == 1 { b.ay } else { b.az }
+}
+fn obb_half(b: &Obb, k: int) -> float {
+    if k == 0 { b.hx } else if k == 1 { b.hy } else { b.hz }
+}
+fn obb_volume(b: &Obb) -> float { 8.0 * b.hx * b.hy * b.hz }
+
+// Half-length of the box's shadow on a unit axis.
+fn obb_radius(b: &Obb, axis: &V3) -> float {
+    b.hx * vdot(&b.ax, axis).abs() + b.hy * vdot(&b.ay, axis).abs() + b.hz * vdot(&b.az, axis).abs()
+}
+
+fn obb_contains(b: &Obb, p: &V3) -> bool {
+    let d = vsub(p, &b.c);
+    vdot(&d, &b.ax).abs() <= b.hx && vdot(&d, &b.ay).abs() <= b.hy && vdot(&d, &b.az).abs() <= b.hz
+}
+
+// Result of an overlap test: how deep, and the unit axis pointing from the first box toward the second.
+struct Hit { depth: float, axis: V3 }
+
+// Separating-axis test over the 15 candidate axes. Returns the axis of least penetration, or None if
+// the boxes are apart or only touching (overlap no deeper than `eps`).
+fn obb_overlap(a: &Obb, b: &Obb, eps: float) -> Option<Hit> {
+    let d = vsub(&b.c, &a.c);
+    let mut axes: Vec<V3> = Vec::new();
+    for k in 0..3 { axes.push(obb_axis(a, k)); }
+    for k in 0..3 { axes.push(obb_axis(b, k)); }
+    for i in 0..3 {
+        for j in 0..3 {
+            let c = vcross(&obb_axis(a, i), &obb_axis(b, j));
+            if vlen(&c) > 0.000001 { axes.push(vnorm(&c)); }
+        }
+    }
+    let mut best = 1000000000.0;
+    let mut best_axis = v3(0.0, 1.0, 0.0);
+    for ax in &axes {
+        let dist = vdot(&d, ax);
+        let depth = obb_radius(a, ax) + obb_radius(b, ax) - dist.abs();
+        if depth <= eps { return None; }
+        if depth < best {
+            best = depth;
+            best_axis = if dist < 0.0 { vscale(ax, -1.0) } else { *ax };
+        }
+    }
+    Some(Hit { depth: best, axis: best_axis })
+}
+
+// Cheap reject before the full test: bounding spheres.
+fn obb_near(a: &Obb, b: &Obb) -> bool {
+    let ra = (a.hx * a.hx + a.hy * a.hy + a.hz * a.hz).sqrt();
+    let rb = (b.hx * b.hx + b.hy * b.hy + b.hz * b.hz).sqrt();
+    vlen(&vsub(&b.c, &a.c)) <= ra + rb + 0.01
+}
+
+fn identity_cf(x: float, y: float, z: float) -> Vec<float> {
+    vec![x, y, z, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+}
+
+// Build the 12 CFrame numbers from a centre and right/up/back axes.
+fn cf_from_axes(c: &V3, right: &V3, up: &V3, back: &V3) -> Vec<float> {
+    vec![c.x, c.y, c.z, right.x, up.x, back.x, right.y, up.y, back.y, right.z, up.z, back.z]
+}
+
+// Rotation that takes the local Y axis to `up` and keeps things as level as possible.
+fn cf_looking(c: &V3, forward: &V3) -> Vec<float> {
+    // Roblox looks down -Z: back = -forward. Right = up x back keeps the frame right-handed.
+    let back = vscale(&vnorm(forward), -1.0);
+    let mut helper = v3(0.0, 1.0, 0.0);
+    if back.y.abs() > 0.999 { helper = v3(1.0, 0.0, 0.0); }
+    let right = vnorm(&vcross(&helper, &back));
+    let up = vcross(&back, &right);
+    cf_from_axes(c, &right, &up, &back)
+}
+
+// A part to create or update: 12 CFrame numbers and a Size.
+struct BlockSpec { cf: Vec<float>, size: V3 }
