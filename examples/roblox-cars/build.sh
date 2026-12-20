@@ -1,10 +1,40 @@
 #!/usr/bin/env bash
-# Rebuild every car: Sculta script -> GLB -> DeZfight -> z-fight check.
+# Rebuild every car and every Roblox output from the Sculta scripts.
+#   <car>.glb                 MeshPart model (Import 3D), DeZfight applied, no parts share a face
+#   <car>.blocks.rbxmx        Blockify: loose-block / voxel version
+#   <car>.secp.rbxmx          SecP: native parts where Roblox has the shape, + <car>.secp_meshes.glb
+#   <car>.allparts.rbxmx      SecP with the body as rotated panels too, + <car>.allparts_meshes.glb
+#   <car>.t2p.rbxmx           T2P: whole car as rotated Parts + WedgeParts (about 10 MB, so not committed;
+#                             built only with --t2p)
+# Every output is checked for z-fighting at the end.
 set -euo pipefail
 cd "$(dirname "$0")"
 SCULTA=${SCULTA:-../../target/release/sculta}
+TOOLS=../../tools/roblox
+T2P=0
+[[ "${1:-}" == "--t2p" ]] && T2P=1
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+checks=()
 for car in supercar sedan classic; do
-  "$SCULTA" eval --strict --critique --scene --out "$car.glb" "$car.sculta" | grep -E '^(OK|ERR)|lint' | grep -v FLOATING_SHELL
-  python3 dezfight.py "$car.glb" "$car.glb"
+  "$SCULTA" eval --strict --critique --scene --out "$tmp/$car.glb" "$car.sculta" | grep -E '^(OK|ERR)|lint' | grep -v FLOATING_SHELL
+  # native-part converters read the exact export; DeZfight is for the MeshPart model
+  python3 "$TOOLS/secp.py" "$tmp/$car.glb" "$car.secp.rbxmx" --meshes "$car.secp_meshes.glb"
+  python3 "$TOOLS/secp.py" "$tmp/$car.glb" "$car.allparts.rbxmx" --meshes "$car.allparts_meshes.glb" --max-panels 5000
+  [[ $T2P == 1 ]] && python3 "$TOOLS/t2p.py" "$tmp/$car.glb" "$car.t2p.rbxmx"
+  python3 "$TOOLS/dezfight.py" "$tmp/$car.glb" "$car.glb"
+  python3 "$TOOLS/blockify.py" "$car.glb" "$car.blocks.rbxmx"
 done
-python3 check_zfight.py supercar.glb sedan.glb classic.glb
+
+python3 "$TOOLS/check_zfight.py" --strict supercar.glb sedan.glb classic.glb
+for car in supercar sedan classic; do
+  python3 "$TOOLS/check_zfight.py" "$car.blocks.rbxmx"
+  for kind in secp allparts; do
+    meshes=()
+    [[ -f "$car.${kind}_meshes.glb" ]] && meshes=(--meshes "$car.${kind}_meshes.glb")
+    python3 "$TOOLS/check_zfight.py" "$car.$kind.rbxmx" "${meshes[@]}"
+  done
+  [[ $T2P == 1 ]] && python3 "$TOOLS/check_zfight.py" "$car.t2p.rbxmx"
+done
+echo "all outputs built and z-fight free"

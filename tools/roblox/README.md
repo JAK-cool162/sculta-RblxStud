@@ -1,0 +1,101 @@
+# Roblox tools
+
+Python scripts that turn any `.glb` into something Roblox Studio can use: native Parts, a block (voxel) build, or MeshParts with no z-fighting. Each script reads a `.glb` and writes an `.rbxmx` model file. They need Python 3 and `numpy`.
+
+![The same sedan through each converter](../../examples/roblox-cars/converters.png)
+
+| Script | What it makes | Use it for |
+|---|---|---|
+| `t2p.py` | The whole model rebuilt from rotated **Parts and WedgeParts** | Everything as editable native parts, no meshes |
+| `blockify.py` | The model rebuilt from **loose blocks**: cylinders become stepped stacks | A voxel or brick look |
+| `secp.py` | **Native Parts where Roblox has the shape** (Block, Ball, Cylinder, Wedge); the rest as a MeshPart `.glb` | The fewest parts that still look right |
+| `dezfight.py` | The same `.glb`, with every part except `body` pulled inward 1.5 mm | MeshPart imports with no faces shared between parts |
+| `check_zfight.py` | A report of coplanar overlapping faces between parts, for a `.glb` or `.rbxmx` | Checking any of the above |
+| `preview.py` | A `.glb` rebuilt from an `.rbxmx` (plus its meshes) | Viewing or rendering what Studio will build |
+
+## T2P: triangles to parts
+
+```bash
+python3 t2p.py car.glb car.t2p.rbxmx            # smart: fewest parts
+python3 t2p.py car.glb car.t2p.rbxmx --raw      # classic: every triangle as wedges
+```
+
+- **Flat faces are merged first.** All triangles on the same flat face become one outline.
+- **Fewest parts per face.** A rectangular face, such as a window pillar or a door panel, is one rotated Part. Any other outline is sliced into strips along whichever of its own edge directions needs the fewest parts. Each strip is a rotated rectangle plus at most two right-angle wedges; a triangle with a right angle needs one wedge, any other triangle needs two.
+- **Thin plates.** Each piece is `--thickness` studs thick (default 0.02), with its outer face on the original surface.
+
+On the example sedan, the smart mode needs 12,086 parts and `--raw` needs 14,709.
+
+## Blockify: loose blocks
+
+```bash
+python3 blockify.py car.glb car.blocks.rbxmx --voxel 0.25
+```
+
+- **Voxel grid.** Every mesh part is filled on one shared grid of `--voxel` stud cubes. A cell counts if its centre is inside the part, or if the part's surface passes through it, so thin glass and trim still show.
+- **One owner per cell.** Each cell belongs to exactly one part. Where two parts meet, the smaller one wins, so lamps show over the body.
+- **Merged blocks.** Same-coloured cells are merged into as few boxes as possible. Use `--no-merge` to keep one Part per cell.
+
+## SecP: real shapes to Parts, the rest to mesh
+
+```bash
+python3 secp.py car.glb car.secp.rbxmx                       # writes car.secp_meshes.glb too
+python3 secp.py car.glb car.allparts.rbxmx --max-panels 5000  # panel the body as well
+```
+
+Every mesh part is split into its separate closed pieces. SecP tests each piece in this order:
+
+| The piece is | It becomes |
+|---|---|
+| a box, at any rotation | Part, Block |
+| a sphere | Part, Ball |
+| a cylinder, along any axis (also with fanned caps) | Part, Cylinder |
+| a straight prism: a flat shape pushed straight, such as a wedge or any polygon slab | its cap sliced like a T2P face; every piece runs the full height, so it stays solid |
+| flat-faced, with at most `--max-panels` panels (default 100) | thin rotated panels, as in T2P |
+| a faceted curve (faces pointing in many directions, such as a tyre, a torus or round holes), or over the limit | kept as mesh in `<out>_meshes.glb` |
+
+With `--max-panels 5000`, the car bodies become panels too, with pillars as single rotated Parts. Only the wheels and steering wheels stay mesh.
+
+## Importing into Roblox Studio
+
+1. **Parts:** right-click a folder in the Explorer, choose **Insert from File…**, and pick the `.rbxmx`. The parts arrive anchored, grouped into one Model per original part. Wheel Models have their pivot on the hub.
+2. **Meshes** (SecP only): open **Import 3D**, pick the matching `_meshes.glb`, and tick **Insert Using Scene Position**. Those pieces then land exactly on the native parts, because both use the same coordinates (1 stud = 0.28 m; change it with `--stud-m`).
+3. **Anchoring:** converted parts are anchored by default. Pass `--unanchored` if you will weld them into a drivable vehicle.
+
+## No z-fighting
+
+Every `.rbxmx` the scripts write has zero coplanar overlapping faces facing the same way. Each script checks its own output before writing it, and `check_zfight.py` checks any file you give it:
+
+```bash
+python3 check_zfight.py car.t2p.rbxmx
+python3 check_zfight.py car.secp.rbxmx --meshes car.secp_meshes.glb
+python3 check_zfight.py --strict car.glb        # MeshPart models: no shared faces at all
+```
+
+It reports two numbers:
+
+- **Visible overlaps.** Two faces in the same plane that face the same way and overlap: they flicker. This must be 0, and is for every output.
+- **Touching faces.** Faces pressed back to back, such as two bricks side by side or a lamp in its recess. Neither is ever drawn over the other, so they can't flicker. Building from Parts always has these. `--strict` fails on them too; the DeZfight'd `.glb` files pass it.
+
+How the panel builders avoid overlaps:
+
+- **Bisector trim.** At every convex edge, both plates stop where their inner corners meet on the bisector of the two faces. This works at any angle, and leaves a hairline notch about one plate thickness wide.
+- **Narrow bevels.** Next to a bevel narrower than a few plate thicknesses, a plate also clears the faces beyond the bevel.
+- **Thin walls.** Plates are under half as deep as the wall behind them. A wall too thin for two plates gets one, since a Part renders from both sides.
+- **No dropped faces.** If a face can't be trimmed even at Roblox's 0.001-stud minimum, it is built untrimmed rather than left as a hole.
+- **Slivers.** Boolean slivers under 0.002 stud wide are skipped.
+- **Final guard.** A last pass removes microscopic overlapping pieces (under 0.02 stud wide, or 0.1 for pieces already at minimum thickness) and exact duplicates. Anything larger stops the script with an error instead of being hidden.
+
+## Checked
+
+- **Tests:** `python3 -m unittest discover -s tools/roblox` covers:
+  - wedge geometry on 200 random triangles
+  - panel overlap at right, slanted and sharp edges
+  - face coverage
+  - Blockify volume and overlaps
+  - primitive detection (rotated boxes, cylinders, balls, prisms; cones and hollow tubes rejected)
+  - `.glb` and `.rbxmx` round trips
+  - DeZfight
+- **File format:** every `.rbxmx` has been parsed with Rojo's `rbx_xml` library with unknown properties set to fail. Each property maps to the real Roblox one: `Size`, `CFrame`, `Color`, `Material`, `Shape`, `Transparency`, `Anchored`, `WorldPivotData`.
+- **WedgePart orientation** matches the standard Roblox triangle-drawing method.
+- **Not yet checked:** the files haven't been opened in Roblox Studio itself yet.

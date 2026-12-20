@@ -26,3 +26,6 @@ notes/
 
 # Local experimental workspace (independent Cargo workspace & git repo)
 caulker/
+
+# Roblox T2P outputs are ~10 MB each; rebuild with examples/roblox-cars/build.sh --t2p
+examples/roblox-cars/*.t2p.rbxmx
