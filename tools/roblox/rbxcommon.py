@@ -292,12 +292,28 @@ def _next_ref():
     return f"RBX{_ref[0]:08X}"
 
 
-@dataclass
+@dataclass(eq=False)
 class Inst:
     cls: str
     name: str
     props: list = field(default_factory=list)  # (xml_type, name, value)
     children: list = field(default_factory=list)
+    ref: str = field(default_factory=lambda: _next_ref())
+
+    def get(self, name, default=None):
+        for _, n, v in self.props:
+            if n == name:
+                return v
+        return default
+
+    def set(self, xml_type, name, value):
+        """Set a property, replacing any existing value of that name."""
+        self.props = [p for p in self.props if p[1] != name] + [(xml_type, name, value)]
+        return self
+
+    def add(self, *children):
+        self.children.extend(children)
+        return children[0] if len(children) == 1 else children
 
 
 def cframe_xml(tag, name, pos, R):
@@ -351,6 +367,20 @@ def part(name, pos, R, size, mat, cls="Part", shape="Block", anchored=True):
 
 
 def _prop_xml(t, name, v):
+    if t == "raw":
+        return v
+    if t == "ref":
+        return f'<Ref name="{name}">{v.ref if v is not None else "null"}</Ref>'
+    if t == "double":
+        return f'<double name="{name}">{_num(v)}</double>'
+    if t == "source":
+        return f'<ProtectedString name="{name}"><![CDATA[{v}]]></ProtectedString>'
+    if t == "physics":
+        density, friction, elasticity, fw, ew = v
+        return (f'<PhysicalProperties name="{name}"><CustomPhysics>true</CustomPhysics>'
+                f'<Density>{_num(density)}</Density><Friction>{_num(friction)}</Friction>'
+                f'<Elasticity>{_num(elasticity)}</Elasticity><FrictionWeight>{_num(fw)}</FrictionWeight>'
+                f'<ElasticityWeight>{_num(ew)}</ElasticityWeight></PhysicalProperties>')
     if t == "bool":
         return f'<bool name="{name}">{"true" if v else "false"}</bool>'
     if t == "string":
@@ -372,7 +402,7 @@ def _prop_xml(t, name, v):
 
 def _inst_xml(inst, out, depth):
     pad = "  " * depth
-    out.append(f'{pad}<Item class="{inst.cls}" referent="{_next_ref()}">')
+    out.append(f'{pad}<Item class="{inst.cls}" referent="{inst.ref}">')
     props = "".join(_prop_xml(*p) for p in [("string", "Name", inst.name)] + inst.props)
     out.append(f"{pad}  <Properties>{props}</Properties>")
     for c in inst.children:
@@ -389,6 +419,43 @@ def write_rbxmx(root, path):
     out.append("</roblox>\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(out))
+
+
+def read_rbxmx_tree(path):
+    """Parse an .rbxmx into Inst trees (one per top-level Item). Properties are kept as raw XML, except
+    CFrame and size of parts, which are parsed so geometry can be read and changed."""
+    import xml.etree.ElementTree as ET
+    roots = []
+
+    def conv(item):
+        inst = Inst(item.get("class"), "")
+        pr = item.find("Properties")
+        for el in (pr if pr is not None else []):
+            name = el.get("name")
+            if el.tag == "string" and name == "Name":
+                inst.name = el.text or ""
+            elif el.tag == "CoordinateFrame" and name == "CFrame":
+                v = [float(el.find(k).text) for k in ("X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12",
+                                                      "R20", "R21", "R22")]
+                inst.props.append(("cframe", "CFrame", (np.array(v[:3]), np.array(v[3:]).reshape(3, 3))))
+            elif el.tag == "Vector3" and name in ("size", "Size"):
+                inst.props.append(("Vector3", "size", np.array([float(el.find(k).text) for k in "XYZ"])))
+            elif el.tag == "OptionalCoordinateFrame" and name == "WorldPivotData" and el.find("CFrame") is not None:
+                c = el.find("CFrame")
+                v = [float(c.find(k).text) for k in ("X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12",
+                                                     "R20", "R21", "R22")]
+                inst.props.append(("pivot", "WorldPivotData", (np.array(v[:3]), np.array(v[3:]).reshape(3, 3))))
+            elif el.tag == "token" and name == "shape":
+                inst.props.append(("token", "shape", int(el.text)))
+            else:
+                inst.props.append(("raw", name, ET.tostring(el, encoding="unicode").strip()))
+        for c in item.findall("Item"):
+            inst.children.append(conv(c))
+        return inst
+
+    for item in ET.parse(path).getroot().findall("Item"):
+        roots.append(conv(item))
+    return roots
 
 
 def count_parts(inst):

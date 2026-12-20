@@ -18,6 +18,7 @@ import blockify  # noqa: E402
 import secp  # noqa: E402
 import t2p  # noqa: E402
 import preview  # noqa: E402
+import rig  # noqa: E402
 
 RED = rc.Mat("red", (0.8, 0.1, 0.1))
 
@@ -259,6 +260,92 @@ class Files(unittest.TestCase):
             self.assertEqual(subprocess.run(base + [src], capture_output=True).returncode, 1)
             subprocess.run([sys.executable, os.path.join(HERE, "dezfight.py"), src, dst], check=True)
             self.assertEqual(subprocess.run(base + [dst], capture_output=True).returncode, 0)
+
+
+def toy_car(R=np.eye(3), at=(0, 0, 0)):
+    """A body box and four wheels named like the converters name them; forward is R @ (0, 0, -1)."""
+    root = rc.model("Toy")
+    body = rc.model("body")
+    body.children.append(rc.part("body", np.array([0, 2.5, 0]), np.eye(3), [6, 2, 14], RED))
+    seats = rc.model("seats")
+    seats.children.append(rc.part("seat", np.array([0, 2.0, -1]), np.eye(3), [4, 1, 4], RED))
+    root.children += [body, seats]
+    for c, (x, z) in {"FL": (-3.2, -4), "FR": (3.2, -4), "RL": (-3.2, 4), "RR": (3.2, 4)}.items():
+        w = rc.model(f"wheel_{c}", pivot=np.array([x, 1.2, z]))
+        w.children.append(rc.part(f"wheel_{c}", np.array([x, 1.2, z]), np.eye(3), [0.8, 2.4, 2.4], RED, shape="Cylinder"))
+        root.children.append(w)
+    for p in rc.iter_parts(root):
+        pos, Rp = p.get("CFrame")
+        p.set("cframe", "CFrame", (R @ pos + np.asarray(at), R @ Rp))
+    for m in root.children:
+        if m.get("WorldPivotData") is not None:
+            pv, Rv = m.get("WorldPivotData")
+            m.set("pivot", "WorldPivotData", (R @ pv + np.asarray(at), R @ Rv))
+    return root
+
+
+class Rig(unittest.TestCase):
+    def rig_file(self, mode, R=np.eye(3), at=(0, 0, 0)):
+        d = tempfile.mkdtemp()
+        src, dst = os.path.join(d, "toy.rbxmx"), os.path.join(d, f"toy.{mode}.rbxmx")
+        rc.write_rbxmx(toy_car(R, at), src)
+        (root,) = rc.read_rbxmx_tree(src)
+        root, info = rig.build(root, mode)
+        rc.write_rbxmx(root, dst)
+        return dst, info
+
+    def classes(self, path):
+        return [i.get("class") for i in ET.parse(path).getroot().iter("Item")]
+
+    def test_drive_rig_is_consistent(self):
+        path, info = self.rig_file("drive")
+        self.assertEqual(rig.verify(path), [])
+        np.testing.assert_allclose(info["forward"], [0, 0, -1], atol=1e-9)
+        self.assertAlmostEqual(info["radius"]["FL"], 1.2, places=6)
+        cls = self.classes(path)
+        self.assertEqual(cls.count("HingeConstraint"), 6)  # 4 axles + 2 steering servos
+        self.assertEqual(cls.count("NoCollisionConstraint"), 4)
+        self.assertIn("VehicleSeat", cls)
+        self.assertIn("Script", cls)
+        self.assertEqual(cls.count("WeldConstraint"), 6 + 2)  # 6 visual parts + body root + seat
+        tree = ET.parse(path).getroot()
+        src = [e.text for e in tree.iter("ProtectedString")][0]
+        self.assertIn("ThrottleFloat", src)
+        # hull starts at the higher of axle height (1.2) and the underside of the body (1.5)
+        parts = {n: (pos, R, size) for _, n, pos, R, size, *_ in preview.read_rbxmx(path)}
+        hull_pos, hull_R, hull_size = parts["Hull"]
+        self.assertAlmostEqual(hull_pos[1] - hull_size[1] / 2, 1.5, places=6)
+        self.assertLessEqual(hull_pos[1] + hull_size[1] / 2, parts["DriverSeat"][0][1] if "DriverSeat" in parts else 9)
+
+    def test_animate_rig_has_motor6d_chain(self):
+        path, _ = self.rig_file("animate")
+        self.assertEqual(rig.verify(path), [])
+        cls = self.classes(path)
+        self.assertEqual(cls.count("Motor6D"), 1 + 2 + 4)  # body, 2 steering knuckles, 4 wheel spins
+        self.assertIn("AnimationController", cls)
+        self.assertIn("Animator", cls)
+        self.assertNotIn("HingeConstraint", cls)
+
+    def test_rotated_car_finds_its_forward(self):
+        R = rot([0, 0.38, 0, 0.925])  # about 45 degrees around Y
+        path, info = self.rig_file("drive", R, at=(10, 0, -5))
+        self.assertEqual(rig.verify(path), [])
+        np.testing.assert_allclose(info["forward"], R @ [0, 0, -1], atol=1e-6)
+
+    def test_verify_catches_a_broken_joint(self):
+        path, _ = self.rig_file("drive")
+        text = open(path).read()
+        i = text.index('<Item class="Attachment"')
+        j = text.index("<X>", i)
+        k = text.index("</X>", j)
+        open(path, "w").write(text[:j] + "<X>0.5" + text[k:])
+        self.assertTrue(any("hinge" in p for p in rig.verify(path)))
+
+    def test_missing_wheels_is_an_error(self):
+        root = toy_car()
+        root.children = [c for c in root.children if c.name != "wheel_RR"]
+        with self.assertRaises(SystemExit):
+            rig.build(root)
 
 
 if __name__ == "__main__":

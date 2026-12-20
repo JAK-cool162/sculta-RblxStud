@@ -6,6 +6,9 @@
 #   <car>.allparts.rbxmx      SecP with the body as rotated panels too, + <car>.allparts_meshes.glb
 #   <car>.t2p.rbxmx           T2P: whole car as rotated Parts + WedgeParts (about 10 MB, so not committed;
 #                             built only with --t2p)
+#   <car>.blocks.drive.rbxmx  Blockify car rigged to drive: Insert from File, press Play, get in, drive
+#   <car>.drive.rbxmx         SecP car rigged to drive; drop the MeshParts from <car>.secp_meshes.glb into it
+#   <car>.anim.rbxmx          SecP car rigged with Motor6Ds for the Animation Editor
 # Every output is checked for z-fighting at the end.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -25,6 +28,10 @@ for car in supercar sedan classic; do
   [[ $T2P == 1 ]] && python3 "$TOOLS/t2p.py" "$tmp/$car.glb" "$car.t2p.rbxmx"
   python3 "$TOOLS/dezfight.py" "$tmp/$car.glb" "$car.glb"
   python3 "$TOOLS/blockify.py" "$car.glb" "$car.blocks.rbxmx"
+  # rigs (rig.py checks every joint it writes)
+  python3 "$TOOLS/rig.py" "$car.blocks.rbxmx" "$car.blocks.drive.rbxmx"
+  python3 "$TOOLS/rig.py" "$car.secp.rbxmx" "$car.drive.rbxmx" --meshes "$car.secp_meshes.glb"
+  python3 "$TOOLS/rig.py" "$car.secp.rbxmx" "$car.anim.rbxmx" --mode animate --meshes "$car.secp_meshes.glb"
 done
 
 python3 "$TOOLS/check_zfight.py" --strict supercar.glb sedan.glb classic.glb

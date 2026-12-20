@@ -9,6 +9,7 @@ Python scripts that turn any `.glb` into something Roblox Studio can use: native
 | `t2p.py` | The whole model rebuilt from rotated **Parts and WedgeParts** | Everything as editable native parts, no meshes |
 | `blockify.py` | The model rebuilt from **loose blocks**: cylinders become stepped stacks | A voxel or brick look |
 | `secp.py` | **Native Parts where Roblox has the shape** (Block, Ball, Cylinder, Wedge); the rest as a MeshPart `.glb` | The fewest parts that still look right |
+| `rig.py` | The same `.rbxmx` with welds and wheel joints, either **drivable** (hinges, VehicleSeat, drive script) or **animatable** (Motor6Ds, AnimationController) | Making a car work in a game |
 | `dezfight.py` | The same `.glb`, with every part except `body` pulled inward 1.5 mm | MeshPart imports with no faces shared between parts |
 | `check_zfight.py` | A report of coplanar overlapping faces between parts, for a `.glb` or `.rbxmx` | Checking any of the above |
 | `preview.py` | A `.glb` rebuilt from an `.rbxmx` (plus its meshes) | Viewing or rendering what Studio will build |
@@ -56,6 +57,55 @@ Every mesh part is split into its separate closed pieces. SecP tests each piece 
 
 With `--max-panels 5000`, the car bodies become panels too, with pillars as single rotated Parts. Only the wheels and steering wheels stay mesh.
 
+## Rig: welds, wheels, driving and animation
+
+```bash
+python3 rig.py car.blocks.rbxmx car.drive.rbxmx                                   # drivable
+python3 rig.py car.secp.rbxmx car.drive.rbxmx --meshes car.secp_meshes.glb        # drivable, wheels are meshes
+python3 rig.py car.secp.rbxmx car.anim.rbxmx --mode animate --meshes car.secp_meshes.glb
+```
+
+`rig.py` works on any `.rbxmx` from these tools. It finds the wheels by name (`wheel_FL`, `wheel_FR`, `wheel_RL`, `wheel_RR`) and works out which way is forward from where they sit, so a rotated car is fine. If the wheels are MeshParts in a separate `.glb`, pass it with `--meshes` so their size and position are known.
+
+Both modes add these to the car Model:
+
+| Part | What it is |
+|---|---|
+| `Hull` | Invisible root and PrimaryPart. In drive mode it is the collision box, running from axle height up to the seat cushion, so players can get in and out through the cabin above it. |
+| `Rig/BodyRoot` | Every body part is welded to it. |
+| `Rig/Wheel_*` | An invisible round collider per wheel, with high friction. The wheel's own parts are welded to it. |
+| `Rig/Knuckle_FL/FR` | Front steering knuckles. |
+
+**Drive mode** (default):
+
+- **Joints:** every part is unanchored and joined with WeldConstraints. Each wheel turns on a HingeConstraint motor (`Rig/Axle_*`), the front knuckles steer on servo hinges (`Rig/Steer_*`), and NoCollisionConstraints keep the wheels from fighting the hull.
+- **Seat and script:** a `DriverSeat` (VehicleSeat, front left of the seats) and the `CarDrive` script ([`CarDrive.server.lua`](CarDrive.server.lua)) make it drivable. The script reads WASD, the arrow keys or a gamepad from the seat.
+- **Getting in:** the seat has a **Drive** prompt, so players can get in from outside the car.
+- **Smooth driving:** the driver's computer simulates the car, so it responds without lag.
+- **Meshes added later:** parts that aren't welded when the game starts are welded by the script, so MeshParts from Import 3D only need to be dropped into the Model.
+- **Tuning:** the `Config` folder holds values you can change in the Explorer, even while playing.
+
+| Config value | Default | Meaning |
+|---|---|---|
+| `MaxSpeed` | 60 | Studs per second at full throttle (about 60 km/h) |
+| `Torque` | 20000 | Motor torque on driven wheels |
+| `BrakeTorque` | 8000 | Parked brake; 15% of it brakes the engine when you let go of the throttle |
+| `SteerAngle` | 30 | Degrees at full lock |
+| `DriveWheels` | `Rear` | `Rear`, `Front` or `All` |
+| `Direction`, `SteerDirection` | 1 | Set to −1 if the car drives or steers the wrong way |
+
+**Animate mode** (`--mode animate`):
+
+- **Joints:** Motor6D joints instead of hinges: `Body` (Hull → BodyRoot), `Steer_FL/FR` (Hull → knuckle) and `Spin_FL/FR/RL/RR` (to each wheel).
+- **Animation Editor:** an AnimationController with an Animator, and an anchored Hull, so the car opens in the Animation Editor. You can animate the body bouncing or rolling, the wheels spinning and the steering, then play it with `AnimationController.Animator:LoadAnimation(...)`.
+- **Mesh wheels:** if the wheels are MeshParts, drop them into the Model, select the Model, and run [`WeldLoose.lua`](WeldLoose.lua) in the Command Bar. That welds them in edit mode so they follow the joints.
+
+`rig.py` checks every rig it writes:
+
+- every reference points at an instance in the file
+- each hinge's two attachments sit at the same point with the same axis
+- each Motor6D's `C0` and `C1` meet
+
 ## Importing into Roblox Studio
 
 1. **Parts:** right-click a folder in the Explorer, choose **Insert from File…**, and pick the `.rbxmx`. The parts arrive anchored, grouped into one Model per original part. Wheel Models have their pivot on the hub.
@@ -98,4 +148,5 @@ How the panel builders avoid overlaps:
   - DeZfight
 - **File format:** every `.rbxmx` has been parsed with Rojo's `rbx_xml` library with unknown properties set to fail. Each property maps to the real Roblox one: `Size`, `CFrame`, `Color`, `Material`, `Shape`, `Transparency`, `Anchored`, `WorldPivotData`.
 - **WedgePart orientation** matches the standard Roblox triangle-drawing method.
-- **Not yet checked:** the files haven't been opened in Roblox Studio itself yet.
+- **Rigs:** checked by `rig.py` on every write and covered by tests (drive, animate, a rotated car, a tampered file, missing wheels). Both Luau scripts parse under StyLua's Luau grammar.
+- **Not yet checked:** the files haven't been opened in Roblox Studio yet, and the driving hasn't been tried in Roblox physics. The motor and steering signs follow Roblox's right-hand rule for hinges. If a car drives or steers the wrong way, set `Direction` or `SteerDirection` to −1. Speeds and torques are reasonable starting points; tune them in `Config`.

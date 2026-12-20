@@ -13,6 +13,9 @@ Three low-poly cars built with Sculta, ready for Roblox Studio as MeshParts, as 
 | `<car>.allparts.rbxmx` + `<car>.allparts_meshes.glb` | The body, pillars and trim as rotated Parts too; only wheels and steering wheel as mesh | Same as above |
 | `<car>.blocks.rbxmx` | Loose-block (voxel) version, 0.25-stud blocks | Insert from File |
 | `<car>.t2p.rbxmx` | Everything as rotated Parts and WedgeParts (about 10 MB each, so not committed) | `build.sh --t2p`, then Insert from File |
+| `<car>.blocks.drive.rbxmx` | **Drivable** block car: welded, wheels on motors, front steering, seat and drive script | Insert from File, press Play, walk up, press the **Drive** prompt, drive with WASD |
+| `<car>.drive.rbxmx` | **Drivable** SecP car | Insert from File, Import 3D `<car>.secp_meshes.glb` with "Insert Using Scene Position", drag the MeshParts into the car Model, press Play |
+| `<car>.anim.rbxmx` | SecP car rigged with **Motor6Ds** for the Animation Editor | As above, then select the car and run `tools/roblox/WeldLoose.lua` in the Command Bar |
 
 | Car | MeshParts | SecP | All-parts | Blocks | T2P |
 |---|---|---|---|---|---|
@@ -20,7 +23,7 @@ Three low-poly cars built with Sculta, ready for Roblox Studio as MeshParts, as 
 | Sedan | 20 | 431 parts + 6 meshes | 1,537 parts + 5 meshes | 480 | 12,086 |
 | Classic | 17 | 275 parts + 6 meshes | 983 parts + 5 meshes | 408 | 10,753 |
 
-The converters live in [`tools/roblox`](../../tools/roblox/README.md), and you can use them on any `.glb`.
+The converters and the rigger live in [`tools/roblox`](../../tools/roblox/README.md), and you can use them on any `.glb`. [Rig: welds, wheels, driving and animation](../../tools/roblox/README.md#rig-welds-wheels-driving-and-animation) explains the rigs and their `Config` values.
 
 ![The sedan through each converter](converters.png)
 
@@ -61,7 +64,7 @@ For the `.rbxmx` files, see [Importing into Roblox Studio](../../tools/roblox/RE
 2. Leave the file's unit as metres. Studio converts it to studs, so a car comes out about 17–18 studs long.
 3. If the car doesn't face the way you expect, set the importer's **World Forward** to **Front** and **World Up** to **Top**. The nose is on −Z.
 4. Click **Import**. You get a Model holding the named MeshParts.
-5. To drive it, add a `VehicleSeat` facing forward and connect each `wheel_*` part to `body` with a `HingeConstraint` (Motor actuator). Then anchor nothing and weld the remaining parts to `body`.
+5. To drive it, rig it: `python3 ../../tools/roblox/rig.py sedan.glb sedan.meshrig.rbxmx` writes the rig on its own. Use Insert from File on that, import the `.glb` with **Insert Using Scene Position** ticked, and drag the MeshParts into the rig's Model. The drive script welds them in when you press Play. Add `--mode animate` for an Animation Editor rig instead.
 
 ## Edit and rebuild
 

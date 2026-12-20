@@ -5229,501 +5229,501 @@
         <Properties><string name="Name">mirrors_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.67857143</X><Y>3.17857138</Y><Z>-3.13285713</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.460000162</X><Y>0.02</Y><Z>0.317142942</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="RBX000006D0">
+    <Item class="Model" referent="RBX000006D1">
       <Properties><string name="Name">seats</string></Properties>
-      <Item class="Part" referent="RBX000006D1">
+      <Item class="Part" referent="RBX000006D2">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571426</X><Y>2.5767042</Y><Z>2.48070276</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.275637324</R11><R12>0.961261705</R12><R20>0</R20><R21>0.961261705</R21><R22>0.275637324</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142851</X><Y>0.02</Y><Z>1.67428578</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006D2">
+      <Item class="Part" referent="RBX000006D3">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571426</X><Y>3.45718319</Y><Z>2.48350418</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>-0.275637453</R10><R11>0.961261668</R11><R12>0</R12><R20>0.961261668</R20><R21>0.275637453</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.459999945</X><Y>0.02</Y><Z>1.53142851</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006D3">
+      <Item class="Part" referent="RBX000006D4">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571426</X><Y>1.77832088</Y><Z>2.19159977</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.96126168</R11><R12>-0.275637412</R12><R20>0</R20><R21>-0.275637412</R21><R22>0.96126168</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142851</X><Y>0.02</Y><Z>0.0956787734</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006D4">
+      <Item class="Part" referent="RBX000006D5">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571426</X><Y>2.70901015</Y><Z>2.01929721</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>-0.961261705</R10><R11>0.275637324</R11><R12>0</R12><R20>-0.275637324</R20><R21>-0.961261705</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428579</X><Y>0.02</Y><Z>1.53142851</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006D5">
+      <Item class="Part" referent="RBX000006D6">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.438571419</X><Y>1.64285712</Y><Z>1.35714289</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142867</X><Y>0.02</Y><Z>0.388571339</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006D6">
+      <Item class="Part" referent="RBX000006D7">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571432</X><Y>1.43857145</Y><Z>1.35714289</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>1.53142867</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006D7">
+      <Item class="WedgePart" referent="RBX000006D8">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>2.57946057</Y><Z>2.47109014</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>1.61446101</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006D8">
+      <Item class="WedgePart" referent="RBX000006D9">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>3.44757058</Y><Z>2.48074781</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>0.121866444</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006D9">
+      <Item class="WedgePart" referent="RBX000006DA">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>2.65683388</Y><Z>2.20125744</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0977900153</Y><Z>1.70946022</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006DA">
+      <Item class="WedgePart" referent="RBX000006DB">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>1.78872387</Y><Z>2.19159977</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0977900153</Y><Z>0.0268672271</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006DB">
+      <Item class="WedgePart" referent="RBX000006DC">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0682143862</R11><R12>-0.997670686</R12><R20>0</R20><R21>-0.997670686</R21><R22>-0.0682143862</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.00371374221</Y><Z>1.65793959</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006DC">
+      <Item class="WedgePart" referent="RBX000006DD">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>1.82992168</Y><Z>2.14285723</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0682143862</R11><R12>0.997670686</R12><R20>0</R20><R21>-0.997670686</R21><R22>0.0682143862</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.00371374221</Y><Z>0.054315401</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006DD">
+      <Item class="WedgePart" referent="RBX000006DE">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>1.85714279</Y><Z>2.04792579</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>0.0346155892</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006DE">
+      <Item class="WedgePart" referent="RBX000006DF">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>1.64740031</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006DF">
+      <Item class="WedgePart" referent="RBX000006E0">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>2.70625378</Y><Z>2.02890982</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>1.66659131</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006E0">
+      <Item class="WedgePart" referent="RBX000006E1">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.510000002</X><Y>1.87934158</Y><Z>1.87557818</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>0.0154245891</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006E1">
+      <Item class="Part" referent="RBX000006E2">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.474285711</X><Y>1.80951869</Y><Z>2.13285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514285831</X><Y>0.02</Y><Z>0.055248203</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006E2">
+      <Item class="Part" referent="RBX000006E3">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.09714287</X><Y>1.80951869</Y><Z>2.13285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514287162</X><Y>0.02</Y><Z>0.055248203</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006E3">
+      <Item class="Part" referent="RBX000006E4">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571432</X><Y>1.61523302</Y><Z>2.13285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>0.333323136</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006E4">
+      <Item class="WedgePart" referent="RBX000006E5">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>3.44757058</Y><Z>2.48074781</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>0.121866444</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006E5">
+      <Item class="WedgePart" referent="RBX000006E6">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>2.57946057</Y><Z>2.47109014</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>1.61446101</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006E6">
+      <Item class="WedgePart" referent="RBX000006E7">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>1.87934158</Y><Z>1.87557818</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>0.0154245891</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006E7">
+      <Item class="WedgePart" referent="RBX000006E8">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>2.70625378</Y><Z>2.02890982</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>1.66659131</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006E8">
+      <Item class="WedgePart" referent="RBX000006E9">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>1.64740031</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006E9">
+      <Item class="WedgePart" referent="RBX000006EA">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>1.85714279</Y><Z>2.04792579</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>0.0346155892</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006EA">
+      <Item class="WedgePart" referent="RBX000006EB">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>1.81594498</Y><Z>2.19159977</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0983956439</Y><Z>0.0813060725</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006EB">
+      <Item class="WedgePart" referent="RBX000006EC">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0983956439</Y><Z>1.65502138</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006EC">
+      <Item class="WedgePart" referent="RBX000006ED">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>1.78872387</Y><Z>2.19159977</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.763740664</R11><R12>0.645523197</R12><R20>0</R20><R21>-0.645523197</R21><R22>-0.763740664</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0415797327</Y><Z>0.0924978962</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006ED">
+      <Item class="WedgePart" referent="RBX000006EE">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.06142851</X><Y>1.82992168</Y><Z>2.14285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.763740664</R11><R12>-0.645523197</R12><R20>0</R20><R21>-0.645523197</R21><R22>0.763740664</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0415797327</Y><Z>0.0351437121</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006EE">
+      <Item class="Part" referent="RBX000006EF">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.13285723</X><Y>1.64285712</Y><Z>1.35714289</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142867</X><Y>0.02</Y><Z>0.388571339</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006EF">
+      <Item class="Part" referent="RBX000006F0">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571426</X><Y>1.87934158</Y><Z>1.83929872</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.961261503</R11><R12>-0.27563803</R12><R20>0</R20><R21>-0.27563803</R21><R22>0.961261503</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142851</X><Y>0.02</Y><Z>0.0913239485</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F0">
+      <Item class="Part" referent="RBX000006F1">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571432</X><Y>1.84714279</Y><Z>1.235932</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>1.28900687</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F1">
+      <Item class="Part" referent="RBX000006F2">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-0.474285711</X><Y>1.84714279</Y><Z>2.00164633</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514285831</X><Y>0.02</Y><Z>0.242421795</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F2">
+      <Item class="Part" referent="RBX000006F3">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.09714287</X><Y>1.84714279</Y><Z>2.00164633</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514287162</X><Y>0.02</Y><Z>0.242421795</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F3">
+      <Item class="Part" referent="RBX000006F4">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571432</X><Y>1.64285712</Y><Z>0.581428559</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>0.388571339</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F4">
+      <Item class="Part" referent="RBX000006F5">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571426</X><Y>2.5767042</Y><Z>2.48070276</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.275637324</R11><R12>0.961261705</R12><R20>0</R20><R21>0.961261705</R21><R22>0.275637324</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142851</X><Y>0.02</Y><Z>1.67428578</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F5">
+      <Item class="Part" referent="RBX000006F6">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571426</X><Y>3.45718319</Y><Z>2.48350418</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>-0.275637453</R10><R11>0.961261668</R11><R12>0</R12><R20>0.961261668</R20><R21>0.275637453</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.459999945</X><Y>0.02</Y><Z>1.53142851</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F6">
+      <Item class="Part" referent="RBX000006F7">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571426</X><Y>1.77832088</Y><Z>2.19159977</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.96126168</R11><R12>-0.275637412</R12><R20>0</R20><R21>-0.275637412</R21><R22>0.96126168</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142851</X><Y>0.02</Y><Z>0.0956787734</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F7">
+      <Item class="Part" referent="RBX000006F8">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571426</X><Y>2.70901015</Y><Z>2.01929721</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>-0.961261705</R10><R11>0.275637324</R11><R12>0</R12><R20>-0.275637324</R20><R21>-0.961261705</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428579</X><Y>0.02</Y><Z>1.53142851</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F8">
+      <Item class="Part" referent="RBX000006F9">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.13285723</X><Y>1.64285712</Y><Z>1.35714289</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142867</X><Y>0.02</Y><Z>0.388571339</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX000006F9">
+      <Item class="Part" referent="RBX000006FA">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571432</X><Y>1.43857145</Y><Z>1.35714289</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>1.53142867</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006FA">
+      <Item class="WedgePart" referent="RBX000006FB">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>2.57946057</Y><Z>2.47109014</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>1.61446101</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006FB">
+      <Item class="WedgePart" referent="RBX000006FC">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>3.44757058</Y><Z>2.48074781</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>0.121866444</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006FC">
+      <Item class="WedgePart" referent="RBX000006FD">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>2.65683388</Y><Z>2.20125744</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0977900153</Y><Z>1.70946022</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006FD">
+      <Item class="WedgePart" referent="RBX000006FE">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>1.78872387</Y><Z>2.19159977</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0977900153</Y><Z>0.0268672271</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006FE">
+      <Item class="WedgePart" referent="RBX000006FF">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0682143862</R11><R12>-0.997670686</R12><R20>0</R20><R21>-0.997670686</R21><R22>-0.0682143862</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.00371374221</Y><Z>1.65793959</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX000006FF">
+      <Item class="WedgePart" referent="RBX00000700">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>1.82992168</Y><Z>2.14285723</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0682143862</R11><R12>0.997670686</R12><R20>0</R20><R21>-0.997670686</R21><R22>0.0682143862</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.00371374221</Y><Z>0.054315401</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000700">
+      <Item class="WedgePart" referent="RBX00000701">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>1.85714279</Y><Z>2.04792579</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>0.0346155892</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000701">
+      <Item class="WedgePart" referent="RBX00000702">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>1.64740031</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000702">
+      <Item class="WedgePart" referent="RBX00000703">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>2.70625378</Y><Z>2.02890982</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>1.66659131</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000703">
+      <Item class="WedgePart" referent="RBX00000704">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.06142851</X><Y>1.87934158</Y><Z>1.87557818</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>0.0154245891</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000704">
+      <Item class="Part" referent="RBX00000705">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.09714287</X><Y>1.80951869</Y><Z>2.13285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514287162</X><Y>0.02</Y><Z>0.055248203</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000705">
+      <Item class="Part" referent="RBX00000706">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.474285711</X><Y>1.80951869</Y><Z>2.13285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514285831</X><Y>0.02</Y><Z>0.055248203</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000706">
+      <Item class="Part" referent="RBX00000707">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571432</X><Y>1.61523302</Y><Z>2.13285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>0.333323136</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000707">
+      <Item class="WedgePart" referent="RBX00000708">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>3.44757058</Y><Z>2.48074781</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>0.121866444</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000708">
+      <Item class="WedgePart" referent="RBX00000709">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>2.57946057</Y><Z>2.47109014</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.443563433</Y><Z>1.61446101</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000709">
+      <Item class="WedgePart" referent="RBX0000070A">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>1.87934158</Y><Z>1.87557818</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>0.0154245891</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000070A">
+      <Item class="WedgePart" referent="RBX0000070B">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>2.70625378</Y><Z>2.02890982</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>-0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.160331807</Y><Z>1.66659131</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000070B">
+      <Item class="WedgePart" referent="RBX0000070C">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>-0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>-0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>1.64740031</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000070C">
+      <Item class="WedgePart" referent="RBX0000070D">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>1.85714279</Y><Z>2.04792579</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.1823189</R11><R12>0.983239451</R12><R20>0</R20><R21>0.983239451</R21><R22>0.1823189</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.186680661</Y><Z>0.0346155892</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000070D">
+      <Item class="WedgePart" referent="RBX0000070E">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>1.81594498</Y><Z>2.19159977</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0983956439</Y><Z>0.0813060725</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000070E">
+      <Item class="WedgePart" referent="RBX0000070F">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>2.68405499</Y><Z>2.20125744</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.0111242475</R11><R12>-0.999938124</R12><R20>0</R20><R21>-0.999938124</R21><R22>-0.0111242475</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0983956439</Y><Z>1.65502138</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000070F">
+      <Item class="WedgePart" referent="RBX00000710">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>1.78872387</Y><Z>2.19159977</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.763740664</R11><R12>0.645523197</R12><R20>0</R20><R21>-0.645523197</R21><R22>-0.763740664</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0415797327</Y><Z>0.0924978962</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000710">
+      <Item class="WedgePart" referent="RBX00000711">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.510000002</X><Y>1.82992168</Y><Z>2.14285723</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.763740664</R11><R12>-0.645523197</R12><R20>0</R20><R21>-0.645523197</R21><R22>0.763740664</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0415797327</Y><Z>0.0351437121</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000711">
+      <Item class="Part" referent="RBX00000712">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.438571419</X><Y>1.64285712</Y><Z>1.35714289</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.388571339</X><Y>0.02</Y><Z>1.53142867</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000712">
+      <Item class="Part" referent="RBX00000713">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571426</X><Y>1.87934158</Y><Z>1.83929872</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.961261503</R11><R12>-0.27563803</R12><R20>0</R20><R21>-0.27563803</R21><R22>0.961261503</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.53142851</X><Y>0.02</Y><Z>0.0913239485</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000713">
+      <Item class="Part" referent="RBX00000714">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571432</X><Y>1.84714279</Y><Z>1.235932</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>1.28900687</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000714">
+      <Item class="Part" referent="RBX00000715">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.09714287</X><Y>1.84714279</Y><Z>2.00164633</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514287162</X><Y>0.02</Y><Z>0.242421795</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000715">
+      <Item class="Part" referent="RBX00000716">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0.474285711</X><Y>1.84714279</Y><Z>2.00164633</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514285831</X><Y>0.02</Y><Z>0.242421795</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000716">
+      <Item class="Part" referent="RBX00000717">
         <Properties><string name="Name">seats_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.28571432</X><Y>1.64285712</Y><Z>0.581428559</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279834908</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67428581</X><Y>0.02</Y><Z>0.388571339</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="RBX00000717">
+    <Item class="Model" referent="RBX00000718">
       <Properties><string name="Name">side_scoops</string></Properties>
-      <Item class="WedgePart" referent="RBX00000718">
+      <Item class="WedgePart" referent="RBX00000719">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.00999991</X><Y>3.01656595</Y><Z>3.80140516</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>-0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>-0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.948244812</Y><Z>1.24411633</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000719">
+      <Item class="WedgePart" referent="RBX0000071A">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.00999991</X><Y>2.47297967</Y><Z>3.01999991</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.948244812</Y><Z>0.659648581</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000071A">
+      <Item class="Part" referent="RBX0000071B">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.04321426</X><Y>2.4286826</Y><Z>3.82071281</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.820905195</R11><R12>0.571064498</R12><R20>0</R20><R21>0.571064498</R21><R22>0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0464287162</X><Y>0.001</Y><Z>1.99639952</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000071B">
+      <Item class="Part" referent="RBX0000071C">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.04179515</X><Y>3.03525638</Y><Z>3.82044899</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0.0434373142</R10><R11>0.999056154</R11><R12>0</R12><R20>-0.999056154</R20><R21>0.0434373142</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.64040303</X><Y>0.001</Y><Z>0.043590493</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000071C">
+      <Item class="Part" referent="RBX0000071D">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.06500951</X><Y>3.03323981</Y><Z>3.86683001</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0.0434373142</R10><R11>0.999056154</R11><R12>0</R12><R20>-0.999056154</R20><R21>0.0434373142</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.54755336</X><Y>0.001</Y><Z>0.002838223</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000071D">
+      <Item class="WedgePart" referent="RBX0000071E">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.06500951</X><Y>3.06886716</Y><Z>3.04740265</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0.999056154</R10><R11>0</R11><R12>-0.0434373142</R12><R20>0.0434373142</R20><R21>0</R21><R22>0.999056154</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.001</X><Y>0.002838223</Y><Z>0.0928496579</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000071E">
+      <Item class="WedgePart" referent="RBX0000071F">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.06892862</X><Y>2.46469058</Y><Z>3.04567869</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.005</X><Y>0.935307207</Y><Z>0.749755661</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000071F">
+      <Item class="WedgePart" referent="RBX00000720">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.06892862</X><Y>3.02915857</Y><Z>3.85710141</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>-0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>-0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.005</X><Y>0.935307207</Y><Z>1.22714183</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000720">
+      <Item class="WedgePart" referent="RBX00000721">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.06892862</X><Y>2.46469058</Y><Z>3.04567869</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.005</X><Y>0.0813575772</Y><Z>1.19595739</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000721">
+      <Item class="Part" referent="RBX00000722">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.04156616</X><Y>2.4647204</Y><Z>3.00049991</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>-1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.21132759</X><Y>0.001</Y><Z>0.043132504</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000722">
+      <Item class="Part" referent="RBX00000723">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.06478052</X><Y>2.46237847</Y><Z>3.00049991</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>-1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.20664372</X><Y>0.001</Y><Z>0.003296212</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000723">
+      <Item class="WedgePart" referent="RBX00000724">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.06478052</X><Y>3.06804227</Y><Z>3.00049991</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.001</X><Y>0.00468386739</Y><Z>0.003296212</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000724">
+      <Item class="Part" referent="RBX00000725">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.04321426</X><Y>2.4286826</Y><Z>3.82071281</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.820905195</R11><R12>0.571064498</R12><R20>0</R20><R21>0.571064498</R21><R22>0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0464287162</X><Y>0.001</Y><Z>1.99639952</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000725">
+      <Item class="WedgePart" referent="RBX00000726">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.00999991</X><Y>2.47297967</Y><Z>3.01999991</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.948244812</Y><Z>0.659648581</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000726">
+      <Item class="WedgePart" referent="RBX00000727">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.00999991</X><Y>3.01656595</Y><Z>3.80140516</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>-0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>-0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.948244812</Y><Z>1.24411633</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000727">
+      <Item class="WedgePart" referent="RBX00000728">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.06892862</X><Y>3.02915857</Y><Z>3.85710146</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>-0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>-0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.005</X><Y>0.935307145</Y><Z>1.22714175</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000728">
+      <Item class="WedgePart" referent="RBX00000729">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.06892862</X><Y>2.46469058</Y><Z>3.04567875</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.820905195</R11><R12>0.571064498</R12><R20>0</R20><R21>-0.571064498</R21><R22>0.820905195</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.005</X><Y>0.935307145</Y><Z>0.749755749</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000729">
+      <Item class="WedgePart" referent="RBX0000072A">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.06892862</X><Y>2.46469058</Y><Z>3.04567875</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.005</X><Y>1.19595739</Y><Z>0.0813576848</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000072A">
+      <Item class="Part" referent="RBX0000072B">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.06500951</X><Y>3.03323984</Y><Z>3.86683002</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0.0434373547</R10><R11>0.999056153</R11><R12>0</R12><R20>-0.999056153</R20><R21>0.0434373547</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.54755334</X><Y>0.001</Y><Z>0.002838224</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000072B">
+      <Item class="WedgePart" referent="RBX0000072C">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.06500951</X><Y>3.06886722</Y><Z>3.04740265</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0.999056153</R10><R11>0.0434373547</R11><R12>0</R12><R20>0.0434373547</R20><R21>-0.999056153</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.001</X><Y>0.0928496906</Y><Z>0.002838224</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000072C">
+      <Item class="Part" referent="RBX0000072D">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.04179515</X><Y>3.03525641</Y><Z>3.820449</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0.0434373547</R10><R11>0.999056153</R11><R12>0</R12><R20>-0.999056153</R20><R21>0.0434373547</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.64040303</X><Y>0.001</Y><Z>0.043590492</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000072D">
+      <Item class="Part" referent="RBX0000072E">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.06478052</X><Y>2.46237847</Y><Z>3.00049991</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>-1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.20664372</X><Y>0.001</Y><Z>0.003296212</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000072E">
+      <Item class="WedgePart" referent="RBX0000072F">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.06478052</X><Y>3.06804227</Y><Z>3.00049991</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.001</X><Y>0.003296212</Y><Z>0.00468386739</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000072F">
+      <Item class="Part" referent="RBX00000730">
         <Properties><string name="Name">side_scoops_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.04156616</X><Y>2.4647204</Y><Z>3.00049991</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>-1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278716425</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.21132759</X><Y>0.001</Y><Z>0.043132504</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="RBX00000730">
+    <Item class="Model" referent="RBX00000731">
       <Properties><string name="Name">steering</string></Properties>
-      <Item class="Part" referent="RBX00000731">
+      <Item class="Part" referent="RBX00000732">
         <Properties><string name="Name">steering</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.28571429</X><Y>2.67857143</Y><Z>-1.07142856</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4279045389</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.857142785</X><Y>0.15714286</Y><Z>0.15714286</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">2</token></Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="RBX00000732">
+    <Item class="Model" referent="RBX00000733">
       <Properties><string name="Name">taillights</string></Properties>
-      <Item class="Part" referent="RBX00000733">
+      <Item class="Part" referent="RBX00000734">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>2.78621418</Y><Z>8.35685478</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>6.53582943</X><Y>0.001</Y><Z>0.24513848</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000734">
+      <Item class="Part" referent="RBX00000735">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>2.95569101</Y><Z>8.46456457</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.090535639</R11><R12>0.995893216</R12><R20>0</R20><R21>0.995893216</R21><R22>-0.090535639</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>6.06031845</X><Y>0.001</Y><Z>0.339256372</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000735">
+      <Item class="WedgePart" referent="RBX00000736">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.14903697</X><Y>2.95569101</Y><Z>8.46456457</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0.090535639</R10><R11>0.995893216</R11><R12>0</R12><R20>0.995893216</R20><R21>-0.090535639</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.001</X><Y>0.339256372</Y><Z>0.237755491</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000736">
+      <Item class="WedgePart" referent="RBX00000737">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.14903697</X><Y>2.95569101</Y><Z>8.46456457</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0.090535639</R10><R11>0</R11><R12>-0.995893216</R12><R20>0.995893216</R20><R21>0</R21><R22>0.090535639</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.001</X><Y>0.237755491</Y><Z>0.339256372</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000737">
+      <Item class="Part" referent="RBX00000738">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>3.13285713</Y><Z>8.3320364</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.195501716</X><Y>0.02</Y><Z>6.01627368</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000738">
+      <Item class="Part" referent="RBX00000739">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.14620384</X><Y>2.96054059</Y><Z>8.34107856</Z><R00>0</R00><R01>0.817806462</R01><R02>0.575493346</R02><R10>0</R10><R11>0.575493346</R11><R12>-0.817806462</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.213586034</X><Y>0.001</Y><Z>0.42440031</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000739">
+      <Item class="WedgePart" referent="RBX0000073A">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.14620384</X><Y>2.96054059</Y><Z>8.4636478</Z><R00>0.817806462</R00><R01>0</R01><R02>0.575493346</R02><R10>0.575493346</R10><R11>0</R11><R12>-0.817806462</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.001</X><Y>0.0315524457</Y><Z>0.42440031</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000073A">
+      <Item class="Part" referent="RBX0000073B">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.14620384</X><Y>2.96054059</Y><Z>8.34107856</Z><R00>0</R00><R01>-0.817806462</R01><R02>0.575493346</R02><R10>0</R10><R11>0.575493346</R11><R12>0.817806462</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.213586034</X><Y>0.001</Y><Z>0.42440031</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000073B">
+      <Item class="WedgePart" referent="RBX0000073C">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.14620384</X><Y>2.96054059</Y><Z>8.4636478</Z><R00>-0.817806462</R00><R01>0.575493346</R01><R02>0</R02><R10>0.575493346</R10><R11>0.817806462</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.001</X><Y>0.42440031</Y><Z>0.0315524457</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000073C">
+      <Item class="Part" referent="RBX0000073D">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>2.96428565</Y><Z>8.22428554</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>6.01627368</X><Y>0.02</Y><Z>0.317142942</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000073D">
+      <Item class="WedgePart" referent="RBX0000073E">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.11972415</X><Y>2.96428565</Y><Z>8.22428554</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.02</X><Y>0.223174628</Y><Z>0.317142942</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><float name="Reflectance">0</float></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000073E">
+      <Item class="WedgePart" referent="RBX0000073F">
         <Properties><string name="Name">taillights_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.11972415</X><Y>2.96428565</Y><Z>8.22428554</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4292413962</Color3uint8><token name="Material">288</token><Vector3 name="size"><X>0.02</X><Y>0.317142942</Y><Z>0.223174628</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><float name="Reflectance">0</float></Properties>
       </Item>
     </Item>
-    <Item class="Model" referent="RBX0000073F">
+    <Item class="Model" referent="RBX00000744">
       <Properties><string name="Name">wing</string></Properties>
-      <Item class="Part" referent="RBX00000740">
+      <Item class="Part" referent="RBX00000745">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3828571</X><Y>4.82142866</Y><Z>7.67857156</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.17428573</X><Y>0.02</Y><Z>0.745714388</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000741">
+      <Item class="Part" referent="RBX00000746">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.35714285</X><Y>4.43857146</Y><Z>7.67857156</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0314285033</X><Y>0.02</Y><Z>2.17428573</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000742">
+      <Item class="Part" referent="RBX00000747">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.35714285</X><Y>4.82142866</Y><Z>8.77571442</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.745714388</X><Y>0.02</Y><Z>0.0314285033</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000743">
+      <Item class="Part" referent="RBX00000748">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.35714285</X><Y>5.20428585</Y><Z>7.67857156</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.17428573</X><Y>0.02</Y><Z>0.0314285033</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000744">
+      <Item class="Part" referent="RBX00000749">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.35714285</X><Y>4.43857146</Y><Z>7.67857156</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0314285033</X><Y>0.02</Y><Z>2.17428573</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000745">
+      <Item class="Part" referent="RBX0000074A">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.35714285</X><Y>4.82142866</Y><Z>8.77571442</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.745714388</X><Y>0.02</Y><Z>0.0314285033</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000746">
+      <Item class="Part" referent="RBX0000074B">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.35714285</X><Y>5.20428585</Y><Z>7.67857156</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.17428573</X><Y>0.02</Y><Z>0.0314285033</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000747">
+      <Item class="Part" referent="RBX0000074C">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3828571</X><Y>4.82142866</Y><Z>7.67857156</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.745714388</X><Y>0.02</Y><Z>2.17428573</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000748">
+      <Item class="Part" referent="RBX0000074D">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.99280587</Y><Z>8.68160967</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>-0.894427191</R10><R11>0.447213595</R11><R12>0</R12><R20>0.447213595</R20><R21>0.894427191</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.141777476</X><Y>0.001</Y><Z>6.64285719</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000749">
+      <Item class="Part" referent="RBX0000074E">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.91660221</Y><Z>8.15551885</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0.284088099</R10><R11>0.958798181</R11><R12>0</R12><R20>0.958798181</R20><R21>-0.284088099</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.988959328</X><Y>0.02</Y><Z>6.64285719</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000074A">
+      <Item class="Part" referent="RBX0000074F">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.76860944</Y><Z>8.19716625</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.955064095</R11><R12>0.296399351</R12><R20>0</R20><R21>0.296399351</R21><R22>0.955064095</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>6.64285719</X><Y>0.001</Y><Z>1.08023497</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000074B">
+      <Item class="Part" referent="RBX00000750">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.74957456</Y><Z>7.14399006</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0.0665189316</R10><R11>0.997785163</R11><R12>0</R12><R20>0.997785163</R20><R21>-0.0665189316</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.07160337</X><Y>0.001</Y><Z>6.64285719</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000074C">
+      <Item class="Part" referent="RBX00000751">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.53571431</X><Y>3.22428563</Y><Z>7.10714289</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.174285723</X><Y>0.02</Y><Z>0.245714013</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000074D">
+      <Item class="Part" referent="RBX00000752">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.53571431</X><Y>3.92071418</Y><Z>7.2399999</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.37285709</X><Y>0.02</Y><Z>0.174285723</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000074E">
+      <Item class="Part" referent="RBX00000753">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.63285717</X><Y>3.92071418</Y><Z>7.10714289</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.245714013</X><Y>0.02</Y><Z>1.37285709</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000074F">
+      <Item class="Part" referent="RBX00000754">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.43857145</X><Y>3.92071418</Y><Z>7.10714289</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.37285709</X><Y>0.02</Y><Z>0.245714013</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000750">
+      <Item class="Part" referent="RBX00000755">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.53571431</X><Y>3.22428563</Y><Z>7.10714289</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.174285723</X><Y>0.02</Y><Z>0.245714013</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000751">
+      <Item class="Part" referent="RBX00000756">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.53571431</X><Y>3.92071418</Y><Z>7.2399999</Z><R00>0</R00><R01>0</R01><R02>1</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.37285709</X><Y>0.02</Y><Z>0.174285723</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000752">
+      <Item class="Part" referent="RBX00000757">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.43857145</X><Y>3.92071418</Y><Z>7.10714289</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.245714013</X><Y>0.02</Y><Z>1.37285709</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000753">
+      <Item class="Part" referent="RBX00000758">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.63285717</X><Y>3.92071418</Y><Z>7.10714289</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.37285709</X><Y>0.02</Y><Z>0.245714013</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000754">
+      <Item class="Part" referent="RBX00000759">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>1.53571431</X><Y>3.92071418</Y><Z>6.97428588</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.174285723</X><Y>0.02</Y><Z>1.37285709</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000755">
+      <Item class="Part" referent="RBX0000075A">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-1.53571431</X><Y>3.92071418</Y><Z>6.97428588</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.174285723</X><Y>0.02</Y><Z>1.37285709</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000756">
+      <Item class="Part" referent="RBX0000075B">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.61714272</Y><Z>7.46276977</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>6.64285719</X><Y>0.02</Y><Z>0.425539752</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000757">
+      <Item class="Part" referent="RBX0000075C">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>2.48214288</X><Y>4.61714272</Y><Z>7.10714289</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67857142</X><Y>0.02</Y><Z>0.285714014</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000758">
+      <Item class="Part" referent="RBX0000075D">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.61714272</Y><Z>7.10714289</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.8571429</X><Y>0.02</Y><Z>0.285714014</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000759">
+      <Item class="Part" referent="RBX0000075E">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-2.48214288</X><Y>4.61714272</Y><Z>7.10714289</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.67857142</X><Y>0.02</Y><Z>0.285714014</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000075A">
+      <Item class="Part" referent="RBX0000075F">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.61714272</Y><Z>6.84342794</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>6.64285719</X><Y>0.02</Y><Z>0.241715892</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000075B">
+      <Item class="Part" referent="RBX00000760">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>5.13285713</Y><Z>7.67857156</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.17428573</X><Y>0.02</Y><Z>0.122857432</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000075C">
+      <Item class="Part" referent="RBX00000761">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.99999992</Y><Z>8.74000017</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514285034</X><Y>0.02</Y><Z>0.142857007</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000075D">
+      <Item class="WedgePart" referent="RBX00000762">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.99999992</Y><Z>8.67857167</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.142857007</Y><Z>0.0714285035</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000075E">
+      <Item class="Part" referent="RBX00000763">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.92857141</Y><Z>7.13500023</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.08714308</X><Y>0.02</Y><Z>0.285714014</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000075F">
+      <Item class="WedgePart" referent="RBX00000764">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.92857141</Y><Z>8.16071459</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.964285649</Y><Z>0.285714014</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000760">
+      <Item class="Part" referent="RBX00000765">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.75000015</Y><Z>6.59928582</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0157142519</X><Y>0.02</Y><Z>0.071428503</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000761">
+      <Item class="WedgePart" referent="RBX00000766">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.75000015</Y><Z>7.14285735</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>1.07142882</Y><Z>0.071428503</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000762">
+      <Item class="Part" referent="RBX00000767">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.76785707</Y><Z>8.74000017</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.051428503</X><Y>0.02</Y><Z>0.321428691</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000763">
+      <Item class="WedgePart" referent="RBX00000768">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.76785707</Y><Z>8.19642884</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>1.03571415</Y><Z>0.321428691</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000764">
+      <Item class="Part" referent="RBX00000769">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.66071431</Y><Z>6.59928582</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0157142516</X><Y>0.02</Y><Z>0.107143181</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000765">
+      <Item class="WedgePart" referent="RBX0000076A">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.66071431</Y><Z>6.66071432</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.107143181</Y><Z>0.107142755</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000766">
+      <Item class="Part" referent="RBX0000076B">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.3314286</X><Y>4.52785709</Y><Z>7.67857156</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.17428573</X><Y>0.02</Y><Z>0.158571258</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000767">
+      <Item class="Part" referent="RBX0000076C">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>0</X><Y>4.66321766</Y><Z>6.65891809</Z><R00>-1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.707105376</R11><R12>-0.707108186</R12><R20>0</R20><R21>-0.707108186</R21><R22>0.707105376</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>6.64285719</X><Y>0.001</Y><Z>0.141034981</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000768">
+      <Item class="Part" referent="RBX0000076D">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>5.13285713</Y><Z>7.67857156</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.17428573</X><Y>0.02</Y><Z>0.122857432</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000769">
+      <Item class="Part" referent="RBX0000076E">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.99999992</Y><Z>8.74000017</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514285033</X><Y>0.02</Y><Z>0.142857007</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000076A">
+      <Item class="WedgePart" referent="RBX0000076F">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.99999992</Y><Z>8.67857167</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.0714285035</Y><Z>0.142857007</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000076B">
+      <Item class="Part" referent="RBX00000770">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.92857141</Y><Z>7.13500023</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>1.08714308</X><Y>0.02</Y><Z>0.285714014</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000076C">
+      <Item class="WedgePart" referent="RBX00000771">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.92857141</Y><Z>8.16071459</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.285714014</Y><Z>0.964285649</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000076D">
+      <Item class="Part" referent="RBX00000772">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.75000015</Y><Z>6.59928582</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0157142503</X><Y>0.02</Y><Z>0.071428503</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX0000076E">
+      <Item class="WedgePart" referent="RBX00000773">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.75000015</Y><Z>7.14285735</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>-1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.071428503</Y><Z>1.07142882</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX0000076F">
+      <Item class="Part" referent="RBX00000774">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.66071431</Y><Z>6.59928582</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0157142517</X><Y>0.02</Y><Z>0.107143181</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000770">
+      <Item class="WedgePart" referent="RBX00000775">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.66071431</Y><Z>6.66071432</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>-1</R12><R20>0</R20><R21>1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.107142755</Y><Z>0.107143181</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000771">
+      <Item class="Part" referent="RBX00000776">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.76785707</Y><Z>8.74000017</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0514285034</X><Y>0.02</Y><Z>0.321428691</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="WedgePart" referent="RBX00000772">
+      <Item class="WedgePart" referent="RBX00000777">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.76785707</Y><Z>8.19642884</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.02</X><Y>0.321428691</Y><Z>1.03571415</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000773">
+      <Item class="Part" referent="RBX00000778">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.3314286</X><Y>4.52785709</Y><Z>7.67857156</Z><R00>0</R00><R01>1</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>2.17428573</X><Y>0.02</Y><Z>0.158571258</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000774">
+      <Item class="Part" referent="RBX00000779">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>3.35714285</X><Y>4.82142866</Y><Z>6.58142869</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0314285033</X><Y>0.02</Y><Z>0.745714388</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
-      <Item class="Part" referent="RBX00000775">
+      <Item class="Part" referent="RBX0000077A">
         <Properties><string name="Name">wing_panel</string><bool name="Anchored">true</bool><CoordinateFrame name="CFrame"><X>-3.35714285</X><Y>4.82142866</Y><Z>6.58142869</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0</R11><R12>1</R12><R20>0</R20><R21>-1</R21><R22>0</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4278848011</Color3uint8><token name="Material">272</token><Vector3 name="size"><X>0.0314285033</X><Y>0.02</Y><Z>0.745714388</Z></Vector3><float name="Transparency">0</float><token name="TopSurface">0</token><token name="BottomSurface">0</token><bool name="CastShadow">true</bool><token name="shape">1</token></Properties>
       </Item>
     </Item>
