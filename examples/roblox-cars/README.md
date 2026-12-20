@@ -33,6 +33,8 @@ Every door is its own set of parts, cut from the body with a real 12 mm panel ga
 
 ![Doors open, as the rig hinges them](doors.png)
 
+**Video:** [doors.mp4](doors.mp4) shows each car's doors opening and closing on the same hinges, with the same easing as the animations. `make_doors_video.py` rebuilds it (it needs ffmpeg).
+
 - **Drive rigs** (`*.drive.rbxmx`): walk up to a door and press **F** to open or close it. Each door turns on a servo hinge, so it moves with the car's physics; set how far it opens with `Config/DoorOpenAngle`.
 - **Animation rigs** (`*.anim.rbxmx`): each door has a Motor6D (`Door_FL`, ...), and `Animations` holds the `DoorsOpen` and `DoorsClose` animations. Press **E** on the car in a Studio play test to try them. For a live game, right-click each animation, choose **Save to Roblox**, and paste the ids into `DoorsOpenAnimation` and `DoorsCloseAnimation`. You can also edit them in the Animation Editor.
 
