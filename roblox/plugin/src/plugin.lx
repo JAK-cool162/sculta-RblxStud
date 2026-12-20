@@ -404,6 +404,7 @@ fn cam_orbit(c: &mut Cam) {
 fn bark_color(species: &str, level: int) -> Vec<float> {
     if species == "birch" { if level <= 1 { vec![0.88, 0.86, 0.8] } else { vec![0.3, 0.24, 0.2] } }
     else if species == "pine" { vec![0.33, 0.21, 0.14] }
+    else if species == "acacia" { vec![0.45, 0.3, 0.2] }
     else { vec![0.38, 0.27, 0.17] }
 }
 
@@ -411,6 +412,7 @@ fn leaf_color(species: &str, r: &mut Rng) -> Vec<float> {
     let j = rnd_range(r, -0.07, 0.07);
     if species == "birch" { vec![0.5 + j, 0.72 + j, 0.22] }
     else if species == "pine" { vec![0.12 + j * 0.5, 0.32 + j, 0.16 + j * 0.5] }
+    else if species == "acacia" { vec![0.42 + j, 0.62 + j, 0.2] }
     else { vec![0.2 + j, 0.5 + j, 0.16 + j * 0.5] }
 }
 
@@ -440,14 +442,15 @@ fn do_tree() {
     }
     let mut rc = rng_new(seed + 99);
     let mut m = 0;
-    for l in &tree.leaves {
+    for sl in canopy(&tree, &p, &base, &mut rc) {
         m += 1;
-        let blk = leaf_block(&vadd(&base, &l.pos), l.r, &species, &mut rc);
-        make_part(format!("leaves_{}", m), &blk.cf, &float_vec3(&blk.size),
-                  &leaf_color(&species, &mut rc), "Grass".to_string(), "Block".to_string(), 0.0, &model);
+        let mut col = leaf_color(&species, &mut rc);
+        for k in 0..3 { col[k] = (col[k] + sl.tone * 0.1).min(1.0); }
+        make_part(format!("leaves_{}", m), &sl.b.cf, &float_vec3(&sl.b.size),
+                  &col, "Grass".to_string(), "Block".to_string(), 0.0, &model);
     }
     waypoint("Tree".to_string());
-    say(format!("Planted a {} (seed {}): {} branches and {} leaf blocks. Press again for a different one.", species, seed, n, m));
+    say(format!("Planted a {} (seed {}): {} branches and {} leaf slabs. Press again for a different one.", species, seed, n, m));
 }
 
 // ----------------------------------------------------------------------------- UI
@@ -508,7 +511,7 @@ fn build_ui(guard: &mut Guard, cam: &mut Cam) {
 
     ui_section("Tree".to_string());
     ui_note("Grows a tree from branches and leaf clusters. Select a part (the ground) to plant on its top.".to_string());
-    ui_choice("tree_species".to_string(), "Species".to_string(), "oak,pine,birch".to_string(), 0);
+    ui_choice("tree_species".to_string(), "Species".to_string(), "oak,pine,birch,acacia".to_string(), 0);
     ui_number("tree_height".to_string(), "Height (studs)".to_string(), 30.0);
     ui_number("tree_seed".to_string(), "Seed (0 = random)".to_string(), 0.0);
     ui_button("Plant tree".to_string(), || { do_tree(); });

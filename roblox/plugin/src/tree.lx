@@ -60,10 +60,10 @@ fn tree_preset(species: &str, height: float, seed: int) -> TreeParams {
     let h = height;
     if species == "pine" {
         TreeParams {
-            species: "pine".to_string(), seed: seed, trunk_len: h * 0.95, trunk_r: h * 0.025, levels: 2,
-            seg_len: h * 0.06, crown_start: 0.16, profile: "cone", per_joint: vec![1.0, 0.7],
+            species: "pine".to_string(), seed: seed, trunk_len: h * 0.95, trunk_r: h * 0.025, levels: 0,
+            seg_len: h * 0.03, crown_start: 0.16, profile: "cone", per_joint: vec![1.0],
             pitch_min: 70.0, pitch_max: 88.0, len_ratio: 0.36, radius_ratio: 0.32, taper: 0.2,
-            bend: 0.06, gravity: 0.11, photo: 0.01, leaf_r: h * 0.05, leaf_each: 1.3, whorl: true,
+            bend: 0.03, gravity: 0.0, photo: 0.01, leaf_r: h * 0.3, leaf_each: 0.0, whorl: true,
         }
     } else if species == "birch" {
         TreeParams {
@@ -72,12 +72,20 @@ fn tree_preset(species: &str, height: float, seed: int) -> TreeParams {
             pitch_min: 24.0, pitch_max: 48.0, len_ratio: 0.5, radius_ratio: 0.55, taper: 0.3,
             bend: 0.17, gravity: 0.05, photo: 0.05, leaf_r: h * 0.06, leaf_each: 1.8, whorl: false,
         }
+    } else if species == "acacia" {
+        // acacia: slim leaning trunk that forks high up and carries flat umbrella canopies
+        TreeParams {
+            species: "acacia".to_string(), seed: seed, trunk_len: h * 0.62, trunk_r: h * 0.04, levels: 2,
+            seg_len: h * 0.07, crown_start: 0.7, profile: "column", per_joint: vec![1.4, 0.9],
+            pitch_min: 32.0, pitch_max: 58.0, len_ratio: 0.8, radius_ratio: 0.75, taper: 0.6,
+            bend: 0.13, gravity: 0.0, photo: 0.04, leaf_r: h * 0.17, leaf_each: 0.0, whorl: false,
+        }
     } else {
         // oak: short thick trunk, heavy spreading limbs, round crown
         TreeParams {
-            species: "oak".to_string(), seed: seed, trunk_len: h * 0.46, trunk_r: h * 0.045, levels: 3,
+            species: "oak".to_string(), seed: seed, trunk_len: h * 0.46, trunk_r: h * 0.06, levels: 3,
             seg_len: h * 0.06, crown_start: 0.45, profile: "round", per_joint: vec![1.0, 0.8, 0.8],
-            pitch_min: 42.0, pitch_max: 66.0, len_ratio: 0.78, radius_ratio: 0.62, taper: 0.5,
+            pitch_min: 42.0, pitch_max: 66.0, len_ratio: 0.78, radius_ratio: 0.72, taper: 0.55,
             bend: 0.12, gravity: 0.022, photo: 0.05, leaf_r: h * 0.07, leaf_each: 1.4, whorl: false,
         }
     }
@@ -174,9 +182,21 @@ fn grow(t: &mut Tree, r: &mut Rng, p: &TreeParams, start: &V3, dir: &V3, len: fl
         pos = next;
     }
     // a leaf cluster at every tip of the last generation
-    if level == p.levels {
+    if level == p.levels && !p.whorl {
         t.leaves.push(Leaf { pos: pos, r: p.leaf_r * rnd_range(r, 0.8, 1.2) });
     }
+}
+
+// The point on the trunk (the level-0 chain) at height y.
+fn trunk_at(t: &Tree, y: float) -> V3 {
+    let mut best = v3(0.0, y, 0.0);
+    for s in &t.segs {
+        if s.level == 0 && s.a.y <= y && y <= s.b.y {
+            let f = if s.b.y - s.a.y > 0.000001 { (y - s.a.y) / (s.b.y - s.a.y) } else { 0.0 };
+            best = vadd(&s.a, &vscale(&vsub(&s.b, &s.a), f));
+        }
+    }
+    best
 }
 
 // Grow a tree standing at the origin (trunk base), +Y up.
@@ -185,10 +205,17 @@ fn grow_tree(p: &TreeParams) -> Tree {
     let mut r = rng_new(p.seed);
     // the first trunk segment is flared into the roots
     grow(&mut t, &mut r, p, &v3(0.0, 0.0, 0.0), &v3(0.0, 1.0, 0.0), p.trunk_len, p.trunk_r, 0, 0.0);
-    // conifers keep a leader: finish with a tip cluster at the top
+    // conifers: stacked tiers up the trunk, each as wide as the cone is at that height
     if p.whorl {
-        let top = t.segs[t.segs.len() - 1].b;
-        let _ = top;
+        let n_tiers = 9;
+        let ytop = p.trunk_len * 0.98;
+        let ybot = p.trunk_len * p.crown_start;
+        for k in 0..n_tiers {
+            let f = (k as float) / ((n_tiers - 1) as float);
+            let y = ybot + (ytop - ybot) * f;
+            let c = trunk_at(&t, y);
+            t.leaves.push(Leaf { pos: c, r: p.leaf_r * (1.0 - 0.8 * f) });
+        }
     }
     t
 }
@@ -209,26 +236,76 @@ fn tree_bounds(t: &Tree) -> (V3, V3) {
     (lo, hi)
 }
 
-// A leaf cluster as one sharp-edged Block, tumbled at random so a crown reads as faceted foliage
-// (no spheres). Conifers get flat, slightly drooping layers instead.
-fn leaf_block(pos: &V3, r: float, species: &str, rng: &mut Rng) -> BlockSpec {
-    if species == "pine" {
-        let tilt = v3(rnd_range(rng, -0.35, 0.35), 1.0, rnd_range(rng, -0.35, 0.35));
-        let up = vnorm(&tilt);
-        let (u, w) = perp_basis(&up);
-        let yaw = rnd_range(rng, 0.0, 2.0 * pi());
-        let right = vadd(&vscale(&u, yaw.cos()), &vscale(&w, yaw.sin()));
-        let back = vcross(&right, &up);
-        let s = r * rnd_range(rng, 2.3, 2.9);
-        BlockSpec { cf: cf_from_axes(pos, &right, &up, &back), size: v3(s, r * rnd_range(rng, 0.7, 0.95), s) }
-    } else {
-        let right = random_unit(rng);
-        let (u, w) = perp_basis(&right);
-        let phi = rnd_range(rng, 0.0, 2.0 * pi());
-        let up = vadd(&vscale(&u, phi.cos()), &vscale(&w, phi.sin()));
-        let back = vcross(&right, &up);
-        let s = r * 1.75;
-        BlockSpec { cf: cf_from_axes(pos, &right, &up, &back),
-                    size: v3(s * rnd_range(rng, 0.85, 1.15), s * rnd_range(rng, 0.75, 1.0), s * rnd_range(rng, 0.85, 1.15)) }
+// ----------------------------------------------------------------------------- canopy
+// Foliage is built from clean, axis-aligned slabs (turned only about the vertical), stacked into stepped
+// domes and tiers, so a crown reads as chunky stylised blocks rather than a pile of tumbled boxes. No spheres.
+
+struct Slab { b: BlockSpec, tone: float }     // tone 0 = bottom of a crown, 1 = top (the plugin lightens tops)
+struct Clump { pos: V3, r: float, n: int }
+
+fn slab(pos: &V3, yaw: float, w: float, h: float, d: float, tone: float) -> Slab {
+    let right = v3(yaw.cos(), 0.0, -yaw.sin());
+    let up = v3(0.0, 1.0, 0.0);
+    let back = vcross(&right, &up);
+    Slab { b: BlockSpec { cf: cf_from_axes(pos, &right, &up, &back), size: v3(w, h, d) }, tone: tone }
+}
+
+// Merge nearby leaf anchors into clumps, then give each clump a stepped dome (flat umbrella for acacia).
+// Conifers get stacked tiers instead. `base` is where the trunk stands; positions come out in world space.
+fn canopy(t: &Tree, p: &TreeParams, base: &V3, rng: &mut Rng) -> Vec<Slab> {
+    let mut out: Vec<Slab> = Vec::new();
+    if p.whorl {
+        let mut k = 0;
+        for l in &t.leaves {
+            let c = vadd(base, &l.pos);
+            let th = p.trunk_len * 0.05;
+            let yaw = (k as float) * 0.7 + rnd_range(rng, 0.0, 0.3);
+            let f = (k as float) / 8.0;
+            out.push(slab(&vadd(&c, &v3(0.0, th * 0.5, 0.0)), yaw, l.r * 2.0, th, l.r * 2.0, f));
+            out.push(slab(&vadd(&c, &v3(0.0, th * 1.5, 0.0)), yaw + 0.785, l.r * 1.25, th, l.r * 1.25, f + 0.08));
+            k += 1;
+        }
+        return out;
     }
+    let mut clumps: Vec<Clump> = Vec::new();
+    let reach = p.leaf_r * (if p.species == "acacia" { 1.5 } else { 2.3 });
+    for l in &t.leaves {
+        let mut hit: int = -1;
+        for i in 0..clumps.len() {
+            if hit < 0 && vlen(&vsub(&clumps[i].pos, &l.pos)) < reach { hit = i as int; }
+        }
+        if hit < 0 {
+            clumps.push(Clump { pos: l.pos, r: l.r, n: 1 });
+        } else {
+            let c = &mut clumps[hit];
+            let n = (c.n + 1) as float;
+            c.pos = vadd(&vscale(&c.pos, (n - 1.0) / n), &vscale(&l.pos, 1.0 / n));
+            c.r = c.r.max(l.r);
+            c.n += 1;
+        }
+    }
+    let flat = p.species == "acacia";
+    for c in &clumps {
+        let big = 1.0 + 0.09 * ((c.n - 1).min(8) as float);
+        let r = c.r * 1.15 * big;
+        let yaw = rnd_range(rng, 0.0, 2.0 * pi());
+        let aspect = rnd_range(rng, 0.85, 1.2);
+        let centre = vadd(base, &c.pos);
+        if flat {
+            let th = r * 0.4;
+            out.push(slab(&vadd(&centre, &v3(0.0, th * 0.5, 0.0)), yaw, r * 1.2 * aspect, th, r * 1.2 / aspect, 0.2));
+            out.push(slab(&vadd(&centre, &v3(0.0, th * 1.5, 0.0)), yaw, r * 1.9 * aspect, th, r * 1.9 / aspect, 0.8));
+        } else {
+            let th = r * 0.55;
+            let ws = vec![1.45, 2.0, 1.15];
+            for i in 0..3 {
+                let jx = rnd_range(rng, -0.08, 0.08) * r;
+                let jz = rnd_range(rng, -0.08, 0.08) * r;
+                let w = ws[i] * r;
+                let pos = vadd(&centre, &v3(jx, th * ((i as float) - 0.5), jz));
+                out.push(slab(&pos, yaw, w * aspect, th, w / aspect, (i as float) * 0.4));
+            }
+        }
+    }
+    out
 }

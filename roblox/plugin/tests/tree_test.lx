@@ -1,13 +1,13 @@
 fn finite(v: &V3) -> bool { v.x == v.x && v.y == v.y && v.z == v.z && v.x.abs() < 1000000.0 && v.y.abs() < 1000000.0 && v.z.abs() < 1000000.0 }
 
 fn main() {
-    for sp in vec!["oak", "pine", "birch"] {
+    for sp in vec!["oak", "pine", "birch", "acacia"] {
         let p = tree_preset(sp, 30.0, 7);
         let t = grow_tree(&p);
         let (lo, hi) = tree_bounds(&t);
         println!("{}: {} segments, {} leaf clusters, height {:.1}, crown width {:.1}x{:.1}", sp, t.segs.len(), t.leaves.len(), hi.y, hi.x - lo.x, hi.z - lo.z);
-        assert!(t.segs.len() > 20 && t.segs.len() < 900);
-        assert!(t.leaves.len() > 10 && t.leaves.len() < 700);
+        assert!(t.segs.len() > 10 && t.segs.len() < 900);
+        assert!(t.leaves.len() >= 5 && t.leaves.len() < 700);
         for s in &t.segs {
             assert!(finite(&s.a) && finite(&s.b));
             assert!(s.ra >= s.rb - 0.000001);            // every segment tapers (or stays) toward its tip
@@ -37,16 +37,15 @@ fn main() {
     println!("width/height: oak {:.2}, pine {:.2}", oak_ratio, pine_ratio);
     assert!(oak_ratio > pine_ratio);
 
-    // a pine is conical: the leaves in the upper third sit closer to the trunk than those in the lower third
+    // a pine is conical: tiers in the upper third are narrower than those in the lower third
     let mut low_sum = 0.0; let mut low_n = 0.0; let mut high_sum = 0.0; let mut high_n = 0.0;
     for l in &pine.leaves {
-        let off = (l.pos.x * l.pos.x + l.pos.z * l.pos.z).sqrt();
-        if l.pos.y < ph.y * 0.4 { low_sum += off; low_n += 1.0; }
-        if l.pos.y > ph.y * 0.7 { high_sum += off; high_n += 1.0; }
+        if l.pos.y < ph.y * 0.4 { low_sum += l.r; low_n += 1.0; }
+        if l.pos.y > ph.y * 0.7 { high_sum += l.r; high_n += 1.0; }
     }
-    assert!(low_n > 3.0 && high_n > 3.0);
-    println!("pine mean leaf offset: low {:.1}, high {:.1}", low_sum / low_n, high_sum / high_n);
-    assert!(low_sum / low_n > high_sum / high_n);
+    assert!(low_n >= 2.0 && high_n >= 2.0);
+    println!("pine mean tier radius: low {:.1}, high {:.1}", low_sum / low_n, high_sum / high_n);
+    assert!(low_sum / low_n > high_sum / high_n * 1.3);
 
     // deterministic: same seed, same tree; different seed, different tree
     let a = grow_tree(&tree_preset("oak", 30.0, 11));
@@ -62,22 +61,33 @@ fn main() {
         let (lo, hi) = tree_bounds(&t);
         assert!(finite(&lo) && finite(&hi) && hi.y > 5.0);
     }
-    // leaf blocks: proper rotations, sizes near the cluster radius, deterministic, never a sphere
-    for sp in vec!["oak", "pine", "birch"] {
-        let mut rng = rng_new(4);
-        let mut rng2 = rng_new(4);
-        for _ in 0..50 {
-            let b = leaf_block(&v3(1.0, 2.0, 3.0), 2.0, sp, &mut rng);
-            let c = leaf_block(&v3(1.0, 2.0, 3.0), 2.0, sp, &mut rng2);
-            let r = v3(b.cf[3], b.cf[6], b.cf[9]);
-            let u = v3(b.cf[4], b.cf[7], b.cf[10]);
-            let k = v3(b.cf[5], b.cf[8], b.cf[11]);
+    // canopy slabs: level (yaw-only) proper rotations, sensible sizes, deterministic, never a sphere
+    for sp in vec!["oak", "pine", "birch", "acacia"] {
+        let p = tree_preset(sp, 30.0, 5);
+        let tree = grow_tree(&p);
+        let base = v3(10.0, 2.0, -4.0);
+        let mut r1 = rng_new(4);
+        let mut r2 = rng_new(4);
+        let a = canopy(&tree, &p, &base, &mut r1);
+        let b = canopy(&tree, &p, &base, &mut r2);
+        println!("{}: {} segments, {} canopy slabs", sp, tree.segs.len(), a.len());
+        assert!(a.len() >= 8 && a.len() < 300);
+        assert_eq!(a.len(), b.len());
+        let mut top = 0.0;
+        for i in 0..a.len() {
+            let s = &a[i].b;
+            let r = v3(s.cf[3], s.cf[6], s.cf[9]);
+            let u = v3(s.cf[4], s.cf[7], s.cf[10]);
+            let k = v3(s.cf[5], s.cf[8], s.cf[11]);
             assert!((vdot(&vcross(&r, &u), &k) - 1.0).abs() < 0.000001);
-            assert!((vlen(&r) - 1.0).abs() < 0.000001 && (vlen(&u) - 1.0).abs() < 0.000001);
-            assert!(b.size.x > 1.5 && b.size.x < 8.0 && b.size.y > 1.0 && b.size.y < 8.0 && b.size.z > 1.5 && b.size.z < 8.0);
-            assert!((b.size.x - c.size.x).abs() < 0.0000001 && (b.cf[3] - c.cf[3]).abs() < 0.0000001);
-            if sp == "pine" { assert!(u.y > 0.9 && b.size.y < b.size.x); }   // flat layer, mostly level
+            assert!(u.y > 0.999999);                                   // upright slab
+            assert!(s.size.x > 1.0 && s.size.y > 0.5 && s.size.z > 1.0 && s.size.x < 40.0 && s.size.y < 12.0);
+            assert!(s.size.y < s.size.x && s.size.y < s.size.z * 1.6);  // slab, not a column
+            assert!((s.size.x - b[i].b.size.x).abs() < 0.0000001 && (s.cf[0] - b[i].b.cf[0]).abs() < 0.0000001);
+            assert!(s.cf[1] > base.y + 0.5);                           // above the ground
+            if s.cf[1] > top { top = s.cf[1]; }
         }
+        assert!(top > base.y + 30.0 * 0.5);                            // crown is high up
     }
     println!("tree ok");
 }
