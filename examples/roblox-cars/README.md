@@ -18,13 +18,13 @@ All three are original, unbranded designs.
 - **Wheels pivot on their hubs.** Each wheel's origin is the centre of its axle, so you can spin it or attach a `HingeConstraint` or `CylindricalConstraint` directly.
 - **Forward is −Z.** The nose points along a Roblox part's `LookVector`, the car's right is +X, and the tyres touch Y = 0.
 - **Real interiors.** The cabins are hollow, with seats, a dash and a steering wheel behind see-through glass (alpha 0.35; the supercar's glass is darker at 0.6).
-- **No z-fighting.** No two parts have overlapping faces in the same plane that can both be seen, so nothing flickers. `check_zfight.py` verifies this on the exported files:
+- **No z-fighting, not even hidden.** No two parts share a face plane anywhere. After export, `dezfight.py` pulls every part except `body` inward by 1.5 mm along its surface normals. That separates every face that used to touch another part, such as a lamp in its recess, glass in its frame or a seat against the cabin wall. No part moves more than about 3.5 mm (0.01 stud), and every part stays watertight. `check_zfight.py` scans the finished files and fails if it finds any shared face plane between parts, visible or buried:
 
   ```bash
-  python3 check_zfight.py sedan.glb supercar.glb classic.glb
+  python3 check_zfight.py supercar.glb sedan.glb classic.glb
+  # supercar.glb: visible z-fight overlaps=0  hidden back-to-back contacts=0  (same for the others)
   ```
 
-  The glass is a closed solid, so it isn't double-sided. A double-sided pane would flicker against its window frame.
 - **Clean geometry.** Every part is watertight and passes `sculta eval --strict --critique` with no part-intersection, thin-wall or empty-result warnings. Lights, the grille and trim are cut into the body so their faces meet flush instead of overlapping.
 
 The lint still reports `FLOATING_SHELL` for parts that hold matching pieces on both sides of the car, such as the two headlights or the four seats. This is intended: one MeshPart per material means fewer draw calls in Roblox.
@@ -39,15 +39,14 @@ The lint still reports `FLOATING_SHELL` for parts that hold matching pieces on b
 
 ## Edit and rebuild
 
-The `.sculta` scripts are the source files. The proportions are set by a few scalars at the top of each one (`wb` is the wheelbase, `wr` the wheel radius, `wy` the track), followed by the side, front and plan silhouettes. Change a number or a `mat(...)` colour, then rebuild:
+The `.sculta` scripts are the source files. The proportions are set by a few scalars at the top of each one (`wb` is the wheelbase, `wr` the wheel radius, `wy` the track), followed by the side, front and plan silhouettes. Change a number or a `mat(...)` colour, then rebuild all three cars:
 
 ```bash
 cargo build --release -p sculta-cli
-cd examples/roblox-cars
-../../target/release/sculta eval --strict --critique --scene --out sedan.glb sedan.sculta
+examples/roblox-cars/build.sh
 ```
 
-`--scene` is required, otherwise only the last part is exported.
+For each car, `build.sh` builds the GLB in Sculta's strict mode (watertight parts, lint clean), runs `dezfight.py`, then runs `check_zfight.py` on the results. Run the scripts yourself only through `build.sh`, or with `--scene` and the DeZfight pass. Without `--scene` only the last part is exported, and skipping DeZfight leaves parts touching.
 
 ### Notes on the modelling
 

@@ -3,8 +3,8 @@
 
 Usage: python3 check_zfight.py car.glb [more.glb ...]
 A "visible z-fight" is two coplanar overlapping faces that can both be seen (same facing, or a double-sided
-material). "Back-to-back contacts" face opposite ways, sit inside the solids and cannot flicker.
-Needs numpy. Exits 1 if any visible z-fight is found.
+material). A "back-to-back contact" faces opposite ways and is buried inside the solids.
+Needs numpy. Exits 1 if any coincident face of either kind is found.
 """
 import json, struct, sys, numpy as np
 def load(path):
@@ -45,7 +45,7 @@ def check(path):
                     for a,c in cand:
                         d=Na[a]@Nb[c]
                         if abs(d)<0.9999: continue
-                        if abs(Na[a]@(Tb[c,0]-Ta[a,0]))>1e-4: continue
+                        if np.abs((Tb[c]-Ta[a,0])@Na[a]).max()>1e-4 or np.abs((Ta[a]-Tb[c,0])@Nb[c]).max()>1e-4: continue
                         n=Na[a]; ax=np.argmax(abs(n)); keep=[q for q in range(3) if q!=ax]
                         A=Ta[a][:,keep]; B=Tb[c][:,keep]
                         hit=any(inside(np.array(w)@A,*B) for w in W) or any(inside(np.array(w)@B,*A) for w in W)
@@ -55,7 +55,7 @@ def check(path):
     return same,back
 bad=0
 for p in sys.argv[1:]:
-    s,b=check(p); bad+=len(s)
+    s,b=check(p); bad+=len(s)+len(b)
     print(f'{p}: visible z-fight overlaps={len(s)}  hidden back-to-back contacts={len(b)}')
     pairs={}
     for r in s: pairs[(r[0],r[1])]=pairs.get((r[0],r[1]),0)+1
