@@ -3,7 +3,7 @@
 <Item class="Part" referent="RBX1"><Properties>
 <string name="Name">a_pillar</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>1.2857</X><Y>4.6071</Y><Z>-2.7</Z><R00>0.2195</R00><R01>-0.8624</R01><R02>0.4562</R02><R10>0</R10><R11>-0.4676</R11><R12>-0.8839</R12><R20>0.9756</R20><R21>0.194</R21><R22>-0.1026</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>1.2857</X><Y>4.3214</Y><Z>-2.7</Z><R00>0.2195</R00><R01>-0.8624</R01><R02>0.4562</R02><R10>0</R10><R11>-0.4676</R11><R12>-0.8839</R12><R20>0.9756</R20><R21>0.194</R21><R22>-0.1026</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4288598517</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -13,7 +13,7 @@
 <Item class="Part" referent="RBX2"><Properties>
 <string name="Name">a_pillar_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>1.2857</X><Y>4.6071</Y><Z>2.7</Z><R00>-0.2195</R00><R01>-0.8624</R01><R02>0.4562</R02><R10>0</R10><R11>-0.4676</R11><R12>-0.8839</R12><R20>0.9756</R20><R21>-0.194</R21><R22>0.1026</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>1.2857</X><Y>4.3214</Y><Z>2.7</Z><R00>-0.2195</R00><R01>-0.8624</R01><R02>0.4562</R02><R10>0</R10><R11>-0.4676</R11><R12>-0.8839</R12><R20>0.9756</R20><R21>-0.194</R21><R22>0.1026</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4288598517</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -23,7 +23,7 @@
 <Item class="Part" referent="RBX3"><Properties>
 <string name="Name">bumper_f</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>8.4286</X><Y>1.7857</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>8.4286</X><Y>1.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -33,7 +33,7 @@
 <Item class="Part" referent="RBX4"><Properties>
 <string name="Name">bumper_r</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-8.4286</X><Y>1.7857</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-8.4286</X><Y>1.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -43,7 +43,7 @@
 <Item class="Part" referent="RBX5"><Properties>
 <string name="Name">c_pillar</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-4.3214</X><Y>4.6071</Y><Z>-2.7</Z><R00>0.311</R00><R01>0.8904</R01><R02>-0.3324</R02><R10>0</R10><R11>-0.3498</R11><R12>-0.9368</R12><R20>-0.9504</R20><R21>0.2914</R21><R22>-0.1088</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-4.3214</X><Y>4.3214</Y><Z>-2.7</Z><R00>0.311</R00><R01>0.8904</R01><R02>-0.3324</R02><R10>0</R10><R11>-0.3498</R11><R12>-0.9368</R12><R20>-0.9504</R20><R21>0.2914</R21><R22>-0.1088</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4288598517</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -53,7 +53,7 @@
 <Item class="Part" referent="RBX6"><Properties>
 <string name="Name">c_pillar_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-4.3214</X><Y>4.6071</Y><Z>2.7</Z><R00>-0.311</R00><R01>0.8904</R01><R02>-0.3324</R02><R10>0</R10><R11>-0.3498</R11><R12>-0.9368</R12><R20>-0.9504</R20><R21>-0.2914</R21><R22>0.1088</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-4.3214</X><Y>4.3214</Y><Z>2.7</Z><R00>-0.311</R00><R01>0.8904</R01><R02>-0.3324</R02><R10>0</R10><R11>-0.3498</R11><R12>-0.9368</R12><R20>-0.9504</R20><R21>-0.2914</R21><R22>0.1088</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4288598517</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -63,7 +63,7 @@
 <Item class="Part" referent="RBX7"><Properties>
 <string name="Name">chrome_strip</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>0</X><Y>2.7857</Y><Z>-3.2643</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>0</X><Y>2.5</Y><Z>-3.2643</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4294111989</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -73,7 +73,7 @@
 <Item class="Part" referent="RBX8"><Properties>
 <string name="Name">chrome_strip_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>0</X><Y>2.7857</Y><Z>3.2643</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>0</X><Y>2.5</Y><Z>3.2643</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4294111989</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -83,7 +83,7 @@
 <Item class="Part" referent="RBX9"><Properties>
 <string name="Name">grille</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.8571</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.5714</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4280690219</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -93,7 +93,7 @@
 <Item class="Part" referent="RBX10"><Properties>
 <string name="Name">headlight</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.8571</Y><Z>-2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.5714</Y><Z>-2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4294111989</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -103,7 +103,7 @@
 <Item class="Part" referent="RBX11"><Properties>
 <string name="Name">headlight_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.8571</Y><Z>2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.5714</Y><Z>2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4294111989</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -113,7 +113,7 @@
 <Item class="Part" referent="RBX12"><Properties>
 <string name="Name">hubcap</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -123,7 +123,7 @@
 <Item class="Part" referent="RBX13"><Properties>
 <string name="Name">hubcap_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -133,7 +133,7 @@
 <Item class="Part" referent="RBX14"><Properties>
 <string name="Name">hubcap_3</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -143,7 +143,7 @@
 <Item class="Part" referent="RBX15"><Properties>
 <string name="Name">hubcap_4</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -153,7 +153,7 @@
 <Item class="Part" referent="RBX16"><Properties>
 <string name="Name">indicator</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.8571</Y><Z>-2.8357</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.5714</Y><Z>-2.8357</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4294947610</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
@@ -163,7 +163,7 @@
 <Item class="Part" referent="RBX17"><Properties>
 <string name="Name">indicator_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.8571</Y><Z>2.8357</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>8.25</X><Y>2.5714</Y><Z>2.8357</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4294947610</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
@@ -173,7 +173,7 @@
 <Item class="Part" referent="RBX18"><Properties>
 <string name="Name">plate</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>8.8571</X><Y>1.7143</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>8.8571</X><Y>1.4286</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4294111989</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -183,7 +183,7 @@
 <Item class="Part" referent="RBX19"><Properties>
 <string name="Name">rim</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -193,7 +193,7 @@
 <Item class="Part" referent="RBX20"><Properties>
 <string name="Name">rim_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -203,7 +203,7 @@
 <Item class="Part" referent="RBX21"><Properties>
 <string name="Name">rim_3</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -213,7 +213,7 @@
 <Item class="Part" referent="RBX22"><Properties>
 <string name="Name">rim_4</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4289968322</Color3uint8>
 <token name="Material">1088</token>
 <float name="Transparency">0</float>
@@ -223,7 +223,7 @@
 <Item class="Part" referent="RBX23"><Properties>
 <string name="Name">seat_f</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>0</X><Y>3.8571</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>0</X><Y>3.5714</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4280229668</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -233,7 +233,7 @@
 <Item class="Part" referent="RBX24"><Properties>
 <string name="Name">seat_r</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-2.8571</X><Y>3.8571</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-2.8571</X><Y>3.5714</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4280229668</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -243,7 +243,7 @@
 <Item class="Part" referent="RBX25"><Properties>
 <string name="Name">spoke</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -253,7 +253,7 @@
 <Item class="Part" referent="RBX26"><Properties>
 <string name="Name">spoke_10</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -263,7 +263,7 @@
 <Item class="Part" referent="RBX27"><Properties>
 <string name="Name">spoke_11</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -273,7 +273,7 @@
 <Item class="Part" referent="RBX28"><Properties>
 <string name="Name">spoke_12</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -283,7 +283,7 @@
 <Item class="Part" referent="RBX29"><Properties>
 <string name="Name">spoke_13</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -293,7 +293,7 @@
 <Item class="Part" referent="RBX30"><Properties>
 <string name="Name">spoke_14</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -303,7 +303,7 @@
 <Item class="Part" referent="RBX31"><Properties>
 <string name="Name">spoke_15</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -313,7 +313,7 @@
 <Item class="Part" referent="RBX32"><Properties>
 <string name="Name">spoke_16</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -323,7 +323,7 @@
 <Item class="Part" referent="RBX33"><Properties>
 <string name="Name">spoke_17</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -333,7 +333,7 @@
 <Item class="Part" referent="RBX34"><Properties>
 <string name="Name">spoke_18</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -343,7 +343,7 @@
 <Item class="Part" referent="RBX35"><Properties>
 <string name="Name">spoke_19</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -353,7 +353,7 @@
 <Item class="Part" referent="RBX36"><Properties>
 <string name="Name">spoke_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -363,7 +363,7 @@
 <Item class="Part" referent="RBX37"><Properties>
 <string name="Name">spoke_20</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -373,7 +373,7 @@
 <Item class="Part" referent="RBX38"><Properties>
 <string name="Name">spoke_3</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -383,7 +383,7 @@
 <Item class="Part" referent="RBX39"><Properties>
 <string name="Name">spoke_4</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -393,7 +393,7 @@
 <Item class="Part" referent="RBX40"><Properties>
 <string name="Name">spoke_5</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-3.1964</Z><R00>0</R00><R01>0.309</R01><R02>0.9511</R02><R10>0</R10><R11>0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -403,7 +403,7 @@
 <Item class="Part" referent="RBX41"><Properties>
 <string name="Name">spoke_6</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>3.1964</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -413,7 +413,7 @@
 <Item class="Part" referent="RBX42"><Properties>
 <string name="Name">spoke_7</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>0.309</R01><R02>-0.9511</R02><R10>0</R10><R11>-0.9511</R11><R12>-0.309</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -423,7 +423,7 @@
 <Item class="Part" referent="RBX43"><Properties>
 <string name="Name">spoke_8</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>-0.5878</R02><R10>0</R10><R11>-0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -433,7 +433,7 @@
 <Item class="Part" referent="RBX44"><Properties>
 <string name="Name">spoke_9</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>3.1964</Z><R00>0</R00><R01>-0.809</R01><R02>0.5878</R02><R10>0</R10><R11>0.5878</R11><R12>0.809</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4286612879</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -443,7 +443,7 @@
 <Item class="Part" referent="RBX45"><Properties>
 <string name="Name">taillight</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-8.25</X><Y>3</Y><Z>-2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-8.25</X><Y>2.7143</Y><Z>-2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4291562765</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
@@ -453,7 +453,7 @@
 <Item class="Part" referent="RBX46"><Properties>
 <string name="Name">taillight_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-8.25</X><Y>3</Y><Z>2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-8.25</X><Y>2.7143</Y><Z>2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4291562765</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
@@ -463,7 +463,7 @@
 <Item class="Part" referent="RBX47"><Properties>
 <string name="Name">tyre</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4279176978</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -473,7 +473,7 @@
 <Item class="Part" referent="RBX48"><Properties>
 <string name="Name">tyre_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>1.2143</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4279176978</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -483,7 +483,7 @@
 <Item class="Part" referent="RBX49"><Properties>
 <string name="Name">tyre_3</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>-2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4279176978</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -493,7 +493,7 @@
 <Item class="Part" referent="RBX50"><Properties>
 <string name="Name">tyre_4</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>1.2143</Y><Z>2.75</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4279176978</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
@@ -503,42 +503,42 @@
 <Item class="Part" referent="RBX51"><Properties>
 <string name="Name">wheel_well</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>-2.1429</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>2.1429</Y><Z>-2.1429</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4280229668</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
-<token name="shape">2</token>
-<Vector3 name="size"><X>0.1429</X><Y>3</Y><Z>3</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>1.8571</Y><Z>0.1429</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX52"><Properties>
 <string name="Name">wheel_well_2</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>5</X><Y>1.5</Y><Z>2.1429</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>5</X><Y>2.1429</Y><Z>2.1429</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4280229668</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
-<token name="shape">2</token>
-<Vector3 name="size"><X>0.1429</X><Y>3</Y><Z>3</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>1.8571</Y><Z>0.1429</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX53"><Properties>
 <string name="Name">wheel_well_3</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>-2.1429</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>2.1429</Y><Z>-2.1429</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4280229668</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
-<token name="shape">2</token>
-<Vector3 name="size"><X>0.1429</X><Y>3</Y><Z>3</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>1.8571</Y><Z>0.1429</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX54"><Properties>
 <string name="Name">wheel_well_4</string>
 <bool name="Anchored">true</bool>
-<CoordinateFrame name="CFrame"><X>-5</X><Y>1.5</Y><Z>2.1429</Z><R00>0</R00><R01>0</R01><R02>-1</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>
+<CoordinateFrame name="CFrame"><X>-5</X><Y>2.1429</Y><Z>2.1429</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
 <Color3uint8 name="Color3uint8">4280229668</Color3uint8>
 <token name="Material">272</token>
 <float name="Transparency">0</float>
-<token name="shape">2</token>
-<Vector3 name="size"><X>0.1429</X><Y>3</Y><Z>3</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>1.8571</Y><Z>0.1429</Z></Vector3>
 </Properties></Item>
 </Item>
 </roblox>

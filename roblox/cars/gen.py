@@ -87,9 +87,10 @@ def sedan():
     slab(s, "windshield", (0.05, 1.5, 0.68), (0.44, 0, 1.28), -22, glass)
     slab(s, "rear_glass", (0.05, 1.5, 0.6), (-1.1, 0, 1.28), 22, glass)
     for yy in (0.81, -0.81): box(s, "side_glass", (1.5, 0.04, 0.5), (-0.3, yy, 1.28), glass)
-    box(s, "seat_row", (0.5, 1.3, 0.18), (-0.1, 0, 1.08), grey)
-    box(s, "seat_back", (0.14, 1.3, 0.4), (-0.38, 0, 1.3), grey)
-    box(s, "seat_front", (0.5, 1.3, 0.18), (0.5, 0, 1.08), grey)
+    box(s, "seat_front", (0.45, 1.3, 0.18), (0.08, 0, 1.08), grey)
+    box(s, "seat_front_back", (0.12, 1.3, 0.4), (-0.18, 0, 1.3), grey)
+    box(s, "seat_rear", (0.45, 1.3, 0.18), (-0.72, 0, 1.08), grey)
+    box(s, "seat_rear_back", (0.12, 1.3, 0.4), (-0.98, 0, 1.3), grey)
     # nose: bumper, grille, headlights
     box(s, "bumper_f", (0.3, W + 0.1, 0.22), (L / 2 + 0.05, 0, 0.4), dark)
     box(s, "bumper_r", (0.3, W + 0.1, 0.22), (-L / 2 - 0.05, 0, 0.4), dark)
@@ -118,7 +119,7 @@ def classic():
     s.add("body", f"box({f(L)}, {f(W)}, 0.55) | bevel(vertical, 0.1, segs=2) | bevel(top_rim, 0.05, segs=2) | cut(cyl({f(wr + 0.07)}, {f(ww + 0.1)}, axis=y, segs=24), at=[{arches}]) | move(0, 0, 0.6) | {blue}")
     for xx in (ax, -ax):
         for yy in (ty - ww / 2 - 0.05, -(ty - ww / 2 - 0.05)):
-            s.add("wheel_well", f"cyl({f(wr + 0.08)}, 0.04, axis=y, segs=24) | move({vec(xx, yy, wr)}) | {dark}")
+            box(s, "wheel_well", (2 * (wr + 0.07), 0.04, 0.52), (xx, yy, 0.6), dark)
     s.add("hood", f"box(1.7, {f(W - 0.06)}, 0.1) | bevel(all, 0.03) | rot(0, -2.5, 0) | move(1.35, 0, 0.9) | {blue}")
     s.add("boot", f"box(1.1, {f(W - 0.06)}, 0.1) | bevel(all, 0.03) | move(-1.7, 0, 0.9) | {blue}")
     s.add("cabin", f"loft([(0.88, [(-1.35,-0.8),(0.55,-0.8),(0.55,0.8),(-1.35,0.8)]), (1.5, [(-1.1,-0.7),(0.2,-0.7),(0.2,0.7),(-1.1,0.7)])]) | bevel(all, 0.02) | {glass}")
@@ -159,7 +160,7 @@ def supercar():
     tyre = mat("rubber", (0.03, 0.03, 0.04), 0.0, 0.9)
     rimm = mat("rim", (0.06, 0.06, 0.07), 0.6, 0.35)
     lamp = mat("lamp", (1.0, 0.96, 0.75), emissive=(1.0, 0.92, 0.6))
-    W = 2.1; wr, ww = 0.38, 0.34; ax = 1.5; ty = 0.92
+    W = 2.1; wr, ww = 0.38, 0.34; ax = 1.5; ty = 0.84
     TOP = [(2.4, 0.42), (2.2, 0.46), (1.9, 0.52), (1.5, 0.58), (1.1, 0.66), (0.75, 0.82), (0.4, 1.02), (0.0, 1.15), (-0.5, 1.15), (-1.0, 1.07), (-1.5, 1.0), (-2.0, 0.95), (-2.4, 0.88)]
     WID = [(2.4, 0.78), (2.2, 0.93), (1.9, 1.02), (1.5, 1.06), (1.1, 1.06), (0.5, 1.04), (-0.2, 1.03), (-0.8, 1.06), (-1.4, 1.1), (-2.0, 1.08), (-2.4, 0.96)]
     top = lambda x: smooth_interp(TOP, x)
@@ -182,6 +183,23 @@ def supercar():
             # after rot(0,90,0): local (px, py, pz) -> world (pz, py, -px), so px = -z_world, py = y_world, stack position = x
             secs.append(f"({f(x)}, [" + ",".join(f"({f(-z)},{f(y)})" for y, z in poly) + "])")
         return "loft([" + ",".join(secs) + "]) | rot(0, 90, 0)"
+    def surface_z(x, y):
+        """Height of the body's upper surface at (x, y), found on a fine cross-section."""
+        poly = section(x, pts=96)
+        best = None
+        for (y1, z1), (y2, z2) in zip(poly, poly[1:] + poly[:1]):
+            if z1 < zb + 0.3 and z2 < zb + 0.3: continue
+            if (y1 - y) * (y2 - y) <= 0 and y1 != y2:
+                z = z1 + (z2 - z1) * (y - y1) / (y2 - y1)
+                best = z if best is None else max(best, z)
+        return best if best is not None else top(x)
+    def side_y(x, z):
+        """Half width of the body at height z (outermost point of the section at that height)."""
+        poly = section(x, pts=96); best = 0.0
+        for (y1, z1), (y2, z2) in zip(poly, poly[1:] + poly[:1]):
+            if (z1 - z) * (z2 - z) <= 0 and z1 != z2:
+                yy = y1 + (y2 - y1) * (z - z1) / (z2 - z1); best = max(best, abs(yy))
+        return best
     asc = [round(2.4 - 0.2 * i, 3) for i in range(25)][::-1]
     arch_at = ", ".join(vec(x, y, wr) for x in (ax, -ax) for y in (ty + 0.06, -ty - 0.06))
     s.add("body", loft(asc) + f" | cut(cyl({f(wr + 0.09)}, {f(ww + 0.12)}, axis=y, segs=24), at=[{arch_at}]) | {yel}")
@@ -190,19 +208,19 @@ def supercar():
     # black front bumper with a wide intake, rocker sills, rear diffuser
     s.add("bumper", f"box(0.45, 1.75, 0.18) | bevel(all, 0.05, segs=2) | move(2.28, 0, 0.3) | {blk}")
     for yy in (0.55, -0.55):
-        s.add("intake", f"box(0.05, 0.5, 0.12) | rot(0, 0, {f(-yy * 16)}) | move(2.56, {f(yy)}, 0.3) | {mat('trim', (0.0, 0.0, 0.0))}")
+        s.add("intake", f"box(0.05, 0.5, 0.12) | move(2.51, {f(yy)}, 0.3) | {mat('trim', (0.0, 0.0, 0.0))}")
     s.add("splitter", f"box(0.25, 1.5, 0.04) | move(2.55, 0, 0.17) | {blk}")
     for yy in (1, -1):
-        s.add("rocker", f"box(2.0, 0.1, 0.12) | move(0, {f(yy * 1.0)}, 0.31) | {blk}")
-        s.add("side_intake", f"box(0.55, 0.05, 0.24) | rot(0, 0, {f(-yy * 14)}) | move(-0.65, {f(yy * 1.0)}, 0.62) | {blk}")
-        s.add("headlight", f"box(0.42, 0.2, 0.03) | rot(0, 0, {f(-yy * 22)}) | move(2.0, {f(yy * 0.58)}, {f(top(2.0) + 0.012)}) | {lamp}")
-        s.add("mirror", f"box(0.14, 0.1, 0.08) | move(0.45, {f(yy * 0.84)}, {f(top(0.45) - 0.02)}) | {blk}")
+        s.add("rocker", f"box(2.0, 0.1, 0.12) | move(0, {f(yy * (side_y(0.0, 0.31) - 0.03))}, 0.31) | {blk}")
+        s.add("side_intake", f"box(0.55, 0.05, 0.24) | rot(0, 0, {f(-yy * 14)}) | move(-0.65, {f(yy * (side_y(-0.65, 0.62) - 0.01))}, 0.62) | {blk}")
+        s.add("headlight", f"box(0.42, 0.2, 0.03) | rot(0, 0, {f(-yy * 22)}) | move(2.0, {f(yy * 0.58)}, {f(surface_z(2.0, 0.58) + 0.006)}) | {lamp}")
+        s.add("mirror", f"box(0.14, 0.1, 0.08) | move(0.45, {f(yy * (side_y(0.45, 0.78) + 0.01))}, 0.78) | {blk}")
         s.add("wing_post", f"box(0.1, 0.06, 0.34) | move(-2.15, {f(yy * 0.5)}, 1.05) | {blk}")
         s.add("wing_plate", f"box(0.5, 0.04, 0.16) | move(-2.2, {f(yy * 0.98)}, 1.3) | {blk}")
     s.add("diffuser", f"box(0.4, 1.5, 0.14) | move(-2.4, 0, 0.32) | {blk}")
     s.add("wing", f"box(0.55, {f(W - 0.1)}, 0.04) | rot(0, 6, 0) | move(-2.2, 0, 1.35) | {blk}")
     for yy in (0.4, -0.4):
-        s.add("engine_vent", f"box(0.6, 0.3, 0.03) | move(-1.3, {f(yy)}, {f(top(-1.3) + 0.01)}) | {blk}")
+        s.add("engine_vent", f"box(0.6, 0.3, 0.03) | move(-1.3, {f(yy)}, {f(surface_z(-1.3, yy) + 0.005)}) | {blk}")
     for xx, yy in ((ax, ty), (ax, -ty), (-ax, ty), (-ax, -ty)):
         wheel(s, xx, yy, wr, ww, tyre, rimm, 10, mat("rim", (0.1, 0.1, 0.12), 0.6, 0.35), hub=True)
     return s
