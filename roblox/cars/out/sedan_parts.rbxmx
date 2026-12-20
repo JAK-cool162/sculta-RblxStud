@@ -561,6 +561,46 @@
 <Vector3 name="size"><X>0.9286</X><Y>2.5714</Y><Z>2.5714</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX57"><Properties>
+<string name="Name">wheel_well</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>4.8214</X><Y>2.0714</Y><Z>-2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4279901995</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>2</Y><Z>0.1429</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX58"><Properties>
+<string name="Name">wheel_well_2</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>4.8214</X><Y>2.0714</Y><Z>2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4279901995</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>2</Y><Z>0.1429</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX59"><Properties>
+<string name="Name">wheel_well_3</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-4.8214</X><Y>2.0714</Y><Z>-2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4279901995</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>2</Y><Z>0.1429</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX60"><Properties>
+<string name="Name">wheel_well_4</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-4.8214</X><Y>2.0714</Y><Z>2.2143</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4279901995</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.9286</X><Y>2</Y><Z>0.1429</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX61"><Properties>
 <string name="Name">windshield</string>
 <bool name="Anchored">true</bool>
 <CoordinateFrame name="CFrame"><X>1.5714</X><Y>4.5714</Y><Z>0</Z><R00>0</R00><R01>0.9272</R01><R02>0.3746</R02><R10>0</R10><R11>0.3746</R11><R12>-0.9272</R12><R20>-1</R20><R21>0</R21><R22>0</R22></CoordinateFrame>

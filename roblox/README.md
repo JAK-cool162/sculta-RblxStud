@@ -119,9 +119,9 @@ waypoints for its Cam Showcase tool instead of geometry.
 
 | File | Style | Exports as |
 |---|---|---|
-| `sedan.sculta` | red, boxy Roblox sedan | 58 pieces: 57 native Parts (body panels, rotated pillars and glass, bumpers, lights, cylinder wheels with spokes) and one MeshPart for the body shell with its square wheel arches cut out |
-| `classic.sculta` | light-blue saloon with chrome trim, mirrors, plate | 50 Parts and 7 meshes (bevelled panels stay meshes) |
-| `supercar.sculta` | yellow wedge supercar | a lofted, bevelled body mesh plus glass mesh, and 53 Parts: wing, splitter, diffuser, skirts, lights, wheels |
+| `sedan.sculta` | red, boxy Roblox sedan | 62 pieces: 61 native Parts (body panels, rotated pillars and glass, bumpers, lights, cylinder wheels with spokes) and one MeshPart for the body shell with its square wheel arches cut out |
+| `classic.sculta` | light-blue saloon with chrome trim, mirrors, plate | 54 Parts and 7 meshes (bevelled panels stay meshes) |
+| `supercar.sculta` | yellow supercar (rounded cross-sections, raked dark glass, black bumper) | a smooth lofted body mesh, a glass canopy mesh and a bumper mesh, plus 71 Parts: wing on posts, splitter, diffuser, rockers, lights, 10-spoke wheels |
 
 Each has a preview PNG (`cars/*.png`) and exports in `cars/out/` (`.luau` data, `.obj` meshes, `_parts.rbxmx` Parts). The loader test
 (`tests/run.sh`) runs all of them. Cars face +x, wheels sit on z = 0, and 1 stud = 0.28 m, so the sedan is about 15 studs long.

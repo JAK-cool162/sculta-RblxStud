@@ -67,8 +67,14 @@ def sedan():
     rim = mat("rim", (0.78, 0.8, 0.84), 0.6, 0.3)
     L, W = 4.3, 1.8; wr, ww = 0.36, 0.26; ax = 1.35; ty = W / 2 - 0.1
     # body shell with square wheel arches cut out: becomes one MeshPart
-    arches = ", ".join(vec(x, y, 0.32) for x in (ax, -ax) for y in (ty + 0.02, -ty - 0.02))
-    s.add("body", f"box({f(L)}, {f(W)}, 0.52) | cut(box(0.98, 0.5, 0.76), at=[{arches}]) | move(0, 0, 0.6) | {red}")
+    # wheel arches cut just wide enough for the tyre, and only as deep as the tyre is wide, so the wheel fills the notch
+    aw = 2 * wr + 0.1
+    arches = ", ".join(vec(x, y, 0.24 + 0.5 * 0.66) for x in (ax, -ax) for y in (ty + 0.03, -ty - 0.03))
+    s.add("body", f"box({f(L)}, {f(W)}, 0.52) | cut(box({f(aw)}, {f(ww + 0.08)}, 0.66), at=[{arches}]) | move(0, 0, 0.6) | {red}")
+    # dark wheel-well liners behind the tyres close the notch from the inside
+    for xx in (ax, -ax):
+        for yy in (ty - ww / 2 - 0.05, -(ty - ww / 2 - 0.05)):
+            box(s, "wheel_well", (aw, 0.04, 0.56), (xx, yy, 0.58), dark)
     # hood (two slabs with a seam) and boot lid
     for yy in (0.44, -0.44): box(s, "hood", (1.55, 0.86, 0.12), (1.3, yy, 0.92), red)
     box(s, "boot", (1.0, W - 0.04, 0.12), (-1.55, 0, 0.92), red)
@@ -108,8 +114,11 @@ def classic():
     rim = mat("rim", (0.7, 0.72, 0.76), 0.6, 0.3)
     dark = mat("seat", (0.12, 0.12, 0.14), 0.0, 0.9)
     L, W = 4.6, 1.78; wr, ww = 0.34, 0.24; ax = 1.4; ty = W / 2 - 0.12
-    arches = ", ".join(vec(x, y, 0.3) for x in (ax, -ax) for y in (ty + 0.02, -ty - 0.02))
-    s.add("body", f"box({f(L)}, {f(W)}, 0.55) | bevel(vertical, 0.1, segs=2) | bevel(top_rim, 0.05, segs=2) | cut(cyl(0.45, 0.5, axis=y), at=[{arches}]) | move(0, 0, 0.6) | {blue}")
+    arches = ", ".join(vec(x, y, wr) for x in (ax, -ax) for y in (ty + 0.04, -ty - 0.04))
+    s.add("body", f"box({f(L)}, {f(W)}, 0.55) | bevel(vertical, 0.1, segs=2) | bevel(top_rim, 0.05, segs=2) | cut(cyl({f(wr + 0.07)}, {f(ww + 0.1)}, axis=y, segs=24), at=[{arches}]) | move(0, 0, 0.6) | {blue}")
+    for xx in (ax, -ax):
+        for yy in (ty - ww / 2 - 0.05, -(ty - ww / 2 - 0.05)):
+            s.add("wheel_well", f"cyl({f(wr + 0.08)}, 0.04, axis=y, segs=24) | move({vec(xx, yy, wr)}) | {dark}")
     s.add("hood", f"box(1.7, {f(W - 0.06)}, 0.1) | bevel(all, 0.03) | rot(0, -2.5, 0) | move(1.35, 0, 0.9) | {blue}")
     s.add("boot", f"box(1.1, {f(W - 0.06)}, 0.1) | bevel(all, 0.03) | move(-1.7, 0, 0.9) | {blue}")
     s.add("cabin", f"loft([(0.88, [(-1.35,-0.8),(0.55,-0.8),(0.55,0.8),(-1.35,0.8)]), (1.5, [(-1.1,-0.7),(0.2,-0.7),(0.2,0.7),(-1.1,0.7)])]) | bevel(all, 0.02) | {glass}")
@@ -133,63 +142,69 @@ def classic():
         wheel(s, xx, yy, wr, ww, tyre, rim, 5, trim)
     return s
 
-# ----------------------------------------------------------------------------- yellow supercar (lofted meshes + Parts)
+# ----------------------------------------------------------------------------- yellow supercar (smooth lofted meshes + Parts)
+def smooth_interp(pts, x):
+    """Cosine interpolation through (x, value) points listed from front (large x) to back."""
+    for (x1, v1), (x2, v2) in zip(pts, pts[1:]):
+        if x2 <= x <= x1:
+            t = (x1 - x) / (x1 - x2); t = (1 - math.cos(math.pi * t)) / 2
+            return v1 + (v2 - v1) * t
+    return pts[0][1] if x > 0 else pts[-1][1]
+
 def supercar():
     s = Scene()
-    yel = mat("paint", (1.0, 0.82, 0.02), 0.35, 0.25)
-    blk = mat("carbon", (0.05, 0.05, 0.06), 0.3, 0.4)
-    glass = mat("glass", (0.05, 0.1, 0.14), 0.1, 0.05, alpha=0.85)
-    tyre = mat("rubber", (0.04, 0.04, 0.05), 0.0, 0.9)
-    rim = mat("rim", (0.1, 0.1, 0.12), 0.7, 0.35)
-    lamp = mat("lamp", (1.0, 0.97, 0.8), emissive=(1.0, 0.95, 0.7))
-    L, W = 4.8, 2.05; wr, ww = 0.37, 0.32; ax = 1.45; ty = W / 2 - 0.15
-
-    def top(x):   # roofline height at x (front +x)
-        pts = [(2.4, 0.40), (2.0, 0.5), (1.3, 0.62), (0.6, 0.82), (0.1, 1.12), (-0.5, 1.14), (-1.2, 1.0), (-1.9, 0.92), (-2.4, 0.86)]
-        for (x1, z1), (x2, z2) in zip(pts, pts[1:]):
-            if x2 <= x <= x1: return z2 + (z1 - z2) * (x - x2) / (x1 - x2)
-        return pts[0][1] if x > 0 else pts[-1][1]
-    def half(x):  # half width
-        pts = [(2.4, 0.55), (2.1, 0.8), (1.5, 0.96), (0.8, 1.02), (-0.4, 1.02), (-1.4, 1.0), (-2.0, 0.98), (-2.4, 0.9)]
-        for (x1, w1), (x2, w2) in zip(pts, pts[1:]):
-            if x2 <= x <= x1: return w2 + (w1 - w2) * (x - x2) / (x1 - x2)
-        return pts[0][1] if x > 0 else pts[-1][1]
-    stations = [2.4, 2.1, 1.7, 1.3, 0.8, 0.3, -0.2, -0.7, -1.2, -1.7, -2.1, -2.4]
-    zb = 0.22
-    def section(x, shrink=1.0, lift=0.0, bottom=None):
+    yel = mat("paint", (1.0, 0.8, 0.0), 0.3, 0.2)
+    blk = mat("carbon", (0.04, 0.04, 0.05), 0.3, 0.4)
+    glass = mat("glass", (0.03, 0.07, 0.1), 0.1, 0.05, alpha=0.9)
+    tyre = mat("rubber", (0.03, 0.03, 0.04), 0.0, 0.9)
+    rimm = mat("rim", (0.06, 0.06, 0.07), 0.6, 0.35)
+    lamp = mat("lamp", (1.0, 0.96, 0.75), emissive=(1.0, 0.92, 0.6))
+    W = 2.1; wr, ww = 0.38, 0.34; ax = 1.5; ty = 0.92
+    TOP = [(2.4, 0.42), (2.2, 0.46), (1.9, 0.52), (1.5, 0.58), (1.1, 0.66), (0.75, 0.82), (0.4, 1.02), (0.0, 1.15), (-0.5, 1.15), (-1.0, 1.07), (-1.5, 1.0), (-2.0, 0.95), (-2.4, 0.88)]
+    WID = [(2.4, 0.78), (2.2, 0.93), (1.9, 1.02), (1.5, 1.06), (1.1, 1.06), (0.5, 1.04), (-0.2, 1.03), (-0.8, 1.06), (-1.4, 1.1), (-2.0, 1.08), (-2.4, 0.96)]
+    top = lambda x: smooth_interp(TOP, x)
+    half = lambda x: smooth_interp(WID, x)
+    zb = 0.26
+    def section(x, shrink=1.0, lift=0.0, bottom=None, pts=16, e=2.7):
         w = half(x) * shrink; zt = top(x) + lift; b = zb if bottom is None else bottom; h = zt - b
-        # (y, z) corners, chamfered shoulders; loft is built along local z then turned so local z -> world +x
-        poly = [(-w * 0.9, b), (w * 0.9, b), (w, b + h * 0.32), (w * 0.93, b + h * 0.72), (w * 0.62, zt), (-w * 0.62, zt), (-w * 0.93, b + h * 0.72), (-w, b + h * 0.32)]
+        poly = []
+        for k in range(pts):
+            t = -math.pi / 2 + 2 * math.pi * k / pts
+            c, sn = math.cos(t), math.sin(t)
+            u = 0.5 + 0.5 * math.copysign(abs(sn) ** (2 / e), sn)          # 0 bottom .. 1 top
+            wy = w * math.copysign(abs(c) ** (2 / e), c) * (1 - 0.32 * u ** 1.6)   # tumblehome: roof narrower than hips
+            poly.append((wy, b + h * u))
         return poly
-    def loft(stns, shrink=1.0, lift=0.0, bottom=None):
-        # after rot(0,90,0): local (px, py, pz) -> world (pz, py, -px); so px = -z_world, py = y_world, stack position = x
+    def loft(stns, **kw):
         secs = []
         for x in stns:
-            poly = section(x, shrink, lift, bottom)
+            poly = section(x, **kw)
+            # after rot(0,90,0): local (px, py, pz) -> world (pz, py, -px), so px = -z_world, py = y_world, stack position = x
             secs.append(f"({f(x)}, [" + ",".join(f"({f(-z)},{f(y)})" for y, z in poly) + "])")
-        return "loft([" + ",".join(reversed(secs) if False else secs) + "]) | rot(0, 90, 0)"
-    # loft stacks run along local z; sort ascending so the local +z is world +x
-    asc = sorted(stations)
-    arch_at = ", ".join(vec(x, y, wr) for x in (ax, -ax) for y in (ty + 0.05, -ty - 0.05))
-    s.add("body", loft(asc) + f" | bevel(all, 0.025) | cut(cyl({f(wr + 0.1)}, 0.55, axis=y, segs=24), at=[{arch_at}]) | {yel}")
-    cab = [x for x in asc if -1.2 <= x <= 0.8]
-    s.add("glass", loft(cab, shrink=0.78, lift=0.012, bottom=0.8) + f" | {glass}")
-    # side intakes, carbon skirts, splitter, diffuser, wing
+        return "loft([" + ",".join(secs) + "]) | rot(0, 90, 0)"
+    asc = [round(2.4 - 0.2 * i, 3) for i in range(25)][::-1]
+    arch_at = ", ".join(vec(x, y, wr) for x in (ax, -ax) for y in (ty + 0.06, -ty - 0.06))
+    s.add("body", loft(asc) + f" | cut(cyl({f(wr + 0.09)}, {f(ww + 0.12)}, axis=y, segs=24), at=[{arch_at}]) | {yel}")
+    cab = [x for x in asc if -0.9 <= x <= 0.9]
+    s.add("glass", loft(cab, shrink=0.8, lift=0.012, bottom=0.74) + f" | {glass}")
+    # black front bumper with a wide intake, rocker sills, rear diffuser
+    s.add("bumper", f"box(0.45, 1.75, 0.18) | bevel(all, 0.05, segs=2) | move(2.28, 0, 0.3) | {blk}")
+    for yy in (0.55, -0.55):
+        s.add("intake", f"box(0.05, 0.5, 0.12) | rot(0, 0, {f(-yy * 16)}) | move(2.56, {f(yy)}, 0.3) | {mat('trim', (0.0, 0.0, 0.0))}")
+    s.add("splitter", f"box(0.25, 1.5, 0.04) | move(2.55, 0, 0.17) | {blk}")
     for yy in (1, -1):
-        s.add("skirt", f"box(2.4, 0.12, 0.1) | move(0, {f(yy * 1.0)}, 0.3) | {blk}")
-        s.add("intake", f"box(0.5, 0.05, 0.22) | rot(0, 0, {f(-yy * 18)}) | move(-0.55, {f(yy * 1.01)}, 0.66) | {blk}")
-    s.add("splitter", f"box(0.35, {f(W - 0.6)}, 0.05) | move(2.3, 0, 0.2) | {blk}")
-    s.add("diffuser", f"box(0.4, {f(W - 0.4)}, 0.14) | move(-2.35, 0, 0.3) | {blk}")
-    for yy in (1, -1):
-        s.add("headlight", f"box(0.4, 0.22, 0.03) | rot(0, 0, {f(-yy * 24)}) | move(2.0, {f(yy * 0.55)}, {f(top(2.0) + 0.012)}) | {lamp}")
-        s.add("wing_post", f"box(0.1, 0.06, 0.34) | move(-2.2, {f(yy * 0.5)}, 1.05) | {blk}")
-        s.add("wing_plate", f"box(0.5, 0.04, 0.16) | move(-2.25, {f(yy * 0.98)}, 1.28) | {blk}")
-        s.add("mirror", f"box(0.14, 0.12, 0.09) | move(0.5, {f(yy * 0.88)}, {f(top(0.5) - 0.12)}) | {blk}")
-    s.add("wing", f"box(0.55, {f(W - 0.1)}, 0.04) | rot(0, 6, 0) | move(-2.25, 0, 1.33) | {blk}")
-    for yy in (0.42, -0.42):
-        s.add("vent", f"box(0.55, 0.3, 0.03) | move(-1.25, {f(yy)}, {f(top(-1.25) + 0.008)}) | {blk}")
+        s.add("rocker", f"box(2.0, 0.1, 0.12) | move(0, {f(yy * 1.0)}, 0.31) | {blk}")
+        s.add("side_intake", f"box(0.55, 0.05, 0.24) | rot(0, 0, {f(-yy * 14)}) | move(-0.65, {f(yy * 1.0)}, 0.62) | {blk}")
+        s.add("headlight", f"box(0.42, 0.2, 0.03) | rot(0, 0, {f(-yy * 22)}) | move(2.0, {f(yy * 0.58)}, {f(top(2.0) + 0.012)}) | {lamp}")
+        s.add("mirror", f"box(0.14, 0.1, 0.08) | move(0.45, {f(yy * 0.84)}, {f(top(0.45) - 0.02)}) | {blk}")
+        s.add("wing_post", f"box(0.1, 0.06, 0.34) | move(-2.15, {f(yy * 0.5)}, 1.05) | {blk}")
+        s.add("wing_plate", f"box(0.5, 0.04, 0.16) | move(-2.2, {f(yy * 0.98)}, 1.3) | {blk}")
+    s.add("diffuser", f"box(0.4, 1.5, 0.14) | move(-2.4, 0, 0.32) | {blk}")
+    s.add("wing", f"box(0.55, {f(W - 0.1)}, 0.04) | rot(0, 6, 0) | move(-2.2, 0, 1.35) | {blk}")
+    for yy in (0.4, -0.4):
+        s.add("engine_vent", f"box(0.6, 0.3, 0.03) | move(-1.3, {f(yy)}, {f(top(-1.3) + 0.01)}) | {blk}")
     for xx, yy in ((ax, ty), (ax, -ty), (-ax, ty), (-ax, -ty)):
-        wheel(s, xx, yy, wr, ww, tyre, rim, 6, mat("rim", (0.02, 0.02, 0.03), 0.7, 0.35), hub=True)
+        wheel(s, xx, yy, wr, ww, tyre, rimm, 10, mat("rim", (0.1, 0.1, 0.12), 0.6, 0.35), hub=True)
     return s
 
 if __name__ == "__main__":
