@@ -29,7 +29,7 @@ _ws = front([(-0.79,0.86),(0.79,0.86),(0.55,1.08),(-0.55,1.08)], 0.0, 1.3)
 _sw = side([(0.72,0.86),(0.00,1.08),(-0.60,1.08),(-0.72,0.92),(-0.72,0.86)], 3)
 _win = [_ws, _sw]
 glass = _hollow | intersect(_win)
-  | mat("glass_dark", color=(0.10,0.16,0.24), alpha=0.6, roughness=0.05, double_sided=true)
+  | mat("glass_dark", color=(0.10,0.16,0.24), alpha=0.6, roughness=0.05)
 
 # ---- Detail volumes
 _well = cyl(0.39, 0.6, axis=y, segs=40)

@@ -18,6 +18,13 @@ All three are original, unbranded designs.
 - **Wheels pivot on their hubs.** Each wheel's origin is the centre of its axle, so you can spin it or attach a `HingeConstraint` or `CylindricalConstraint` directly.
 - **Forward is −Z.** The nose points along a Roblox part's `LookVector`, the car's right is +X, and the tyres touch Y = 0.
 - **Real interiors.** The cabins are hollow, with seats, a dash and a steering wheel behind see-through glass (alpha 0.35; the supercar's glass is darker at 0.6).
+- **No z-fighting.** No two parts have overlapping faces in the same plane that can both be seen, so nothing flickers. `check_zfight.py` verifies this on the exported files:
+
+  ```bash
+  python3 check_zfight.py sedan.glb supercar.glb classic.glb
+  ```
+
+  The glass is a closed solid, so it isn't double-sided. A double-sided pane would flicker against its window frame.
 - **Clean geometry.** Every part is watertight and passes `sculta eval --strict --critique` with no part-intersection, thin-wall or empty-result warnings. Lights, the grille and trim are cut into the body so their faces meet flush instead of overlapping.
 
 The lint still reports `FLOATING_SHELL` for parts that hold matching pieces on both sides of the car, such as the two headlights or the four seats. This is intended: one MeshPart per material means fewer draw calls in Roblox.

@@ -30,7 +30,7 @@ _rw = front([(-0.76,0.93),(0.76,0.93),(0.63,1.28),(-0.63,1.28)], -2.2, -1.2)
 _sw = [side([(0.60,0.93),(0.00,1.28),(-0.44,1.28),(-0.44,0.93)], 3), side([(-0.54,0.93),(-0.54,1.28),(-1.08,1.28),(-1.42,0.93)], 3)]
 _win = [_ws, _rw] + _sw
 glass = _hollow | intersect(_win)
-  | mat("glass", color=(0.62,0.80,0.90), alpha=0.35, roughness=0.05, double_sided=true)
+  | mat("glass", color=(0.62,0.80,0.90), alpha=0.35, roughness=0.05)
 
 # ---- Trim pieces (each is also cut out of the body so faces meet cleanly)
 _well = cyl(0.40, 0.6, axis=y, segs=40)
