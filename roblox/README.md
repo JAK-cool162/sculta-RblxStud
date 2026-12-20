@@ -112,3 +112,17 @@ Interior walls share the exterior colour, and there is no ceiling other than the
 `roblox/plugin/` holds **Sculpt Tools**, a Studio plugin (Decylinder, Cut, DeZfight, NotClip, Cam Showcase, Tree). See
 [`roblox/plugin/README.md`](plugin/README.md). Parts named `cam_1`, `cam_2`, ... in a Sculta script become camera
 waypoints for its Cam Showcase tool instead of geometry.
+
+## Cars
+
+`roblox/cars/` has three cars, written by `gen.py` (helpers for beams, tilted slabs and wheels, so the numbers live in one place):
+
+| File | Style | Exports as |
+|---|---|---|
+| `sedan.sculta` | red, boxy Roblox sedan | 58 pieces: 57 native Parts (body panels, rotated pillars and glass, bumpers, lights, cylinder wheels with spokes) and one MeshPart for the body shell with its square wheel arches cut out |
+| `classic.sculta` | light-blue saloon with chrome trim, mirrors, plate | 50 Parts and 7 meshes (bevelled panels stay meshes) |
+| `supercar.sculta` | yellow wedge supercar | a lofted, bevelled body mesh plus glass mesh, and 53 Parts: wing, splitter, diffuser, skirts, lights, wheels |
+
+Each has a preview PNG (`cars/*.png`) and exports in `cars/out/` (`.luau` data, `.obj` meshes, `_parts.rbxmx` Parts). The loader test
+(`tests/run.sh`) runs all of them. Cars face +x, wheels sit on z = 0, and 1 stud = 0.28 m, so the sedan is about 15 studs long.
+Not driven or tested in Studio: there are no constraints or seats, only the look.
