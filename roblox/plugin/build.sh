@@ -6,7 +6,7 @@ here=$(cd "$(dirname "$0")" && pwd); src="$here/src"
 LUAX_DIR=${LUAX_DIR:-$here/../../../rattle-LuaX}
 (cd "$LUAX_DIR/luax" && cargo build -q --release 2>/dev/null)
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-"$LUAX_DIR/luax/target/release/luax" build "$src"/{geom,decylinder,notclip,dezfight,camshow,tree,studio,plugin}.lx --target luau -o "$tmp/body.luau"
+"$LUAX_DIR/luax/target/release/luax" build "$src"/{geom,decylinder,notclip,dezfight,camshow,lump,tree,studio,plugin}.lx --target luau -o "$tmp/body.luau"
 {
   echo "--!nonstrict"
   echo "-- Sculpt Tools for Roblox Studio: Decylinder, Cut, DeZfight, NotClip, Cam Showcase, Tree."

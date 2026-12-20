@@ -99,6 +99,40 @@ function SculptHost.makePart(name, cf, size, color, material, shape, transparenc
 	return p
 end
 
+local lastMeshOk = true
+function SculptHost.meshOk() return lastMeshOk end
+
+-- A single MeshPart from raw triangles, through EditableMesh. API names are from the Roblox docs as I remember
+-- them and have not been run in real Studio: on any error a plain Block of the same size stands in.
+function SculptHost.makeMeshPart(name, verts, tris, cf, size, color, material, parent)
+	local part
+	local ok, err = pcall(function()
+		local assets = game:GetService("AssetService")
+		local em = assets:CreateEditableMesh()
+		local ids = {}
+		for i = 1, #verts // 3 do
+			ids[i] = em:AddVertex(Vector3.new(verts[i * 3 - 2], verts[i * 3 - 1], verts[i * 3]))
+		end
+		for i = 1, #tris // 3 do
+			em:AddTriangle(ids[tris[i * 3 - 2] + 1], ids[tris[i * 3 - 1] + 1], ids[tris[i * 3] + 1])
+		end
+		part = assets:CreateMeshPartAsync(Content.fromObject(em))
+	end)
+	lastMeshOk = ok and part ~= nil
+	if not lastMeshOk then
+		warn("[Sculpt] could not build a MeshPart (" .. tostring(err) .. "); using a Block instead")
+		part = Instance.new("Part")
+		part.Size = Vector3.new(size[1], size[2], size[3])
+	end
+	part.Name = name
+	part.Anchored = true
+	part.CFrame = CFrame.new(cf[1], cf[2], cf[3], cf[4], cf[5], cf[6], cf[7], cf[8], cf[9], cf[10], cf[11], cf[12])
+	part.Color = Color3.new(color[1], color[2], color[3])
+	part.Material = tokenMaterial(material)
+	part.Parent = parent
+	return part
+end
+
 function SculptHost.setCFrame(p, cf)
 	p.CFrame = CFrame.new(cf[1], cf[2], cf[3], cf[4], cf[5], cf[6], cf[7], cf[8], cf[9], cf[10], cf[11], cf[12])
 end
@@ -420,8 +454,8 @@ local float_sin = math.sin
 local float_cos = math.cos
 local float_tan = math.tan
 local main, build_ui, str_to_string, do_decylinder_selected, do_decylinder_new, do_mark_cutters, do_unmark_cutters, do_cut, do_zscan, do_clip_scan, do_clip_fix, toggle_guard, cam_add_waypoint, cam_walk, cam_orbit, cam_perimeter, cam_stop, cam_load, cam_save, cam_clear, do_tree, decylinder_part, vec3_of, spawn_blocks, plural, v3, part_obb, decylinder_upright, int_max, contains_part, work_parts, zparts_from, find_zfights, dezfight, Vec_iter, changed, float_abs, float_vec3, clip_items, find_clips
-local resolve_clips, guard_frame, make_path, run_path, bounds_of, vlerp, frame_radius, float_max, cam_begin, pi, orbit_pose, perimeter_waypoints, advance, path_at, str_parse_int, identity_cf, tree_preset, grow_tree, vsub, vlen, perp_basis, vnorm, vadd, cf_from_axes, bark_color, rng_new, canopy, leaf_color, float_min, decylinder_blocks, vscale, obb_from_cframe, obb_near, face_normal, vdot, face_offset, obb_half, face_overlap_area, choose_fix, nudge_face
-local skip_pair, obb_overlap, moved, mover, catmull, eased_speed, walk_pose, float_clamp, grow, trunk_at, vcross, rnd, rnd_range, slab, int_min, obb_axis, face_poly, poly_area, clip_polygon, obb_volume, obb_radius, random_unit, crown_factor, cross_point
+local resolve_clips, guard_frame, make_path, run_path, bounds_of, vlerp, frame_radius, float_max, cam_begin, pi, orbit_pose, perimeter_waypoints, advance, path_at, str_parse_int, identity_cf, tree_preset, grow_tree, vsub, vlen, perp_basis, vnorm, vadd, cf_from_axes, bark_color, rng_new, canopy_mesh, mesh_bounds, vscale, leaf_color, float_min, mesh_tris, canopy, decylinder_blocks, obb_from_cframe, obb_near, face_normal, vdot, face_offset, obb_half
+local face_overlap_area, choose_fix, nudge_face, skip_pair, obb_overlap, moved, mover, catmull, eased_speed, walk_pose, float_clamp, grow, trunk_at, vcross, rnd, mesh_new, rnd_range, cone_mesh, mesh_add, int_min, lump_mesh, slab, obb_axis, face_poly, poly_area, clip_polygon, obb_volume, obb_radius, random_unit, crown_factor, place, ico_unit, cross_point, mid_index
 function main()
   local guard = {parts = Vec_new(), last = Vec_new(), handle = Vec_new()}
   local cam = {waypoints = Vec_new(), handle = Vec_new(), saved = Vec_new(), dist = 0.0, angle = 0.0}
@@ -514,8 +548,9 @@ function build_ui(guard, cam)
     cam_clear(cam)
   end)
   SculptHost.uiSection("Tree")
-  SculptHost.uiNote("Grows a tree from branches and leaf clusters. Select a part (the ground) to plant on its top.")
+  SculptHost.uiNote("Grows a tree: trunk and branches as Parts, canopy as one faceted MeshPart (or stacked Block slabs). Select a part (the ground) to plant on its top.")
   SculptHost.uiChoice("tree_species", "Species", "oak,pine,birch,acacia", 0)
+  SculptHost.uiChoice("tree_canopy", "Canopy", "mesh,blocks", 0)
   SculptHost.uiNumber("tree_height", "Height (studs)", 30.0)
   SculptHost.uiNumber("tree_seed", "Seed (0 = random)", 0.0)
   SculptHost.uiButton("Plant tree", function()
@@ -920,9 +955,13 @@ function do_tree()
   SculptHost.waypoint("Tree (before)")
   local model = SculptHost.newModel(("Tree_" .. species .. "_" .. lx_i2s(seed)), SculptHost.workspace())
   local n = 0
+  local mesh_mode = SculptHost.getChoice("tree_canopy") == "mesh"
   local lx_t58 = tree.segs
   for lx_t59 = 1, lx_t58.n do
     local s = lx_t58[lx_t59]
+    if mesh_mode and (((s.ra + s.rb) / 2.0) < 0.3) then
+      do continue end
+    end
     local d = vsub(s.b, s.a)
     local len = vlen(d)
     local radius = float_max((s.ra + s.rb) / 2.0, 0.12)
@@ -936,19 +975,52 @@ function do_tree()
   end
   local rc = rng_new(seed + 99)
   local m = 0
-  local lx_t62 = canopy(tree, p, base, rc)
-  for lx_t63 = 1, lx_t62.n do
-    local sl = lx_t62[lx_t63]
-    m = m + 1
+  local what = "leaf slabs"
+  if SculptHost.getChoice("tree_canopy") == "mesh" then
+    local mesh = canopy_mesh(tree, p, base, rc)
+    local lx_t62 = mesh_bounds(mesh)
+    local lo = lx_t62[1]
+    local hi = lx_t62[2]
+    local centre = vscale(vadd(lo, hi), 0.5)
+    local flat = Vec_new()
+    local lx_t63 = mesh.v
+    for lx_t64 = 1, lx_t63.n do
+      local q = lx_t63[lx_t64]
+      Vec_push(flat, q.x - centre.x)
+      Vec_push(flat, q.y - centre.y)
+      Vec_push(flat, q.z - centre.z)
+    end
+    local size = {n = 3, hi.x - lo.x, hi.y - lo.y, hi.z - lo.z}
+    local cf = {n = 12, centre.x, centre.y, centre.z, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0}
     local col = leaf_color(species, rc)
     for k = 0, 2 do
-      local lx_t66 = col
-      lx_set(lx_t66, k, float_min(lx_index(col, k) + (sl.tone * 0.1), 1.0))
+      local lx_t67 = col
+      lx_set(lx_t67, k, float_min(lx_index(col, k) + 0.04, 1.0))
     end
-    SculptHost.makePart(("leaves_" .. lx_i2s(m)), sl.b.cf, float_vec3(sl.b.size), col, "Grass", "Block", 0.0, model)
+    SculptHost.makeMeshPart("canopy", flat, mesh.t, cf, size, col, "Grass", model)
+    m = mesh_tris(mesh)
+    local lx_t68
+    if SculptHost.meshOk() then
+      lx_t68 = "canopy triangles in one mesh"
+    else
+      lx_t68 = "canopy triangles (mesh creation failed, so a single Block stands in for the canopy: see the Output window)"
+    end
+    what = lx_t68
+  else
+    local lx_t69 = canopy(tree, p, base, rc)
+    for lx_t70 = 1, lx_t69.n do
+      local sl = lx_t69[lx_t70]
+      m = m + 1
+      local col = leaf_color(species, rc)
+      for k = 0, 2 do
+        local lx_t73 = col
+        lx_set(lx_t73, k, float_min(lx_index(col, k) + (sl.tone * 0.1), 1.0))
+      end
+      SculptHost.makePart(("leaves_" .. lx_i2s(m)), sl.b.cf, float_vec3(sl.b.size), col, "Grass", "Block", 0.0, model)
+    end
   end
   SculptHost.waypoint("Tree")
-  SculptHost.say(("Planted a " .. species .. " (seed " .. lx_i2s(seed) .. "): " .. lx_i2s(n) .. " branches and " .. lx_i2s(m) .. " leaf slabs. Press again for a different one."))
+  SculptHost.say(("Planted a " .. species .. " (seed " .. lx_i2s(seed) .. "): " .. lx_i2s(n) .. " branches and " .. lx_i2s(m) .. " " .. what .. ". Press again for a different one."))
 end
 function decylinder_part(cf, size, sides, thickness)
   local right = v3(lx_index(cf, 3), lx_index(cf, 6), lx_index(cf, 9))
@@ -963,8 +1035,8 @@ end
 function spawn_blocks(blocks, name, color, material, transparency, parent)
   local model = SculptHost.newModel(name, parent)
   local n = 0
-  for lx_t67 = 1, blocks.n do
-    local b = blocks[lx_t67]
+  for lx_t74 = 1, blocks.n do
+    local b = blocks[lx_t74]
     local size = float_vec3(b.size)
     SculptHost.makePart((name .. "_" .. lx_i2s(n + 1)), b.cf, size, color, material, "Block", transparency, model)
     n = n + 1
@@ -995,8 +1067,8 @@ function int_max(self, other)
   end
 end
 function contains_part(list, p)
-  for lx_t69 = 1, list.n do
-    local q = list[lx_t69]
+  for lx_t76 = 1, list.n do
+    local q = list[lx_t76]
     if (q == p) then
       do return true end
     end
@@ -1015,8 +1087,8 @@ function zparts_from(parts)
   local zs = Vec_new()
   local which = Vec_new()
   local i = 0
-  for lx_t71 = 1, parts.n do
-    local p = parts[lx_t71]
+  for lx_t78 = 1, parts.n do
+    local p = parts[lx_t78]
     if SculptHost.kindOf(p) == "Block" then
       Vec_push(zs, {id = i, obb = part_obb(p)})
       Vec_push(which, i)
@@ -1034,14 +1106,14 @@ function find_zfights(parts, tol, min_area)
         do continue end
       end
       for ka = 0, 2 do
-        local lx_t76 = {n = 2, -1.0, 1.0}
-        for lx_t77 = 1, lx_t76.n do
-          local sa = lx_t76[lx_t77]
+        local lx_t83 = {n = 2, -1.0, 1.0}
+        for lx_t84 = 1, lx_t83.n do
+          local sa = lx_t83[lx_t84]
           local na = face_normal(lx_index(parts, i).obb, ka, sa)
           for kb = 0, 2 do
-            local lx_t80 = {n = 2, -1.0, 1.0}
-            for lx_t81 = 1, lx_t80.n do
-              local sb = lx_t80[lx_t81]
+            local lx_t87 = {n = 2, -1.0, 1.0}
+            for lx_t88 = 1, lx_t87.n do
+              local sb = lx_t87[lx_t88]
               local nb = face_normal(lx_index(parts, j).obb, kb, sb)
               if vdot(na, nb) < 0.99999 then
                 do continue end
@@ -1089,22 +1161,22 @@ function dezfight(parts, cfs, sizes, policy, tol, delta, max_passes)
     for _ = 0, Vec_len(parts) - 1 do
       Vec_push(done, false)
     end
-    for lx_t87 = 1, conflicts.n do
-      local c = conflicts[lx_t87]
+    for lx_t94 = 1, conflicts.n do
+      local c = conflicts[lx_t94]
       local f = choose_fix(work, c, policy, delta)
       if lx_index(done, f.part) then
         do continue end
       end
       local nb = nudge_face(lx_index(cur_cf, f.part), lx_index(cur_size, f.part), f.axis, f.sign, f.delta)
-      local lx_t89 = cur_cf
-      local lx_t90 = f.part
-      lx_set(lx_t89, lx_t90, nb.cf)
-      local lx_t91 = cur_size
-      local lx_t92 = f.part
-      lx_set(lx_t91, lx_t92, nb.size)
-      local lx_t93 = done
-      local lx_t94 = f.part
-      lx_set(lx_t93, lx_t94, true)
+      local lx_t96 = cur_cf
+      local lx_t97 = f.part
+      lx_set(lx_t96, lx_t97, nb.cf)
+      local lx_t98 = cur_size
+      local lx_t99 = f.part
+      lx_set(lx_t98, lx_t99, nb.size)
+      local lx_t100 = done
+      local lx_t101 = f.part
+      lx_set(lx_t100, lx_t101, true)
       fixed = fixed + 1
     end
     passes = passes + 1
@@ -1141,20 +1213,20 @@ function clip_items(parts)
   local lock_anchored = SculptHost.getToggle("nc_anchored")
   local items = Vec_new()
   local i = 0
-  for lx_t97 = 1, parts.n do
-    local p = parts[lx_t97]
+  for lx_t104 = 1, parts.n do
+    local p = parts[lx_t104]
     local k = SculptHost.kindOf(p)
     if ((((k == "Block") or (k == "Cylinder")) or (k == "Mesh")) or (k == "Union")) or (k == "Wedge") then
-      local lx_t102 = items
-      local lx_t100 = i
-      local lx_t101 = part_obb(p)
-      local lx_t99
+      local lx_t109 = items
+      local lx_t107 = i
+      local lx_t108 = part_obb(p)
+      local lx_t106
       if by_model then
-        lx_t99 = SculptHost.groupOf(p)
+        lx_t106 = SculptHost.groupOf(p)
       else
-        lx_t99 = 0
+        lx_t106 = 0
       end
-      Vec_push(lx_t102, {id = lx_t100, obb = lx_t101, group = lx_t99, locked = lock_anchored and SculptHost.anchoredOf(p)})
+      Vec_push(lx_t109, {id = lx_t107, obb = lx_t108, group = lx_t106, locked = lock_anchored and SculptHost.anchoredOf(p)})
     end
     i = i + 1
   end
@@ -1171,9 +1243,9 @@ function find_clips(items, eps, ignore_groups)
       if not obb_near(lx_index(items, i).obb, lx_index(items, j).obb) then
         do continue end
       end
-      local lx_t105 = obb_overlap(lx_index(items, i).obb, lx_index(items, j).obb, eps)
-      if lx_t105.tag == "Some" then
-        local h = lx_t105[1]
+      local lx_t112 = obb_overlap(lx_index(items, i).obb, lx_index(items, j).obb, eps)
+      if lx_t112.tag == "Some" then
+        local h = lx_t112[1]
         Vec_push(out, {a = i, b = j, depth = h.depth, axis = h.axis})
       else
       end
@@ -1183,8 +1255,8 @@ function find_clips(items, eps, ignore_groups)
 end
 function resolve_clips(items, policy, eps, max_passes, ignore_groups)
   local work = Vec_new()
-  for lx_t106 = 1, items.n do
-    local it = items[lx_t106]
+  for lx_t113 = 1, items.n do
+    local it = items[lx_t113]
     Vec_push(work, moved(it, v3(0.0, 0.0, 0.0)))
   end
   local offset = Vec_new()
@@ -1215,22 +1287,22 @@ function resolve_clips(items, policy, eps, max_passes, ignore_groups)
     end
     if (policy == "push_delete") and (passes >= max_passes) then
       local deleted_any = false
-      for lx_t111 = 1, clips.n do
-        local c = clips[lx_t111]
+      for lx_t118 = 1, clips.n do
+        local c = clips[lx_t118]
         local m = mover(lx_index(live, c.a), lx_index(live, c.b))
         if m < 0 then
           do continue end
         end
-        local lx_t113
+        local lx_t120
         if m == 0 then
-          lx_t113 = lx_index(index, c.a)
+          lx_t120 = lx_index(index, c.a)
         else
-          lx_t113 = lx_index(index, c.b)
+          lx_t120 = lx_index(index, c.b)
         end
-        local who = lx_t113
+        local who = lx_t120
         if not lx_index(gone, who) then
-          local lx_t114 = gone
-          lx_set(lx_t114, who, true)
+          local lx_t121 = gone
+          lx_set(lx_t121, who, true)
           deleted_any = true
         end
       end
@@ -1246,43 +1318,43 @@ function resolve_clips(items, policy, eps, max_passes, ignore_groups)
       Vec_push(touched, false)
     end
     local progressed = false
-    for lx_t116 = 1, clips.n do
-      local c = clips[lx_t116]
+    for lx_t123 = 1, clips.n do
+      local c = clips[lx_t123]
       local m = mover(lx_index(live, c.a), lx_index(live, c.b))
       if m < 0 then
         do continue end
       end
-      local lx_t118
+      local lx_t125
       if m == 0 then
-        lx_t118 = lx_index(index, c.a)
+        lx_t125 = lx_index(index, c.a)
       else
-        lx_t118 = lx_index(index, c.b)
+        lx_t125 = lx_index(index, c.b)
       end
-      local who = lx_t118
+      local who = lx_t125
       if lx_index(gone, who) or lx_index(touched, who) then
         do continue end
       end
       if policy == "delete" then
-        local lx_t119 = gone
-        lx_set(lx_t119, who, true)
+        local lx_t126 = gone
+        lx_set(lx_t126, who, true)
       else
         do
-          local lx_t120
+          local lx_t127
           if m == 0 then
-            lx_t120 = -1.0
+            lx_t127 = -1.0
           else
-            lx_t120 = 1.0
+            lx_t127 = 1.0
           end
-          local sign = lx_t120
+          local sign = lx_t127
           local d = vscale(c.axis, sign * (c.depth + 0.005))
-          local lx_t121 = work
-          lx_set(lx_t121, who, moved(lx_index(work, who), d))
-          local lx_t122 = offset
-          lx_set(lx_t122, who, vadd(lx_index(offset, who), d))
+          local lx_t128 = work
+          lx_set(lx_t128, who, moved(lx_index(work, who), d))
+          local lx_t129 = offset
+          lx_set(lx_t129, who, vadd(lx_index(offset, who), d))
         end
       end
-      local lx_t123 = touched
-      lx_set(lx_t123, who, true)
+      local lx_t130 = touched
+      lx_set(lx_t130, who, true)
       progressed = true
     end
     passes = passes + 1
@@ -1315,15 +1387,15 @@ function guard_frame(g)
     local me = obb_from_cframe(now, vec3_of(SculptHost.sizeOf(lx_index(g.parts, i))))
     local others = SculptHost.allParts(1500)
     local blocked = false
-    for lx_t126 = 1, others.n do
-      local o = others[lx_t126]
+    for lx_t133 = 1, others.n do
+      local o = others[lx_t133]
       if (o == lx_index(g.parts, i)) then
         do continue end
       end
       local ob = part_obb(o)
       if obb_near(me, ob) then
-        local lx_t128 = obb_overlap(me, ob, eps)
-        if lx_t128.tag == "Some" then
+        local lx_t135 = obb_overlap(me, ob, eps)
+        if lx_t135.tag == "Some" then
           blocked = true
         else
         end
@@ -1336,8 +1408,8 @@ function guard_frame(g)
       SculptHost.setCFrame(lx_index(g.parts, i), lx_index(g.last, i))
       SculptHost.say((SculptHost.nameOf(lx_index(g.parts, i)) .. " can't go there: it would clip another part."))
     else
-      local lx_t129 = g.last
-      lx_set(lx_t129, i, now)
+      local lx_t136 = g.last
+      lx_set(lx_t136, i, now)
     end
   end
 end
@@ -1351,34 +1423,34 @@ function make_path(wps, closed, per_seg)
     Vec_push(pts, lx_index(wps, 0))
     do return {pts = pts, cum = {n = 1, 0.0}, total = 0.0, closed = closed} end
   end
-  local lx_t130
+  local lx_t137
   if closed then
-    lx_t130 = n
+    lx_t137 = n
   else
-    lx_t130 = n - 1
+    lx_t137 = n - 1
   end
-  local segs = lx_t130
+  local segs = lx_t137
   for s = 0, segs - 1 do
     local i1 = s
     local i2 = lx_imod(s + 1, n)
-    local lx_t132
+    local lx_t139
     if closed then
-      lx_t132 = lx_imod((s + n) - 1, n)
+      lx_t139 = lx_imod((s + n) - 1, n)
     elseif s == 0 then
-      lx_t132 = 0
+      lx_t139 = 0
     else
-      lx_t132 = s - 1
+      lx_t139 = s - 1
     end
-    local i0 = lx_t132
-    local lx_t133
+    local i0 = lx_t139
+    local lx_t140
     if closed then
-      lx_t133 = lx_imod(s + 2, n)
+      lx_t140 = lx_imod(s + 2, n)
     elseif (s + 2) >= n then
-      lx_t133 = n - 1
+      lx_t140 = n - 1
     else
-      lx_t133 = s + 2
+      lx_t140 = s + 2
     end
-    local i3 = lx_t133
+    local i3 = lx_t140
     for k = 0, per_seg - 1 do
       local t = k / per_seg
       Vec_push(pts, catmull(lx_index(wps, i0), lx_index(wps, i1), lx_index(wps, i2), lx_index(wps, i3), t))
@@ -1418,18 +1490,18 @@ end
 function bounds_of(parts)
   local lo = v3(1000000.0, 1000000.0, 1000000.0)
   local hi = v3(-1000000.0, -1000000.0, -1000000.0)
-  for lx_t136 = 1, parts.n do
-    local p = parts[lx_t136]
+  for lx_t143 = 1, parts.n do
+    local p = parts[lx_t143]
     local o = part_obb(p)
-    local lx_t138 = {n = 2, -1.0, 1.0}
-    for lx_t139 = 1, lx_t138.n do
-      local sx = lx_t138[lx_t139]
-      local lx_t141 = {n = 2, -1.0, 1.0}
-      for lx_t142 = 1, lx_t141.n do
-        local sy = lx_t141[lx_t142]
-        local lx_t144 = {n = 2, -1.0, 1.0}
-        for lx_t145 = 1, lx_t144.n do
-          local sz = lx_t144[lx_t145]
+    local lx_t145 = {n = 2, -1.0, 1.0}
+    for lx_t146 = 1, lx_t145.n do
+      local sx = lx_t145[lx_t146]
+      local lx_t148 = {n = 2, -1.0, 1.0}
+      for lx_t149 = 1, lx_t148.n do
+        local sy = lx_t148[lx_t149]
+        local lx_t151 = {n = 2, -1.0, 1.0}
+        for lx_t152 = 1, lx_t151.n do
+          local sz = lx_t151[lx_t152]
           local q = vadd(o.c, vadd(vadd(vscale(o.ax, sx * o.hx), vscale(o.ay, sy * o.hy)), vscale(o.az, sz * o.hz)))
           lo = v3(float_min(lo.x, q.x), float_min(lo.y, q.y), float_min(lo.z, q.z))
           hi = v3(float_max(hi.x, q.x), float_max(hi.y, q.y), float_max(hi.z, q.z))
@@ -1467,14 +1539,14 @@ function orbit_pose(centre, radius, height, angle)
 end
 function perimeter_waypoints(min, max, margin, floor_y, eye)
   local y = floor_y + eye
-  local lx_t147 = {min.x - margin, max.x + margin, min.z - margin, max.z + margin}
-  local x0 = lx_t147[1]
-  local x1 = lx_t147[2]
-  local z0 = lx_t147[3]
-  local z1 = lx_t147[4]
-  local lx_t148 = {(x0 + x1) / 2.0, (z0 + z1) / 2.0}
-  local xm = lx_t148[1]
-  local zm = lx_t148[2]
+  local lx_t154 = {min.x - margin, max.x + margin, min.z - margin, max.z + margin}
+  local x0 = lx_t154[1]
+  local x1 = lx_t154[2]
+  local z0 = lx_t154[3]
+  local z1 = lx_t154[4]
+  local lx_t155 = {(x0 + x1) / 2.0, (z0 + z1) / 2.0}
+  local xm = lx_t155[1]
+  local zm = lx_t155[2]
   return {n = 8, v3(x0, y, z0), v3(xm, y, z0), v3(x1, y, z0), v3(x1, y, zm), v3(x1, y, z1), v3(xm, y, z1), v3(x0, y, z1), v3(x0, y, zm)}
 end
 function advance(p, d, dt, speed)
@@ -1510,13 +1582,13 @@ function path_at(p, d)
     end
   end
   local span = lx_index(p.cum, hi) - lx_index(p.cum, lo)
-  local lx_t150
+  local lx_t157
   if span > 1e-7 then
-    lx_t150 = (dist - lx_index(p.cum, lo)) / span
+    lx_t157 = (dist - lx_index(p.cum, lo)) / span
   else
-    lx_t150 = 0.0
+    lx_t157 = 0.0
   end
-  local t = lx_t150
+  local t = lx_t157
   return vlerp(lx_index(p.pts, lo), lx_index(p.pts, hi), t)
 end
 function str_parse_int(self)
@@ -1565,13 +1637,13 @@ function vlen(a)
   return float_sqrt(vdot(a, a))
 end
 function perp_basis(d)
-  local lx_t152
+  local lx_t159
   if float_abs(d.y) > 0.95 then
-    lx_t152 = v3(1.0, 0.0, 0.0)
+    lx_t159 = v3(1.0, 0.0, 0.0)
   else
-    lx_t152 = v3(0.0, 1.0, 0.0)
+    lx_t159 = v3(0.0, 1.0, 0.0)
   end
-  local helper = lx_t152
+  local helper = lx_t159
   local u = vnorm(vcross(d, helper))
   local w = vcross(d, u)
   return {u, w}
@@ -1616,13 +1688,128 @@ function rng_new(seed)
   end
   return r
 end
+function canopy_mesh(t, p, base, rng)
+  local out = mesh_new()
+  if p.whorl then
+    local n = Vec_len(t.leaves)
+    local k = 0
+    local lx_t161 = t.leaves
+    for lx_t162 = 1, lx_t161.n do
+      local l = lx_t161[lx_t162]
+      local c = vadd(base, l.pos)
+      local spacing = p.trunk_len * 0.1
+      local yaw = rnd_range(rng, 0.0, 6.2832)
+      local tier = cone_mesh(rng, l.r * 1.05, l.r * 0.5, spacing * 1.5, 7, 0.09, yaw, vadd(c, v3(0.0, (-spacing) * 0.35, 0.0)))
+      mesh_add(out, tier)
+      k = k + 1
+    end
+    do return out end
+  end
+  local flat = p.species == "acacia"
+  local clumps = Vec_new()
+  local lx_t165 = p.leaf_r
+  local lx_t164
+  if flat then
+    lx_t164 = 1.6
+  else
+    lx_t164 = 3.2
+  end
+  local reach = lx_t165 * lx_t164
+  local lx_t166 = t.leaves
+  for lx_t167 = 1, lx_t166.n do
+    local l = lx_t166[lx_t167]
+    local hit = -1
+    for i = 0, Vec_len(clumps) - 1 do
+      if (hit < 0) and (vlen(vsub(lx_index(clumps, i).pos, l.pos)) < reach) then
+        hit = i
+      end
+    end
+    if hit < 0 then
+      Vec_push(clumps, {pos = l.pos, r = l.r, n = 1})
+    else
+      do
+        local c = lx_index(clumps, hit)
+        local n = c.n + 1
+        c.pos = vadd(vscale(c.pos, (n - 1.0) / n), vscale(l.pos, 1.0 / n))
+        c.r = float_max(c.r, l.r)
+        c.n = c.n + 1
+      end
+    end
+  end
+  local lx_t170 = clumps
+  for lx_t171 = 1, lx_t170.n do
+    local c = lx_t170[lx_t171]
+    local r = c.r * (1.7 + (0.1 * int_min(c.n - 1, 8)))
+    local centre = vadd(base, c.pos)
+    local yaw = rnd_range(rng, 0.0, 6.2832)
+    if flat then
+      local m1 = lump_mesh(rng, r * 1.0, 1.3, 0.3, 1.15, 0.12, 1, yaw, vadd(centre, v3(0.0, r * 0.15, 0.0)))
+      mesh_add(out, m1)
+    else
+      do
+        local m1 = lump_mesh(rng, r, 1.1, 0.88, 1.1, 0.16, 1, yaw, vadd(centre, v3(0.0, r * 0.25, 0.0)))
+        mesh_add(out, m1)
+        local lx_t173
+        if c.n > 2 then
+          lx_t173 = 2
+        else
+          lx_t173 = 1
+        end
+        local sats = lx_t173
+        for _ = 0, sats - 1 do
+          local a = rnd_range(rng, 0.0, 6.2832)
+          local off = v3((float_cos(a) * r) * 0.85, (-r) * 0.1, (float_sin(a) * r) * 0.85)
+          local sm = lump_mesh(rng, r * rnd_range(rng, 0.5, 0.65), 1.0, 0.85, 1.0, 0.18, 0, a, vadd(centre, off))
+          mesh_add(out, sm)
+        end
+      end
+    end
+  end
+  return out
+end
+function mesh_bounds(m)
+  local lo = v3(1000000.0, 1000000.0, 1000000.0)
+  local hi = v3(-1000000.0, -1000000.0, -1000000.0)
+  local lx_t175 = m.v
+  for lx_t176 = 1, lx_t175.n do
+    local q = lx_t175[lx_t176]
+    lo = v3(float_min(lo.x, q.x), float_min(lo.y, q.y), float_min(lo.z, q.z))
+    hi = v3(float_max(hi.x, q.x), float_max(hi.y, q.y), float_max(hi.z, q.z))
+  end
+  return {lo, hi}
+end
+function vscale(a, k)
+  return v3(a.x * k, a.y * k, a.z * k)
+end
+function leaf_color(species, r)
+  local j = rnd_range(r, -0.07, 0.07)
+  if species == "birch" then
+    return {n = 3, 0.5 + j, 0.72 + j, 0.22}
+  elseif species == "pine" then
+    return {n = 3, 0.12 + (j * 0.5), 0.32 + j, 0.16 + (j * 0.5)}
+  elseif species == "acacia" then
+    return {n = 3, 0.42 + j, 0.62 + j, 0.2}
+  else
+    return {n = 3, 0.2 + j, 0.5 + j, 0.16 + (j * 0.5)}
+  end
+end
+function float_min(self, other)
+  if self < other then
+    return self
+  else
+    return other
+  end
+end
+function mesh_tris(m)
+  return lx_idiv(Vec_len(m.t), 3)
+end
 function canopy(t, p, base, rng)
   local out = Vec_new()
   if p.whorl then
     local k = 0
-    local lx_t154 = t.leaves
-    for lx_t155 = 1, lx_t154.n do
-      local l = lx_t154[lx_t155]
+    local lx_t178 = t.leaves
+    for lx_t179 = 1, lx_t178.n do
+      local l = lx_t178[lx_t179]
       local c = vadd(base, l.pos)
       local th = p.trunk_len * 0.05
       local yaw = (k * 0.7) + rnd_range(rng, 0.0, 0.3)
@@ -1634,17 +1821,17 @@ function canopy(t, p, base, rng)
     do return out end
   end
   local clumps = Vec_new()
-  local lx_t158 = p.leaf_r
-  local lx_t157
+  local lx_t182 = p.leaf_r
+  local lx_t181
   if p.species == "acacia" then
-    lx_t157 = 1.5
+    lx_t181 = 1.5
   else
-    lx_t157 = 2.3
+    lx_t181 = 2.3
   end
-  local reach = lx_t158 * lx_t157
-  local lx_t159 = t.leaves
-  for lx_t160 = 1, lx_t159.n do
-    local l = lx_t159[lx_t160]
+  local reach = lx_t182 * lx_t181
+  local lx_t183 = t.leaves
+  for lx_t184 = 1, lx_t183.n do
+    local l = lx_t183[lx_t184]
     local hit = -1
     for i = 0, Vec_len(clumps) - 1 do
       if (hit < 0) and (vlen(vsub(lx_index(clumps, i).pos, l.pos)) < reach) then
@@ -1664,9 +1851,9 @@ function canopy(t, p, base, rng)
     end
   end
   local flat = p.species == "acacia"
-  local lx_t163 = clumps
-  for lx_t164 = 1, lx_t163.n do
-    local c = lx_t163[lx_t164]
+  local lx_t187 = clumps
+  for lx_t188 = 1, lx_t187.n do
+    local c = lx_t187[lx_t188]
     local big = 1.0 + (0.09 * int_min(c.n - 1, 8))
     local r = (c.r * 1.15) * big
     local yaw = rnd_range(rng, 0.0, 2.0 * pi())
@@ -1692,33 +1879,14 @@ function canopy(t, p, base, rng)
   end
   return out
 end
-function leaf_color(species, r)
-  local j = rnd_range(r, -0.07, 0.07)
-  if species == "birch" then
-    return {n = 3, 0.5 + j, 0.72 + j, 0.22}
-  elseif species == "pine" then
-    return {n = 3, 0.12 + (j * 0.5), 0.32 + j, 0.16 + (j * 0.5)}
-  elseif species == "acacia" then
-    return {n = 3, 0.42 + j, 0.62 + j, 0.2}
-  else
-    return {n = 3, 0.2 + j, 0.5 + j, 0.16 + (j * 0.5)}
-  end
-end
-function float_min(self, other)
-  if self < other then
-    return self
-  else
-    return other
-  end
-end
 function decylinder_blocks(centre, right, up, back, radius, height, sides, thickness)
-  local lx_t167
+  local lx_t191
   if sides < 4 then
-    lx_t167 = 4
+    lx_t191 = 4
   else
-    lx_t167 = sides
+    lx_t191 = sides
   end
-  local n = lx_t167
+  local n = lx_t191
   local step = (2.0 * pi()) / n
   local apothem = radius * float_cos(step / 2.0)
   local side_len = (2.0 * apothem) * float_tan(step / 2.0)
@@ -1735,9 +1903,6 @@ function decylinder_blocks(centre, right, up, back, radius, height, sides, thick
     Vec_push(out, {cf = cf, size = v3(side_len, height, t)})
   end
   return out
-end
-function vscale(a, k)
-  return v3(a.x * k, a.y * k, a.z * k)
 end
 function obb_from_cframe(cf, size)
   return {c = v3(lx_index(cf, 0), lx_index(cf, 1), lx_index(cf, 2)), ax = v3(lx_index(cf, 3), lx_index(cf, 6), lx_index(cf, 9)), ay = v3(lx_index(cf, 4), lx_index(cf, 7), lx_index(cf, 10)), az = v3(lx_index(cf, 5), lx_index(cf, 8), lx_index(cf, 11)), hx = size.x / 2.0, hy = size.y / 2.0, hz = size.z / 2.0}
@@ -1801,15 +1966,15 @@ function nudge_face(cf, size, axis, sign, delta)
   local n = face_normal(c, axis, sign)
   local centre = vadd(c.c, vscale(n, delta / 2.0))
   local s = {n = 3, size.x, size.y, size.z}
-  local lx_t169 = s
-  lx_set(lx_t169, axis, lx_index(s, axis) + delta)
+  local lx_t193 = s
+  lx_set(lx_t193, axis, lx_index(s, axis) + delta)
   local out = lx_clone(cf)
-  local lx_t170 = out
-  lx_set(lx_t170, 0, centre.x)
-  local lx_t171 = out
-  lx_set(lx_t171, 1, centre.y)
-  local lx_t172 = out
-  lx_set(lx_t172, 2, centre.z)
+  local lx_t194 = out
+  lx_set(lx_t194, 0, centre.x)
+  local lx_t195 = out
+  lx_set(lx_t195, 1, centre.y)
+  local lx_t196 = out
+  lx_set(lx_t196, 2, centre.z)
   return {cf = out, size = v3(lx_index(s, 0), lx_index(s, 1), lx_index(s, 2))}
 end
 function skip_pair(a, b, ignore_groups)
@@ -1834,9 +1999,9 @@ function obb_overlap(a, b, eps)
   end
   local best = 1000000000.0
   local best_axis = v3(0.0, 1.0, 0.0)
-  local lx_t177 = axes
-  for lx_t178 = 1, lx_t177.n do
-    local ax = lx_t177[lx_t178]
+  local lx_t201 = axes
+  for lx_t202 = 1, lx_t201.n do
+    local ax = lx_t201[lx_t202]
     local dist = vdot(d, ax)
     local depth = (obb_radius(a, ax) + obb_radius(b, ax)) - float_abs(dist)
     if depth <= eps then
@@ -1844,13 +2009,13 @@ function obb_overlap(a, b, eps)
     end
     if depth < best then
       best = depth
-      local lx_t180
+      local lx_t204
       if dist < 0.0 then
-        lx_t180 = vscale(ax, -1.0)
+        lx_t204 = vscale(ax, -1.0)
       else
-        lx_t180 = ax
+        lx_t204 = ax
       end
-      best_axis = lx_t180
+      best_axis = lx_t204
     end
   end
   return {tag = "Some", {depth = best, axis = best_axis}}
@@ -1927,20 +2092,20 @@ function grow(t, r, p, start, dir, len, r0, level, az0)
       Vec_push(t.segs, {a = pos, b = next_, ra = ra, rb = rb, level = level})
     end
     if level < p.levels then
-      local lx_t182
+      local lx_t206
       if level == 0 then
-        lx_t182 = ((len * f1) - (len * p.crown_start)) / (len * (1.0 - p.crown_start))
+        lx_t206 = ((len * f1) - (len * p.crown_start)) / (len * (1.0 - p.crown_start))
       else
-        lx_t182 = f1
+        lx_t206 = f1
       end
-      local along = lx_t182
-      local lx_t183
+      local along = lx_t206
+      local lx_t207
       if level == 0 then
-        lx_t183 = (f1 >= p.crown_start) and (f1 < 0.999)
+        lx_t207 = (f1 >= p.crown_start) and (f1 < 0.999)
       else
-        lx_t183 = (f1 > 0.25) and (f1 < 0.999)
+        lx_t207 = (f1 > 0.25) and (f1 < 0.999)
       end
-      local in_zone = lx_t183
+      local in_zone = lx_t207
       if in_zone then
         local rate = lx_index(p.per_joint, level)
         local count = lx_f2i(float_floor(rate))
@@ -1952,38 +2117,38 @@ function grow(t, r, p, start, dir, len, r0, level, az0)
           count = 5
         end
         if count > 0 then
-          local lx_t184
+          local lx_t208
           if level == 0 then
-            lx_t184 = float_clamp(along, 0.0, 1.0)
+            lx_t208 = float_clamp(along, 0.0, 1.0)
           else
-            lx_t184 = 1.0 - (f1 * 0.5)
+            lx_t208 = 1.0 - (f1 * 0.5)
           end
-          local crown_f = lx_t184
-          local lx_t185
+          local crown_f = lx_t208
+          local lx_t209
           if level == 0 then
-            lx_t185 = crown_factor(p.profile, float_clamp(along, 0.0, 1.0))
+            lx_t209 = crown_factor(p.profile, float_clamp(along, 0.0, 1.0))
           else
-            lx_t185 = 1.0
+            lx_t209 = 1.0
           end
-          local factor = lx_t185
-          local lx_t186 = perp_basis(d)
-          local u = lx_t186[1]
-          local w = lx_t186[2]
-          local lx_t187
+          local factor = lx_t209
+          local lx_t210 = perp_basis(d)
+          local u = lx_t210[1]
+          local w = lx_t210[2]
+          local lx_t211
           if count > 1 then
-            lx_t187 = az + ((rnd_range(r, 0.0, 1.0) * 2.0) * pi())
+            lx_t211 = az + ((rnd_range(r, 0.0, 1.0) * 2.0) * pi())
           else
-            lx_t187 = az
+            lx_t211 = az
           end
-          local base_az = lx_t187
+          local base_az = lx_t211
           for c = 0, count - 1 do
-            local lx_t189
+            local lx_t213
             if count > 1 then
-              lx_t189 = base_az + (((c * 2.0) * pi()) / count)
+              lx_t213 = base_az + (((c * 2.0) * pi()) / count)
             else
-              lx_t189 = az
+              lx_t213 = az
             end
-            local a_c = lx_t189
+            local a_c = lx_t213
             local pitch = (rnd_range(r, p.pitch_min, p.pitch_max) * pi()) / 180.0
             local out = vadd(vscale(u, float_cos(a_c)), vscale(w, float_sin(a_c)))
             local cd = vnorm(vadd(vscale(d, float_cos(pitch)), vscale(out, float_sin(pitch))))
@@ -2016,17 +2181,17 @@ function grow(t, r, p, start, dir, len, r0, level, az0)
 end
 function trunk_at(t, y)
   local best = v3(0.0, y, 0.0)
-  local lx_t191 = t.segs
-  for lx_t192 = 1, lx_t191.n do
-    local s = lx_t191[lx_t192]
+  local lx_t215 = t.segs
+  for lx_t216 = 1, lx_t215.n do
+    local s = lx_t215[lx_t216]
     if ((s.level == 0) and (s.a.y <= y)) and (y <= s.b.y) then
-      local lx_t194
+      local lx_t218
       if (s.b.y - s.a.y) > 1e-6 then
-        lx_t194 = (y - s.a.y) / (s.b.y - s.a.y)
+        lx_t218 = (y - s.a.y) / (s.b.y - s.a.y)
       else
-        lx_t194 = 0.0
+        lx_t218 = 0.0
       end
-      local f = lx_t194
+      local f = lx_t218
       best = vadd(s.a, vscale(vsub(s.b, s.a), f))
     end
   end
@@ -2039,14 +2204,61 @@ function rnd(r)
   r.s = lx_imod(r.s * 16807, 2147483647)
   return r.s / 2147483647.0
 end
+function mesh_new()
+  return {v = Vec_new(), t = Vec_new()}
+end
 function rnd_range(r, lo, hi)
   return lo + ((hi - lo) * rnd(r))
 end
-function slab(pos, yaw, w, h, d, tone)
-  local right = v3(float_cos(yaw), 0.0, -float_sin(yaw))
-  local up = v3(0.0, 1.0, 0.0)
-  local back = vcross(right, up)
-  return {b = {cf = cf_from_axes(pos, right, up, back), size = v3(w, h, d)}, tone = tone}
+function cone_mesh(rng, rb, rt, h, sides, jitter, yaw, pos)
+  local m = mesh_new()
+  local n = sides
+  for i = 0, n - 1 do
+    local a = ((2.0 * pi()) * i) / n
+    local k = 1.0 + rnd_range(rng, -jitter, jitter)
+    Vec_push(m.v, place(v3((float_cos(a) * rb) * k, 0.0, (float_sin(a) * rb) * k), yaw, pos))
+  end
+  for i = 0, n - 1 do
+    local a = ((2.0 * pi()) * i) / n
+    local k = 1.0 + rnd_range(rng, -jitter, jitter)
+    Vec_push(m.v, place(v3((float_cos(a) * rt) * k, h, (float_sin(a) * rt) * k), yaw, pos))
+  end
+  Vec_push(m.v, place(v3(0.0, 0.0, 0.0), yaw, pos))
+  Vec_push(m.v, place(v3(0.0, h, 0.0), yaw, pos))
+  local bc = 2 * n
+  local tc = (2 * n) + 1
+  for i = 0, n - 1 do
+    local j = lx_imod(i + 1, n)
+    local lx_t222 = {n = 6, i, n + i, j, j, n + i, n + j}
+    for lx_t223 = 1, lx_t222.n do
+      local q = lx_t222[lx_t223]
+      Vec_push(m.t, q)
+    end
+    local lx_t225 = {n = 3, bc, i, j}
+    for lx_t226 = 1, lx_t225.n do
+      local q = lx_t225[lx_t226]
+      Vec_push(m.t, q)
+    end
+    local lx_t228 = {n = 3, tc, n + j, n + i}
+    for lx_t229 = 1, lx_t228.n do
+      local q = lx_t228[lx_t229]
+      Vec_push(m.t, q)
+    end
+  end
+  return m
+end
+function mesh_add(dst, src)
+  local off = Vec_len(dst.v)
+  local lx_t231 = src.v
+  for lx_t232 = 1, lx_t231.n do
+    local p = lx_t231[lx_t232]
+    Vec_push(dst.v, p)
+  end
+  local lx_t234 = src.t
+  for lx_t235 = 1, lx_t234.n do
+    local i = lx_t234[lx_t235]
+    Vec_push(dst.t, i + off)
+  end
 end
 function int_min(self, other)
   if self < other then
@@ -2054,6 +2266,28 @@ function int_min(self, other)
   else
     return other
   end
+end
+function lump_mesh(rng, r, sx, sy, sz, jitter, subdiv, yaw, pos)
+  local u = ico_unit(subdiv)
+  local m = mesh_new()
+  local lx_t237 = u.v
+  for lx_t238 = 1, lx_t237.n do
+    local p = lx_t237[lx_t238]
+    local k = r * (1.0 + rnd_range(rng, -jitter, jitter))
+    Vec_push(m.v, place(v3((p.x * k) * sx, (p.y * k) * sy, (p.z * k) * sz), yaw, pos))
+  end
+  local lx_t240 = u.t
+  for lx_t241 = 1, lx_t240.n do
+    local i = lx_t240[lx_t241]
+    Vec_push(m.t, i)
+  end
+  return m
+end
+function slab(pos, yaw, w, h, d, tone)
+  local right = v3(float_cos(yaw), 0.0, -float_sin(yaw))
+  local up = v3(0.0, 1.0, 0.0)
+  local back = vcross(right, up)
+  return {b = {cf = cf_from_axes(pos, right, up, back), size = v3(w, h, d)}, tone = tone}
 end
 function obb_axis(b, k)
   if k == 0 then
@@ -2073,8 +2307,8 @@ function face_poly(b, axis, sign, origin, u, w)
   local e2 = vscale(obb_axis(b, a2), obb_half(b, a2))
   local corners = {n = 4, vsub(vsub(centre, e1), e2), vadd(vsub(centre, e2), e1), vadd(vadd(centre, e1), e2), vadd(vsub(centre, e1), e2)}
   local pts = Vec_new()
-  for lx_t195 = 1, corners.n do
-    local c = corners[lx_t195]
+  for lx_t243 = 1, corners.n do
+    local c = corners[lx_t243]
     local d = vsub(c, origin)
     Vec_push(pts, {x = vdot(d, u), y = vdot(d, w)})
   end
@@ -2097,8 +2331,8 @@ function poly_area(p)
 end
 function clip_polygon(subject, clip)
   local out = Vec_new()
-  for lx_t198 = 1, subject.n do
-    local p = subject[lx_t198]
+  for lx_t246 = 1, subject.n do
+    local p = subject[lx_t246]
     Vec_push(out, {x = p.x, y = p.y})
   end
   local n = Vec_len(clip)
@@ -2149,18 +2383,79 @@ function crown_factor(profile, f)
     return 0.45 + (0.75 * float_sin(pi() * f))
   end
 end
+function place(p, yaw, pos)
+  local c = float_cos(yaw)
+  local s = float_sin(yaw)
+  return v3((pos.x + (p.x * c)) + (p.z * s), pos.y + p.y, (pos.z - (p.x * s)) + (p.z * c))
+end
+function ico_unit(subdiv)
+  local g = (1.0 + float_sqrt(5.0)) / 2.0
+  local raw = {n = 12, v3(-1.0, g, 0.0), v3(1.0, g, 0.0), v3(-1.0, -g, 0.0), v3(1.0, -g, 0.0), v3(0.0, -1.0, g), v3(0.0, 1.0, g), v3(0.0, -1.0, -g), v3(0.0, 1.0, -g), v3(g, 0.0, -1.0), v3(g, 0.0, 1.0), v3(-g, 0.0, -1.0), v3(-g, 0.0, 1.0)}
+  local m = mesh_new()
+  for lx_t250 = 1, raw.n do
+    local p = raw[lx_t250]
+    Vec_push(m.v, vnorm(p))
+  end
+  local faces = {n = 60, 0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1}
+  for lx_t252 = 1, faces.n do
+    local i = faces[lx_t252]
+    Vec_push(m.t, i)
+  end
+  if subdiv >= 1 then
+    local out = mesh_new()
+    local lx_t254 = m.v
+    for lx_t255 = 1, lx_t254.n do
+      local p = lx_t254[lx_t255]
+      Vec_push(out.v, p)
+    end
+    local cache = Vec_new()
+    local nt = lx_idiv(Vec_len(m.t), 3)
+    for f = 0, nt - 1 do
+      local a = lx_index(m.t, f * 3)
+      local b = lx_index(m.t, (f * 3) + 1)
+      local c = lx_index(m.t, (f * 3) + 2)
+      local ab = mid_index(out, cache, a, b)
+      local bc = mid_index(out, cache, b, c)
+      local ca = mid_index(out, cache, c, a)
+      local lx_t258 = {n = 12, a, ab, ca, b, bc, ab, c, ca, bc, ab, bc, ca}
+      for lx_t259 = 1, lx_t258.n do
+        local i = lx_t258[lx_t259]
+        Vec_push(out.t, i)
+      end
+    end
+    do return out end
+  end
+  return m
+end
 function cross_point(p, q, a, b)
-  local lx_t202 = {q.x - p.x, q.y - p.y}
-  local dx1 = lx_t202[1]
-  local dy1 = lx_t202[2]
-  local lx_t203 = {b.x - a.x, b.y - a.y}
-  local dx2 = lx_t203[1]
-  local dy2 = lx_t203[2]
+  local lx_t261 = {q.x - p.x, q.y - p.y}
+  local dx1 = lx_t261[1]
+  local dy1 = lx_t261[2]
+  local lx_t262 = {b.x - a.x, b.y - a.y}
+  local dx2 = lx_t262[1]
+  local dy2 = lx_t262[2]
   local den = (dx1 * dy2) - (dy1 * dx2)
   if float_abs(den) < 1e-12 then
     do return {x = q.x, y = q.y} end
   end
   local t = (((a.x - p.x) * dy2) - ((a.y - p.y) * dx2)) / den
   return {x = p.x + (t * dx1), y = p.y + (t * dy1)}
+end
+function mid_index(m, cache, a, b)
+  local lo = int_min(a, b)
+  local hi = int_max(a, b)
+  local n = lx_idiv(Vec_len(cache), 3)
+  for i = 0, n - 1 do
+    if (lx_index(cache, i * 3) == lo) and (lx_index(cache, (i * 3) + 1) == hi) then
+      do return lx_index(cache, (i * 3) + 2) end
+    end
+  end
+  local p = vnorm(vscale(vadd(lx_index(m.v, lo), lx_index(m.v, hi)), 0.5))
+  Vec_push(m.v, p)
+  local idx = Vec_len(m.v) - 1
+  Vec_push(cache, lo)
+  Vec_push(cache, hi)
+  Vec_push(cache, idx)
+  return idx
 end
 main()

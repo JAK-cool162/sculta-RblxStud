@@ -1,0 +1,46 @@
+// Prints a Sculta-Pipe scene of trees: the trunk and branches as boxes (the exporter turns these into native Roblox
+// Block Parts) and each canopy as a faceted mesh written to <species>.obj (it becomes a MeshPart).
+// Same growth code as the Studio plugin's Tree tool. Run through tools/make_trees.sh.
+// stdout: the .sculta text; lines starting "#M <name>", "#v x y z", "#f a b c" carry the canopy meshes.
+
+// The tree is grown in studs; Sculta works in metres, and 1 stud = 0.28 m, so everything printed is scaled by S.
+fn emit_tree(sp: &str, seed: int, height: float, ox: float, oy: float) {
+    let sc = 0.28;
+    let p = tree_preset(sp, height, seed);
+    let t = grow_tree(&p);
+    let mut i = 0;
+    for s in &t.segs {
+        if (s.ra + s.rb) / 2.0 < 0.3 { continue; }      // twigs vanish inside the canopy meshes
+        i += 1;
+        let d = vsub(&s.b, &s.a);
+        let len = vlen(&d);
+        let r = ((s.ra + s.rb) / 2.0).max(0.12);
+        // Roblox (x, y-up, z) -> Sculta (x, -z, y-up); a box built along z is turned onto the branch direction
+        let dx = d.x / len; let dy = -d.z / len; let dz = d.y / len;
+        let b = dz.clamp(-1.0, 1.0).acos() * 57.29578;
+        let c = dy.atan2(dx) * 57.29578;
+        let mid = vlerp(&s.a, &s.b, 0.5);
+        println!("trunk_{}_{}_{} = box({:.3},{:.3},{:.3}) | rot(0,{:.2},0) | rot(0,0,{:.2}) | move({:.3},{:.3},{:.3}) | mat(\"bark\", color={}, roughness=0.9)",
+                 sp, seed, i, r * 2.0 * sc, r * 2.0 * sc, (len * 1.06 + r * 0.3) * sc, b, c, (mid.x + ox) * sc, (-mid.z + oy) * sc, mid.y * sc, bark(sp, s.level));
+    }
+    let mut rc = rng_new(seed + 99);
+    let m = canopy_mesh(&t, &p, &v3(ox, 0.0, -oy), &mut rc);
+    println!("#M {}_{}", sp, seed);
+    for q in &m.v { println!("#v {:.3} {:.3} {:.3}", q.x * sc, -q.z * sc, q.y * sc); }
+    let mut k = 0;
+    while k < m.t.len() { println!("#f {} {} {}", m.t[k] + 1, m.t[k + 1] + 1, m.t[k + 2] + 1); k += 3; }
+}
+
+fn bark(sp: &str, level: int) -> str {
+    if sp == "birch" { if level <= 1 { "(0.88,0.86,0.8)".to_string() } else { "(0.3,0.24,0.2)".to_string() } }
+    else if sp == "pine" { "(0.33,0.21,0.14)".to_string() }
+    else if sp == "acacia" { "(0.45,0.3,0.2)".to_string() }
+    else { "(0.38,0.27,0.17)".to_string() }
+}
+
+fn main() {
+    emit_tree("oak", 2, 30.0, -70.0, 0.0);
+    emit_tree("pine", 2, 30.0, -25.0, 0.0);
+    emit_tree("birch", 2, 30.0, 15.0, 0.0);
+    emit_tree("acacia", 2, 30.0, 60.0, 0.0);
+}

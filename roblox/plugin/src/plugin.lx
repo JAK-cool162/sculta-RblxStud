@@ -429,7 +429,9 @@ fn do_tree() {
     waypoint("Tree (before)".to_string());
     let model = new_model(format!("Tree_{}_{}", species, seed), &workspace());
     let mut n = 0;
+    let mesh_mode = get_choice("tree_canopy".to_string()) == "mesh";
     for s in &tree.segs {
+        if mesh_mode && (s.ra + s.rb) / 2.0 < 0.3 { continue; }      // twigs would vanish inside the canopy mesh
         let d = vsub(&s.b, &s.a);
         let len = vlen(&d);
         let radius = ((s.ra + s.rb) / 2.0).max(0.12);
@@ -442,15 +444,31 @@ fn do_tree() {
     }
     let mut rc = rng_new(seed + 99);
     let mut m = 0;
-    for sl in canopy(&tree, &p, &base, &mut rc) {
-        m += 1;
+    let mut what = "leaf slabs".to_string();
+    if get_choice("tree_canopy".to_string()) == "mesh" {
+        let mesh = canopy_mesh(&tree, &p, &base, &mut rc);
+        let (lo, hi) = mesh_bounds(&mesh);
+        let centre = vscale(&vadd(&lo, &hi), 0.5);
+        let mut flat: Vec<float> = Vec::new();            // corners relative to the centre, so the part's pivot is its middle
+        for q in &mesh.v { flat.push(q.x - centre.x); flat.push(q.y - centre.y); flat.push(q.z - centre.z); }
+        let size = vec![hi.x - lo.x, hi.y - lo.y, hi.z - lo.z];
+        let cf = vec![centre.x, centre.y, centre.z, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0];
         let mut col = leaf_color(&species, &mut rc);
-        for k in 0..3 { col[k] = (col[k] + sl.tone * 0.1).min(1.0); }
-        make_part(format!("leaves_{}", m), &sl.b.cf, &float_vec3(&sl.b.size),
-                  &col, "Grass".to_string(), "Block".to_string(), 0.0, &model);
+        for k in 0..3 { col[k] = (col[k] + 0.04).min(1.0); }
+        let _ = make_mesh_part("canopy".to_string(), &flat, &mesh.t, &cf, &size, &col, "Grass".to_string(), &model);
+        m = mesh_tris(&mesh);
+        what = if mesh_ok() { "canopy triangles in one mesh".to_string() } else { "canopy triangles (mesh creation failed, so a single Block stands in for the canopy: see the Output window)".to_string() };
+    } else {
+        for sl in canopy(&tree, &p, &base, &mut rc) {
+            m += 1;
+            let mut col = leaf_color(&species, &mut rc);
+            for k in 0..3 { col[k] = (col[k] + sl.tone * 0.1).min(1.0); }
+            make_part(format!("leaves_{}", m), &sl.b.cf, &float_vec3(&sl.b.size),
+                      &col, "Grass".to_string(), "Block".to_string(), 0.0, &model);
+        }
     }
     waypoint("Tree".to_string());
-    say(format!("Planted a {} (seed {}): {} branches and {} leaf slabs. Press again for a different one.", species, seed, n, m));
+    say(format!("Planted a {} (seed {}): {} branches and {} {}. Press again for a different one.", species, seed, n, m, what));
 }
 
 // ----------------------------------------------------------------------------- UI
@@ -510,8 +528,9 @@ fn build_ui(guard: &mut Guard, cam: &mut Cam) {
     ui_button("Clear waypoints".to_string(), || { cam_clear(cam); });
 
     ui_section("Tree".to_string());
-    ui_note("Grows a tree from branches and leaf clusters. Select a part (the ground) to plant on its top.".to_string());
+    ui_note("Grows a tree: trunk and branches as Parts, canopy as one faceted MeshPart (or stacked Block slabs). Select a part (the ground) to plant on its top.".to_string());
     ui_choice("tree_species".to_string(), "Species".to_string(), "oak,pine,birch,acacia".to_string(), 0);
+    ui_choice("tree_canopy".to_string(), "Canopy".to_string(), "mesh,blocks".to_string(), 0);
     ui_number("tree_height".to_string(), "Height (studs)".to_string(), 30.0);
     ui_number("tree_seed".to_string(), "Seed (0 = random)".to_string(), 0.0);
     ui_button("Plant tree".to_string(), || { do_tree(); });

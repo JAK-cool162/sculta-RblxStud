@@ -24,6 +24,12 @@ extern type Handle;     // a running frame callback
 #[lua = "SculptHost.makePart($0, $1, $2, $3, $4, $5, $6, $7)"]
 extern fn make_part(name: str, cf: &Vec<float>, size: &Vec<float>, color: &Vec<float>, material: str,
                     shape: str, transparency: float, parent: &Holder) -> Part;
+// One closed mesh as a single MeshPart. `verts` is x,y,z per corner (relative to `cf`'s position), `tris` 0-based corner
+// indices, three per triangle. If Studio refuses to make the mesh a Block of `size` stands in; mesh_ok() says which.
+#[lua = "SculptHost.makeMeshPart($0, $1, $2, $3, $4, $5, $6, $7)"]
+extern fn make_mesh_part(name: str, verts: &Vec<float>, tris: &Vec<int>, cf: &Vec<float>, size: &Vec<float>,
+                         color: &Vec<float>, material: str, parent: &Holder) -> Part;
+#[lua = "SculptHost.meshOk()"] extern fn mesh_ok() -> bool;
 #[lua = "SculptHost.setCFrame($0, $1)"] extern fn set_cframe(p: &Part, cf: &Vec<float>);
 #[lua = "SculptHost.setCFrameSize($0, $1, $2)"] extern fn set_cframe_size(p: &Part, cf: &Vec<float>, size: &Vec<float>);
 #[lua = "SculptHost.destroy($0)"] extern fn destroy(p: &Part);

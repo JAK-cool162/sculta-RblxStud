@@ -1,0 +1,1454 @@
+<roblox version="4">
+<Item class="Model" referent="RBX0"><Properties><string name="Name">SculptParts</string></Properties>
+<Item class="Part" referent="RBX1"><Properties>
+<string name="Name">trunk_acacia_2_1</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.0143</X><Y>1.3987</Y><Z>-0.0286</Z><R00>-0.9164</R00><R01>0.4002</R01><R02>-0.0126</R02><R10>0</R10><R11>-0.0314</R11><R12>-0.9995</R12><R20>-0.4003</R20><R21>-0.9159</R21><R22>0.0288</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.3464</X><Y>2.3464</Y><Z>2.5429</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX2"><Properties>
+<string name="Name">trunk_acacia_2_10</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>58.9107</X><Y>19.013</Y><Z>-2.2179</Z><R00>-0.5299</R00><R01>-0.2927</R01><R02>0.7959</R02><R10>0</R10><R11>-0.9386</R11><R12>-0.3451</R12><R20>0.848</R20><R21>-0.1829</R21><R22>0.4974</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8</X><Y>0.8</Y><Z>2.5643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX3"><Properties>
+<string name="Name">trunk_acacia_2_11</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>57.1607</X><Y>19.8309</Y><Z>-3.475</Z><R00>-0.6357</R00><R01>-0.2795</R01><R02>0.7196</R02><R10>0</R10><R11>-0.9321</R11><R12>-0.3621</R12><R20>0.772</R20><R21>-0.2302</R21><R22>0.5925</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7179</X><Y>0.7179</Y><Z>2.55</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX4"><Properties>
+<string name="Name">trunk_acacia_2_12</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>55.5857</X><Y>20.7559</Y><Z>-4.8714</Z><R00>-0.6901</R00><R01>-0.3194</R01><R02>0.6494</R02><R10>0</R10><R11>-0.8973</R11><R12>-0.4413</R12><R20>0.7237</R20><R21>-0.3046</R21><R22>0.6193</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6321</X><Y>0.6321</Y><Z>2.5393</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX5"><Properties>
+<string name="Name">trunk_acacia_2_13</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>59.6714</X><Y>19.5987</Y><Z>-1.9929</Z><R00>-0.9138</R00><R01>-0.3787</R01><R02>0.1472</R02><R10>0</R10><R11>-0.3623</R11><R12>-0.9321</R12><R20>0.4063</R20><R21>-0.8517</R21><R22>0.331</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0607</X><Y>1.0607</Y><Z>2.3893</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX6"><Properties>
+<string name="Name">trunk_acacia_2_14</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>59.7321</X><Y>21.538</Y><Z>-2.0321</Z><R00>0.8196</R00><R01>0.5335</R01><R02>-0.209</R02><R10>0</R10><R11>-0.3647</R11><R12>-0.9311</R12><R20>-0.573</R20><R21>0.7631</R21><R22>-0.2989</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6786</X><Y>0.6786</Y><Z>2.2893</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX7"><Properties>
+<string name="Name">trunk_acacia_2_15</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.2393</X><Y>23.4666</Y><Z>-1.5214</Z><R00>0.5697</R00><R01>0.7714</R01><R02>-0.2834</R02><R10>0</R10><R11>-0.3448</R11><R12>-0.9387</R12><R20>-0.8218</R20><R21>0.5348</R21><R22>-0.1964</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.625</X><Y>0.625</Y><Z>2.2786</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX8"><Properties>
+<string name="Name">trunk_acacia_2_16</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>59.3714</X><Y>21.588</Y><Z>-2.5857</Z><R00>-0.8582</R00><R01>-0.4939</R01><R02>0.1396</R02><R10>0</R10><R11>-0.2719</R11><R12>-0.9623</R12><R20>0.5132</R20><R21>-0.8259</R21><R22>0.2334</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.975</X><Y>0.975</Y><Z>2.375</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX9"><Properties>
+<string name="Name">trunk_acacia_2_17</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>58.4464</X><Y>23.1023</Y><Z>-3.4571</Z><R00>-0.6255</R00><R01>-0.3491</R01><R02>0.6978</R02><R10>0</R10><R11>-0.8943</R11><R12>-0.4474</R12><R20>0.7802</R20><R21>-0.2799</R21><R22>0.5594</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6714</X><Y>0.6714</Y><Z>2.4643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX10"><Properties>
+<string name="Name">trunk_acacia_2_18</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>59.125</X><Y>23.6344</Y><Z>-3.0107</Z><R00>-0.8779</R00><R01>-0.4696</R01><R02>0.0936</R02><R10>0</R10><R11>-0.1954</R11><R12>-0.9807</R12><R20>0.4788</R20><R21>-0.861</R21><R22>0.1716</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8893</X><Y>0.8893</Y><Z>2.3643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX11"><Properties>
+<string name="Name">trunk_acacia_2_19</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>59.0071</X><Y>25.5344</Y><Z>-2.6143</Z><R00>0.9994</R00><R01>-0.0289</R01><R02>0.0193</R02><R10>0</R10><R11>-0.5553</R11><R12>-0.8317</R12><R20>0.0347</R20><R21>0.8312</R21><R22>-0.5549</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6179</X><Y>0.6179</Y><Z>2.3071</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX12"><Properties>
+<string name="Name">trunk_acacia_2_2</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.1393</X><Y>3.4594</Y><Z>-0.1143</Z><R00>-0.4376</R00><R01>0.8923</R01><R02>-0.111</R02><R10>0</R10><R11>-0.1234</R11><R12>-0.9924</R12><R20>-0.8992</R20><R21>-0.4342</R21><R22>0.054</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.2393</X><Y>2.2393</Y><Z>2.525</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX13"><Properties>
+<string name="Name">trunk_acacia_2_20</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>58.9464</X><Y>25.7059</Y><Z>-3.3107</Z><R00>-0.8286</R00><R01>-0.5548</R01><R02>0.0746</R02><R10>0</R10><R11>-0.1333</R11><R12>-0.9911</R12><R20>0.5598</R20><R21>-0.8213</R21><R22>0.1105</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8071</X><Y>0.8071</Y><Z>2.35</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX14"><Properties>
+<string name="Name">trunk_acacia_2_21</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.1786</X><Y>15.7701</Y><Z>0.0286</Z><R00>0.9958</R00><R01>0.0914</R01><R02>-0.0072</R02><R10>0</R10><R11>-0.0781</R11><R12>-0.9969</R12><R20>-0.0917</R20><R21>0.9927</R21><R22>-0.0778</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.6</X><Y>1.6</Y><Z>2.4321</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX15"><Properties>
+<string name="Name">trunk_acacia_2_22</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>59.2643</X><Y>17.4701</Y><Z>0.2</Z><R00>0.0985</R00><R01>-0.5827</R01><R02>0.8067</R02><R10>0</R10><R11>-0.8107</R11><R12>-0.5855</R12><R20>0.9951</R20><R21>0.0576</R21><R22>-0.0798</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0071</X><Y>1.0071</Y><Z>2.5679</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX16"><Properties>
+<string name="Name">trunk_acacia_2_23</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>57.4429</X><Y>18.8273</Y><Z>0.3143</Z><R00>0.0229</R00><R01>-0.6083</R01><R02>0.7934</R02><R10>0</R10><R11>-0.7936</R11><R12>-0.6085</R12><R20>0.9997</R20><R21>0.0139</R21><R22>-0.0181</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9214</X><Y>0.9214</Y><Z>2.5536</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX17"><Properties>
+<string name="Name">trunk_acacia_2_24</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>56.2571</X><Y>20.4559</Y><Z>0.6</Z><R00>0.6877</R00><R01>-0.6699</R01><R02>0.2798</R02><R10>0</R10><R11>-0.3854</R11><R12>-0.9227</R12><R20>0.726</R20><R21>0.6346</R21><R22>-0.2651</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>2.2357</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX18"><Properties>
+<string name="Name">trunk_acacia_2_25</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>55.6143</X><Y>20.1737</Y><Z>0.4679</Z><R00>0.1423</R00><R01>-0.5653</R01><R02>0.8125</R02><R10>0</R10><R11>-0.8209</R11><R12>-0.5711</R12><R20>0.9898</R20><R21>0.0813</R21><R22>-0.1168</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8393</X><Y>0.8393</Y><Z>2.5393</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX19"><Properties>
+<string name="Name">trunk_acacia_2_26</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>53.7821</X><Y>21.513</Y><Z>0.5893</Z><R00>-0.0122</R00><R01>-0.6054</R01><R02>0.7958</R02><R10>0</R10><R11>-0.7959</R11><R12>-0.6054</R12><R20>0.9999</R20><R21>-0.0074</R21><R22>0.0097</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7536</X><Y>0.7536</Y><Z>2.5286</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX20"><Properties>
+<string name="Name">trunk_acacia_2_27</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>51.95</X><Y>22.8594</Y><Z>0.4571</Z><R00>-0.1279</R00><R01>-0.5723</R01><R02>0.81</R02><R10>0</R10><R11>-0.8167</R11><R12>-0.577</R12><R20>0.9918</R20><R21>-0.0738</R21><R22>0.1045</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6714</X><Y>0.6714</Y><Z>2.5143</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX21"><Properties>
+<string name="Name">trunk_acacia_2_28</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.8036</X><Y>17.588</Y><Z>0.1393</Z><R00>0.0495</R00><R01>0.7856</R01><R02>-0.6167</R02><R10>0</R10><R11>-0.6174</R11><R12>-0.7866</R12><R20>-0.9988</R20><R21>0.039</R21><R22>-0.0306</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0107</X><Y>1.0107</Y><Z>2.275</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX22"><Properties>
+<string name="Name">trunk_acacia_2_29</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>61.9714</X><Y>19.2094</Y><Z>0.2071</Z><R00>0.0671</R00><R01>0.8309</R01><R02>-0.5523</R02><R10>0</R10><R11>-0.5535</R11><R12>-0.8328</R12><R20>-0.9977</R20><R21>0.0559</R21><R22>-0.0372</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.925</X><Y>0.925</Y><Z>2.2607</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX23"><Properties>
+<string name="Name">trunk_acacia_2_3</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.2429</X><Y>5.513</Y><Z>-0.2571</Z><R00>-0.9877</R00><R01>-0.1555</R01><R02>0.0133</R02><R10>0</R10><R11>-0.0854</R11><R12>-0.9963</R12><R20>0.1561</R20><R21>-0.9841</R21><R22>0.0844</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.1321</X><Y>2.1321</Y><Z>2.5107</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX24"><Properties>
+<string name="Name">trunk_acacia_2_30</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>63.3893</X><Y>20.3451</Y><Z>0.9357</Z><R00>0.6237</R00><R01>0.2052</R01><R02>-0.7542</R02><R10>0</R10><R11>-0.9649</R11><R12>-0.2625</R12><R20>-0.7816</R20><R21>0.1637</R21><R22>-0.6019</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6036</X><Y>0.6036</Y><Z>2.5179</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX25"><Properties>
+<string name="Name">trunk_acacia_2_31</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>63.0857</X><Y>20.8737</Y><Z>0.2321</Z><R00>-0.0223</R00><R01>0.8286</R01><R02>-0.5593</R02><R10>0</R10><R11>-0.5595</R11><R12>-0.8288</R12><R20>-0.9998</R20><R21>-0.0185</R21><R22>0.0125</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8429</X><Y>0.8429</Y><Z>2.25</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX26"><Properties>
+<string name="Name">trunk_acacia_2_32</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>64.2286</X><Y>22.513</Y><Z>0.1071</Z><R00>-0.1946</R00><R01>0.7908</R01><R02>-0.5803</R02><R10>0</R10><R11>-0.5916</R11><R12>-0.8062</R12><R20>-0.9809</R20><R21>-0.1569</R21><R22>0.1151</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7571</X><Y>0.7571</Y><Z>2.2357</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX27"><Properties>
+<string name="Name">trunk_acacia_2_33</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>65.3964</X><Y>24.0951</Y><Z>-0.2393</Z><R00>-0.3644</R00><R01>0.7221</R01><R02>-0.5881</R02><R10>0</R10><R11>-0.6315</R11><R12>-0.7754</R12><R20>-0.9312</R20><R21>-0.2825</R21><R22>0.2301</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.675</X><Y>0.675</Y><Z>2.225</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX28"><Properties>
+<string name="Name">trunk_acacia_2_34</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.1179</X><Y>17.8201</Y><Z>0.275</Z><R00>0.9271</R00><R01>-0.3691</R01><R02>0.0647</R02><R10>0</R10><R11>-0.1726</R11><R12>-0.985</R12><R20>0.3748</R20><R21>0.9132</R21><R22>-0.16</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.4929</X><Y>1.4929</Y><Z>2.4143</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX29"><Properties>
+<string name="Name">trunk_acacia_2_4</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.1643</X><Y>7.5666</Y><Z>-0.4714</Z><R00>-0.8894</R00><R01>-0.4529</R01><R02>0.0617</R02><R10>0</R10><R11>-0.135</R11><R12>-0.9908</R12><R20>0.4571</R20><R21>-0.8813</R21><R22>0.1201</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.025</X><Y>2.025</Y><Z>2.4964</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX30"><Properties>
+<string name="Name">trunk_acacia_2_5</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.1143</X><Y>9.6237</Y><Z>-0.6107</Z><R00>-0.8102</R00><R01>0.586</R01><R02>-0.0126</R02><R10>0</R10><R11>-0.0215</R11><R12>-0.9998</R12><R20>-0.5861</R20><R21>-0.8101</R21><R22>0.0174</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.9214</X><Y>1.9214</Y><Z>2.4786</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX31"><Properties>
+<string name="Name">trunk_acacia_2_6</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.1036</X><Y>11.6844</Y><Z>-0.5357</Z><R00>0.9712</R00><R01>-0.2373</R01><R02>0.0223</R02><R10>0</R10><R11>-0.0936</R11><R12>-0.9956</R12><R20>0.2384</R20><R21>0.9669</R21><R22>-0.0909</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.8143</X><Y>1.8143</Y><Z>2.4643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX32"><Properties>
+<string name="Name">trunk_acacia_2_7</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.125</X><Y>13.7273</Y><Z>-0.2464</Z><R00>0.9747</R00><R01>0.2193</R01><R02>-0.0435</R02><R10>0</R10><R11>-0.1944</R11><R12>-0.9809</R12><R20>-0.2236</R20><R21>0.9561</R21><R22>-0.1895</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.7071</X><Y>1.7071</Y><Z>2.4464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX33"><Properties>
+<string name="Name">trunk_acacia_2_8</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>60.1214</X><Y>15.713</Y><Z>-0.45</Z><R00>-0.9927</R00><R01>-0.1111</R01><R02>0.0461</R02><R10>0</R10><R11>-0.3832</R11><R12>-0.9237</R12><R20>0.1203</R20><R21>-0.917</R21><R22>0.3804</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.2286</X><Y>1.2286</Y><Z>2.4143</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX34"><Properties>
+<string name="Name">trunk_acacia_2_9</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>59.95</X><Y>17.6487</Y><Z>-1.2464</Z><R00>-0.9549</R00><R01>-0.2727</R01><R02>0.1173</R02><R10>0</R10><R11>-0.3951</R11><R12>-0.9187</R12><R20>0.2969</R20><R21>-0.8772</R21><R22>0.3773</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4285746483</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1464</X><Y>1.1464</Y><Z>2.4</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX35"><Properties>
+<string name="Name">trunk_birch_2_1</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>15.0179</X><Y>1.3916</Y><Z>-0.0357</Z><R00>-0.9164</R00><R01>0.4</R01><R02>-0.0159</R02><R10>0</R10><R11>-0.0396</R11><R12>-0.9992</R12><R20>-0.4003</R20><R21>-0.9156</R21><R22>0.0363</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1643</X><Y>1.1643</Y><Z>2.3464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX36"><Properties>
+<string name="Name">trunk_birch_2_2</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>15.1821</X><Y>3.4273</Y><Z>-0.1464</Z><R00>-0.4313</R00><R01>0.8903</R01><R02>-0.1463</R02><R10>0</R10><R11>-0.1621</R11><R12>-0.9868</R12><R20>-0.9022</R20><R21>-0.4256</R21><R22>0.0699</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0964</X><Y>1.0964</Y><Z>2.3357</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX37"><Properties>
+<string name="Name">trunk_birch_2_3</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>15.3143</X><Y>5.4559</Y><Z>-0.3286</Z><R00>-0.9891</R00><R01>-0.1466</R01><R02>0.0163</R02><R10>0</R10><R11>-0.1108</R11><R12>-0.9938</R12><R20>0.1475</R20><R21>-0.983</R21><R22>0.1096</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.025</X><Y>1.025</Y><Z>2.325</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX38"><Properties>
+<string name="Name">trunk_birch_2_4</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>15.2214</X><Y>7.4844</Y><Z>-0.5964</Z><R00>-0.8908</R00><R01>-0.4478</R01><R02>0.0767</R02><R10>0</R10><R11>-0.1688</R11><R12>-0.9856</R12><R20>0.4543</R20><R21>-0.8781</R21><R22>0.1504</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9536</X><Y>0.9536</Y><Z>2.3179</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX39"><Properties>
+<string name="Name">trunk_birch_2_5</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>15.1143</X><Y>9.5166</Y><Z>-0.8179</Z><R00>-0.9225</R00><R01>-0.3851</R01><R02>0.0273</R02><R10>0</R10><R11>-0.0706</R11><R12>-0.9975</R12><R20>0.3861</R20><R21>-0.9202</R21><R22>0.0652</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8857</X><Y>0.8857</Y><Z>2.3071</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX40"><Properties>
+<string name="Name">trunk_birch_2_6</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>14.975</X><Y>11.5416</Y><Z>-1.0786</Z><R00>-0.8731</R00><R01>-0.4757</R01><R02>0.1067</R02><R10>0</R10><R11>-0.2188</R11><R12>-0.9758</R12><R20>0.4876</R20><R21>-0.8519</R21><R22>0.1911</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8143</X><Y>0.8143</Y><Z>2.2964</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX41"><Properties>
+<string name="Name">trunk_birch_2_7</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>14.7321</X><Y>13.5309</Y><Z>-1.5</Z><R00>-0.8558</R00><R01>-0.5002</R01><R02>0.1317</R02><R10>0</R10><R11>-0.2546</R11><R12>-0.967</R12><R20>0.5173</R20><R21>-0.8276</R21><R22>0.2179</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7464</X><Y>0.7464</Y><Z>2.2857</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX42"><Properties>
+<string name="Name">trunk_birch_2_8</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>14.4714</X><Y>15.538</Y><Z>-1.775</Z><R00>-0.3983</R00><R01>-0.9093</R01><R02>0.121</R02><R10>0</R10><R11>-0.1319</R11><R12>-0.9913</R12><R20>0.9173</R20><R21>-0.3948</R21><R22>0.0525</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.675</X><Y>0.675</Y><Z>2.275</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX43"><Properties>
+<string name="Name">trunk_birch_2_9</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>14.1536</X><Y>17.5594</Y><Z>-1.7571</Z><R00>0.3561</R00><R01>-0.9149</R01><R02>0.19</R02><R10>0</R10><R11>-0.2033</R11><R12>-0.9791</R12><R20>0.9345</R20><R21>0.3486</R21><R22>-0.0724</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4292926412</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6036</X><Y>0.6036</Y><Z>2.2643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX44"><Properties>
+<string name="Name">trunk_oak_2_1</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-69.9893</X><Y>1.2273</Y><Z>-0.0214</Z><R00>-0.9164</R00><R01>0.4002</R01><R02>-0.0117</R02><R10>0</R10><R11>-0.0291</R11><R12>-0.9996</R12><R20>-0.4003</R20><R21>-0.916</R21><R22>0.0267</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>3.5</X><Y>3.5</Y><Z>2.3536</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX45"><Properties>
+<string name="Name">trunk_oak_2_10</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.0321</X><Y>9.4237</Y><Z>-8.425</Z><R00>-0.8613</R00><R01>0.0007</R01><R02>0.5081</R02><R10>0</R10><R11>-1</R11><R12>0.0014</R12><R20>0.5081</R20><R21>0.0012</R21><R22>0.8613</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6393</X><Y>0.6393</Y><Z>1.8214</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX46"><Properties>
+<string name="Name">trunk_oak_2_11</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.0857</X><Y>10.2416</Y><Z>-4.3821</Z><R00>-0.9994</R00><R01>-0.0201</R01><R02>0.0277</R02><R10>0</R10><R11>-0.8088</R11><R12>-0.5881</R12><R20>0.0342</R20><R21>-0.5877</R21><R22>0.8083</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.4036</X><Y>1.4036</Y><Z>2.3143</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX47"><Properties>
+<string name="Name">trunk_oak_2_12</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.1071</X><Y>11.613</Y><Z>-4.9679</Z><R00>0.9996</R00><R01>0.0278</R01><R02>-0.0076</R02><R10>0</R10><R11>-0.2651</R11><R12>-0.9642</R12><R20>-0.0288</R20><R21>0.9638</R21><R22>-0.2649</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9929</X><Y>0.9929</Y><Z>1.8821</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX48"><Properties>
+<string name="Name">trunk_oak_2_13</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.1643</X><Y>13.2023</Y><Z>-4.6036</Z><R00>0.9225</R00><R01>-0.3787</R01><R02>0.0751</R02><R10>0</R10><R11>-0.1944</R11><R12>-0.9809</R12><R20>0.3861</R20><R21>0.9049</R21><R22>-0.1793</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.875</X><Y>0.875</Y><Z>1.8643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX49"><Properties>
+<string name="Name">trunk_oak_2_14</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.3214</X><Y>14.7844</Y><Z>-4.2286</Z><R00>0.9242</R00><R01>-0.3635</R01><R02>0.117</R02><R10>0</R10><R11>-0.3064</R11><R12>-0.9519</R12><R20>0.3819</R20><R21>0.8798</R21><R22>-0.2831</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7571</X><Y>0.7571</Y><Z>1.8464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX50"><Properties>
+<string name="Name">trunk_oak_2_15</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.475</X><Y>16.363</Y><Z>-3.8536</Z><R00>0.922</R00><R01>-0.3802</R01><R02>0.0732</R02><R10>0</R10><R11>-0.1889</R11><R12>-0.982</R12><R20>0.3872</R20><R21>0.9054</R21><R22>-0.1742</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6393</X><Y>0.6393</Y><Z>1.8286</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX51"><Properties>
+<string name="Name">trunk_oak_2_16</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.15</X><Y>11.3523</Y><Z>-6.025</Z><R00>-0.999</R00><R01>-0.0234</R01><R02>0.0373</R02><R10>0</R10><R11>-0.8472</R11><R12>-0.5313</R12><R20>0.044</R20><R21>-0.5307</R21><R22>0.8464</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1821</X><Y>1.1821</Y><Z>2.2821</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX52"><Properties>
+<string name="Name">trunk_oak_2_17</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.0464</X><Y>8.088</Y><Z>-0.5286</Z><R00>-0.5495</R00><R01>-0.8243</R01><R02>0.1367</R02><R10>0</R10><R11>-0.1637</R11><R12>-0.9865</R12><R20>0.8355</R20><R21>-0.5421</R21><R22>0.0899</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.6893</X><Y>2.6893</Y><Z>2.2321</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX53"><Properties>
+<string name="Name">trunk_oak_2_18</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.7571</X><Y>9.4523</Y><Z>-0.0893</Z><R00>0.6596</R00><R01>-0.4117</R01><R02>0.6288</R02><R10>0</R10><R11>-0.8367</R11><R12>-0.5477</R12><R20>0.7516</R20><R21>0.3613</R21><R22>-0.5519</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.7036</X><Y>1.7036</Y><Z>2.2464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX54"><Properties>
+<string name="Name">trunk_oak_2_19</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-72</X><Y>10.4773</Y><Z>0.8643</Z><R00>0.5519</R00><R01>-0.4555</R01><R02>0.6985</R02><R10>0</R10><R11>-0.8376</R11><R12>-0.5462</R12><R20>0.8339</R20><R21>0.3015</R21><R22>-0.4623</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.5429</X><Y>1.5429</Y><Z>2.2214</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX55"><Properties>
+<string name="Name">trunk_oak_2_2</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-69.8929</X><Y>2.9487</Y><Z>-0.0893</Z><R00>-0.4374</R00><R01>0.8936</R01><R02>-0.1007</R02><R10>0</R10><R11>-0.112</R11><R12>-0.9937</R12><R20>-0.8993</R20><R21>-0.4347</R21><R22>0.049</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>3.2964</X><Y>3.2964</Y><Z>2.3214</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX56"><Properties>
+<string name="Name">trunk_oak_2_20</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-72.7071</X><Y>11.8023</Y><Z>1.2643</Z><R00>-0.574</R00><R01>-0.8167</R01><R02>0.0595</R02><R10>0</R10><R11>-0.0727</R11><R12>-0.9974</R12><R20>0.8189</R20><R21>-0.5725</R21><R22>0.0417</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0214</X><Y>1.0214</Y><Z>1.8714</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX57"><Properties>
+<string name="Name">trunk_oak_2_21</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-72.8</X><Y>13.4166</Y><Z>1.2786</Z><R00>0.736</R00><R01>-0.6747</R01><R02>0.0559</R02><R10>0</R10><R11>-0.0826</R11><R12>-0.9966</R12><R20>0.677</R20><R21>0.7335</R21><R22>-0.0608</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9</X><Y>0.9</Y><Z>1.8536</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX58"><Properties>
+<string name="Name">trunk_oak_2_22</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.4679</X><Y>14.8273</Y><Z>1.0214</Z><R00>-0.4409</R00><R01>-0.5872</R01><R02>0.6788</R02><R10>0</R10><R11>-0.7563</R11><R12>-0.6542</R12><R20>0.8976</R20><R21>-0.2884</R21><R22>0.3334</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>2.0357</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX59"><Properties>
+<string name="Name">trunk_oak_2_23</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-72.9571</X><Y>15.0309</Y><Z>1.3286</Z><R00>-0.014</R00><R01>-0.9902</R01><R02>0.1388</R02><R10>0</R10><R11>-0.1388</R11><R12>-0.9903</R12><R20>0.9999</R20><R21>-0.0138</R21><R22>0.0019</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.775</X><Y>0.775</Y><Z>1.8357</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX60"><Properties>
+<string name="Name">trunk_oak_2_24</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.125</X><Y>16.6416</Y><Z>1.2964</Z><R00>-0.4662</R00><R01>-0.8822</R01><R02>0.066</R02><R10>0</R10><R11>-0.0746</R11><R12>-0.9972</R12><R20>0.8847</R20><R21>-0.4649</R21><R22>0.0348</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6536</X><Y>0.6536</Y><Z>1.8179</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX61"><Properties>
+<string name="Name">trunk_oak_2_25</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.3679</X><Y>11.4666</Y><Z>1.6857</Z><R00>0.4779</R00><R01>-0.4442</R01><R02>0.7578</R02><R10>0</R10><R11>-0.8627</R11><R12>-0.5057</R12><R20>0.8784</R20><R21>0.2417</R21><R22>-0.4123</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.3821</X><Y>1.3821</Y><Z>2.1964</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX62"><Properties>
+<string name="Name">trunk_oak_2_26</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-74.8929</X><Y>11.888</Y><Z>2.1714</Z><R00>0.1226</R00><R01>0.0639</R01><R02>0.9904</R02><R10>0</R10><R11>-0.9979</R11><R12>0.0644</R12><R20>0.9925</R20><R21>-0.0079</R21><R22>-0.1223</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8143</X><Y>0.8143</Y><Z>1.8643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX63"><Properties>
+<string name="Name">trunk_oak_2_27</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.5214</X><Y>11.8451</Y><Z>2.3607</Z><R00>0.1052</R00><R01>-0.0141</R01><R02>0.9943</R02><R10>0</R10><R11>-0.9999</R11><R12>-0.0141</R12><R20>0.9944</R20><R21>0.0015</R21><R22>-0.1052</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7393</X><Y>0.7393</Y><Z>1.85</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX64"><Properties>
+<string name="Name">trunk_oak_2_28</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-78.1536</X><Y>11.9487</Y><Z>2.4643</Z><R00>0.0237</R00><R01>-0.1113</R01><R02>0.9935</R02><R10>0</R10><R11>-0.9938</R11><R12>-0.1113</R12><R20>0.9997</R20><R21>0.0026</R21><R22>-0.0236</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6607</X><Y>0.6607</Y><Z>1.8393</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX65"><Properties>
+<string name="Name">trunk_oak_2_29</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-74.7393</X><Y>12.4594</Y><Z>2.4893</Z><R00>0.5346</R00><R01>-0.4668</R01><R02>0.7045</R02><R10>0</R10><R11>-0.8336</R11><R12>-0.5524</R12><R20>0.8451</R20><R21>0.2953</R21><R22>-0.4457</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.2214</X><Y>1.2214</Y><Z>2.1714</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX66"><Properties>
+<string name="Name">trunk_oak_2_3</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-69.8179</X><Y>4.6666</Y><Z>-0.1964</Z><R00>-0.9841</R00><R01>-0.1771</R01><R02>0.0137</R02><R10>0</R10><R11>-0.0774</R11><R12>-0.997</R12><R20>0.1776</R20><R21>-0.9811</R21><R22>0.0762</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>3.0929</X><Y>3.0929</Y><Z>2.2929</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX67"><Properties>
+<string name="Name">trunk_oak_2_30</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-75.4071</X><Y>13.3023</Y><Z>3.6821</Z><R00>1</R00><R01>-0.0026</R01><R02>0.0061</R02><R10>0</R10><R11>-0.9222</R11><R12>-0.3867</R12><R20>0.0066</R20><R21>0.3867</R21><R22>-0.9222</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7893</X><Y>0.7893</Y><Z>1.8964</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX68"><Properties>
+<string name="Name">trunk_oak_2_31</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-75.3571</X><Y>13.9701</Y><Z>5.2179</Z><R00>0.9974</R00><R01>0.0295</R01><R02>-0.0653</R02><R10>0</R10><R11>-0.9114</R11><R12>-0.4115</R12><R20>-0.0717</R20><R21>0.4105</R21><R22>-0.9091</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7143</X><Y>0.7143</Y><Z>1.8857</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX69"><Properties>
+<string name="Name">trunk_oak_2_32</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-75.2786</X><Y>14.5844</Y><Z>6.7786</Z><R00>0.9995</R00><R01>0.0101</R01><R02>-0.0303</R02><R10>0</R10><R11>-0.9483</R11><R12>-0.3175</R12><R20>-0.0319</R20><R21>0.3173</R21><R22>-0.9478</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6393</X><Y>0.6393</Y><Z>1.875</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX70"><Properties>
+<string name="Name">trunk_oak_2_33</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.0786</X><Y>13.4273</Y><Z>3.375</Z><R00>0.5684</R00><R01>-0.3948</R01><R02>0.7218</R02><R10>0</R10><R11>-0.8773</R11><R12>-0.4799</R12><R20>0.8227</R20><R21>0.2728</R21><R22>-0.4987</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0607</X><Y>1.0607</Y><Z>2.15</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX71"><Properties>
+<string name="Name">trunk_oak_2_34</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.3036</X><Y>9.788</Y><Z>-0.6321</Z><R00>-0.1982</R00><R01>-0.9672</R01><R02>0.1587</R02><R10>0</R10><R11>-0.1619</R11><R12>-0.9868</R12><R20>0.9802</R20><R21>-0.1956</R21><R22>0.0321</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.4857</X><Y>2.4857</Y><Z>2.2</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX72"><Properties>
+<string name="Name">trunk_oak_2_35</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-69.8036</X><Y>11.263</Y><Z>-0.6964</Z><R00>-0.0581</R00><R01>0.6972</R01><R02>-0.7145</R02><R10>0</R10><R11>-0.7157</R11><R12>-0.6984</R12><R20>-0.9983</R20><R21>-0.0406</R21><R22>0.0416</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.7321</X><Y>1.7321</Y><Z>2.15</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX73"><Properties>
+<string name="Name">trunk_oak_2_36</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-68.5786</X><Y>12.5523</Y><Z>-0.8357</Z><R00>-0.1669</R00><R01>0.7357</R01><R02>-0.6564</R02><R10>0</R10><R11>-0.6658</R11><R12>-0.7462</R12><R20>-0.986</R20><R21>-0.1246</R21><R22>0.1111</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.6321</X><Y>1.6321</Y><Z>2.1357</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX74"><Properties>
+<string name="Name">trunk_oak_2_37</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-67.4036</X><Y>13.863</Y><Z>-1.1107</Z><R00>-0.287</R00><R01>0.6928</R01><R02>-0.6616</R02><R10>0</R10><R11>-0.6906</R11><R12>-0.7232</R12><R20>-0.9579</R20><R21>-0.2076</R21><R22>0.1982</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.5286</X><Y>1.5286</Y><Z>2.1214</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX75"><Properties>
+<string name="Name">trunk_oak_2_38</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-65.9143</X><Y>14.6666</Y><Z>-1.1357</Z><R00>0.164</R00><R01>0.1711</R01><R02>-0.9715</R02><R10>0</R10><R11>-0.9848</R11><R12>-0.1735</R12><R20>-0.9865</R20><R21>0.0285</R21><R22>-0.1615</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1</X><Y>1</Y><Z>2.1107</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX76"><Properties>
+<string name="Name">trunk_oak_2_39</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-64.1071</X><Y>14.9201</Y><Z>-0.8286</Z><R00>0.173</R00><R01>0.0956</R01><R02>-0.9803</R02><R10>0</R10><R11>-0.9953</R11><R12>-0.0971</R12><R20>-0.9849</R20><R21>0.0168</R21><R22>-0.1721</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9214</X><Y>0.9214</Y><Z>2.1</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX77"><Properties>
+<string name="Name">trunk_oak_2_4</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-69.8786</X><Y>6.3809</Y><Z>-0.3571</Z><R00>-0.8827</R00><R01>-0.4663</R01><R02>0.0582</R02><R10>0</R10><R11>-0.1238</R11><R12>-0.9923</R12><R20>0.4699</R20><R21>-0.8759</R21><R22>0.1093</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.8929</X><Y>2.8929</Y><Z>2.2607</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX78"><Properties>
+<string name="Name">trunk_oak_2_40</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.3143</X><Y>15.1023</Y><Z>-0.4143</Z><R00>0.278</R00><R01>0.0962</R01><R02>-0.9558</R02><R10>0</R10><R11>-0.995</R11><R12>-0.1002</R12><R20>-0.9606</R20><R21>0.0279</R21><R22>-0.2766</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8429</X><Y>0.8429</Y><Z>2.0893</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX79"><Properties>
+<string name="Name">trunk_oak_2_41</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-60.5857</X><Y>15.3416</Y><Z>0.1893</Z><R00>0.3811</R00><R01>0.1485</R01><R02>-0.9125</R02><R10>0</R10><R11>-0.987</R11><R12>-0.1606</R12><R20>-0.9245</R20><R21>0.0612</R21><R22>-0.3761</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7679</X><Y>0.7679</Y><Z>2.0786</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX80"><Properties>
+<string name="Name">trunk_oak_2_42</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-58.9107</X><Y>15.5951</Y><Z>0.9357</Z><R00>0.4296</R00><R01>0.1003</R01><R02>-0.8974</R02><R10>0</R10><R11>-0.9938</R11><R12>-0.1111</R12><R20>-0.903</R20><R21>0.0477</R21><R22>-0.4269</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6893</X><Y>0.6893</Y><Z>2.0643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX81"><Properties>
+<string name="Name">trunk_oak_2_43</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-57.2821</X><Y>15.8844</Y><Z>1.7607</Z><R00>0.4742</R00><R01>0.1773</R01><R02>-0.8624</R02><R10>0</R10><R11>-0.9795</R11><R12>-0.2014</R12><R20>-0.8804</R20><R21>0.0955</R21><R22>-0.4645</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6107</X><Y>0.6107</Y><Z>2.0536</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX82"><Properties>
+<string name="Name">trunk_oak_2_44</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-66.1786</X><Y>15.0987</Y><Z>-1.4929</Z><R00>-0.3097</R00><R01>0.6288</R01><R02>-0.7132</R02><R10>0</R10><R11>-0.7501</R11><R12>-0.6613</R12><R20>-0.9508</R20><R21>-0.2048</R21><R22>0.2323</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.4286</X><Y>1.4286</Y><Z>2.1071</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX83"><Properties>
+<string name="Name">trunk_oak_2_45</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-65.3179</X><Y>16.2451</Y><Z>-2.4536</Z><R00>-0.9581</R00><R01>0.1656</R01><R02>-0.2336</R02><R10>0</R10><R11>-0.8158</R11><R12>-0.5783</R12><R20>-0.2864</R20><R21>-0.5541</R21><R22>0.7817</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8357</X><Y>0.8357</Y><Z>2.1679</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX84"><Properties>
+<string name="Name">trunk_oak_2_46</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-64.825</X><Y>17.313</Y><Z>-3.9786</Z><R00>-0.9448</R00><R01>0.174</R01><R02>-0.2775</R02><R10>0</R10><R11>-0.8473</R11><R12>-0.5311</R12><R20>-0.3275</R20><R21>-0.5018</R21><R22>0.8006</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7571</X><Y>0.7571</Y><Z>2.1571</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX85"><Properties>
+<string name="Name">trunk_oak_2_47</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-64.35</X><Y>18.3094</Y><Z>-5.5571</Z><R00>-0.9692</R00><R01>0.1239</R01><R02>-0.2129</R02><R10>0</R10><R11>-0.8642</R11><R12>-0.5032</R12><R20>-0.2463</R20><R21>-0.4877</R21><R22>0.8376</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6786</X><Y>0.6786</Y><Z>2.1464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX86"><Properties>
+<string name="Name">trunk_oak_2_48</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-64.9714</X><Y>16.338</Y><Z>-1.9214</Z><R00>-0.3589</R00><R01>0.682</R01><R02>-0.6373</R02><R10>0</R10><R11>-0.6828</R11><R12>-0.7306</R12><R20>-0.9334</R20><R21>-0.2622</R21><R22>0.245</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.3286</X><Y>1.3286</Y><Z>2.0893</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX87"><Properties>
+<string name="Name">trunk_oak_2_49</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-64.1821</X><Y>17.638</Y><Z>-1.6571</Z><R00>0.9081</R00><R01>0.3236</R01><R02>-0.2657</R02><R10>0</R10><R11>-0.6346</R11><R12>-0.7728</R12><R20>-0.4187</R20><R21>0.7019</R21><R22>-0.5763</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7964</X><Y>0.7964</Y><Z>1.8929</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX88"><Properties>
+<string name="Name">trunk_oak_2_5</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-69.9357</X><Y>7.7987</Y><Z>-1.2679</Z><R00>-1</R00><R01>-0.0045</R01><R02>0.0065</R02><R10>0</R10><R11>-0.8231</R11><R12>-0.5678</R12><R20>0.0079</R20><R21>-0.5678</R21><R22>0.8231</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.8429</X><Y>1.8429</Y><Z>2.3786</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX89"><Properties>
+<string name="Name">trunk_oak_2_50</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-63.7</X><Y>18.9594</Y><Z>-0.7607</Z><R00>0.8452</R00><R01>0.433</R01><R02>-0.3134</R02><R10>0</R10><R11>-0.5864</R11><R12>-0.81</R12><R20>-0.5345</R20><R21>0.6846</R21><R22>-0.4956</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7429</X><Y>0.7429</Y><Z>1.8821</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX90"><Properties>
+<string name="Name">trunk_oak_2_51</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-63.2214</X><Y>20.2809</Y><Z>0.1393</Z><R00>0.9144</R00><R01>0.3122</R01><R02>-0.2577</R02><R10>0</R10><R11>-0.6366</R11><R12>-0.7712</R12><R20>-0.4048</R20><R21>0.7052</R21><R22>-0.5821</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6893</X><Y>0.6893</Y><Z>1.875</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX91"><Properties>
+<string name="Name">trunk_oak_2_52</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.75</X><Y>21.5773</Y><Z>1.0857</Z><R00>0.8743</R00><R01>0.3775</R01><R02>-0.3052</R02><R10>0</R10><R11>-0.6288</R11><R12>-0.7776</R12><R20>-0.4854</R20><R21>0.6798</R21><R22>-0.5497</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6393</X><Y>0.6393</Y><Z>1.8679</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX92"><Properties>
+<string name="Name">trunk_oak_2_53</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-63.8536</X><Y>17.6201</Y><Z>-2.45</Z><R00>-0.4911</R00><R01>0.6138</R01><R02>-0.6181</R02><R10>0</R10><R11>-0.7096</R11><R12>-0.7046</R12><R20>-0.8711</R20><R21>-0.346</R21><R22>0.3484</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.2286</X><Y>1.2286</Y><Z>2.075</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX93"><Properties>
+<string name="Name">trunk_oak_2_54</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.6357</X><Y>18.3701</Y><Z>-3.2571</Z><R00>-0.5968</R00><R01>0.1165</R01><R02>-0.7939</R02><R10>0</R10><R11>-0.9894</R11><R12>-0.1452</R12><R20>-0.8024</R20><R21>-0.0867</R21><R22>0.5905</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8214</X><Y>0.8214</Y><Z>1.9036</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX94"><Properties>
+<string name="Name">trunk_oak_2_55</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-61.3286</X><Y>18.5594</Y><Z>-4.2929</Z><R00>-0.6447</R00><R01>0.0618</R01><R02>-0.762</R02><R10>0</R10><R11>-0.9967</R11><R12>-0.0809</R12><R20>-0.7645</R20><R21>-0.0521</R21><R22>0.6425</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7571</X><Y>0.7571</Y><Z>1.8964</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX95"><Properties>
+<string name="Name">trunk_oak_2_56</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-60.075</X><Y>18.7737</Y><Z>-5.3893</Z><R00>-0.6734</R00><R01>0.1272</R01><R02>-0.7282</R02><R10>0</R10><R11>-0.9851</R11><R12>-0.1721</R12><R20>-0.7393</R20><R21>-0.1159</R21><R22>0.6634</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6929</X><Y>0.6929</Y><Z>1.8857</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX96"><Properties>
+<string name="Name">trunk_oak_2_57</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-58.8071</X><Y>18.9916</Y><Z>-6.4679</Z><R00>-0.6228</R00><R01>0.0685</R01><R02>-0.7794</R02><R10>0</R10><R11>-0.9962</R11><R12>-0.0875</R12><R20>-0.7824</R20><R21>-0.0545</R21><R22>0.6204</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6286</X><Y>0.6286</Y><Z>1.875</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX97"><Properties>
+<string name="Name">trunk_oak_2_58</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.7286</X><Y>18.8951</Y><Z>-2.9786</Z><R00>-0.3541</R00><R01>0.6781</R01><R02>-0.644</R02><R10>0</R10><R11>-0.6886</R11><R12>-0.7251</R12><R20>-0.9352</R20><R21>-0.2568</R21><R22>0.2439</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1286</X><Y>1.1286</Y><Z>2.0607</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX98"><Properties>
+<string name="Name">trunk_oak_2_59</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.2393</X><Y>20.3273</Y><Z>-3.5071</Z><R00>-0.9647</R00><R01>-0.2434</R01><R02>0.1002</R02><R10>0</R10><R11>-0.3807</R11><R12>-0.9247</R12><R20>0.2632</R20><R21>-0.8921</R21><R22>0.3673</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7821</X><Y>0.7821</Y><Z>1.9143</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX99"><Properties>
+<string name="Name">trunk_oak_2_6</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70</X><Y>9.013</Y><Z>-2.8321</Z><R00>-0.997</R00><R01>-0.0505</R01><R02>0.0585</R02><R10>0</R10><R11>-0.757</R11><R12>-0.6534</R12><R20>0.0772</R20><R21>-0.6515</R21><R22>0.7547</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.6214</X><Y>1.6214</Y><Z>2.3464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX100"><Properties>
+<string name="Name">trunk_oak_2_60</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.3571</X><Y>21.8987</Y><Z>-4.1321</Z><R00>-0.9944</R00><R01>-0.098</R01><R02>0.0392</R02><R10>0</R10><R11>-0.371</R11><R12>-0.9286</R12><R20>0.1056</R20><R21>-0.9234</R21><R22>0.369</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7214</X><Y>0.7214</Y><Z>1.9071</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX101"><Properties>
+<string name="Name">trunk_oak_2_61</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.4929</X><Y>23.438</Y><Z>-4.8179</Z><R00>-0.9646</R00><R01>-0.2344</R01><R02>0.1204</R02><R10>0</R10><R11>-0.4568</R11><R12>-0.8896</R12><R20>0.2635</R20><R21>-0.8581</R21><R22>0.4406</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6607</X><Y>0.6607</Y><Z>1.8964</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX102"><Properties>
+<string name="Name">trunk_oak_2_62</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-62.7214</X><Y>24.9809</Y><Z>-5.4821</Z><R00>-0.9157</R00><R01>-0.3728</R01><R02>0.1503</R02><R10>0</R10><R11>-0.374</R11><R12>-0.9274</R12><R20>0.4019</R20><R21>-0.8492</R21><R22>0.3424</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>1.8893</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX103"><Properties>
+<string name="Name">trunk_oak_2_63</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-61.6643</X><Y>20.2594</Y><Z>-3.3964</Z><R00>-0.3778</R00><R01>0.7454</R01><R02>-0.5492</R02><R10>0</R10><R11>-0.5931</R11><R12>-0.8051</R12><R20>-0.9259</R20><R21>-0.3042</R21><R22>0.2241</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0286</X><Y>1.0286</Y><Z>2.0464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX104"><Properties>
+<string name="Name">trunk_oak_2_64</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.5036</X><Y>11.4987</Y><Z>-0.7143</Z><R00>-0.6423</R00><R01>-0.763</R01><R02>0.0733</R02><R10>0</R10><R11>-0.0957</R11><R12>-0.9954</R12><R20>0.7665</R20><R21>-0.6393</R21><R22>0.0614</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.2821</X><Y>2.2821</Y><Z>2.1714</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX105"><Properties>
+<string name="Name">trunk_oak_2_65</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-71.1071</X><Y>12.9916</Y><Z>-1.1286</Z><R00>-0.5566</R00><R01>-0.5793</R01><R02>0.5955</R02><R10>0</R10><R11>-0.7168</R11><R12>-0.6973</R12><R20>0.8308</R20><R21>-0.3881</R21><R22>0.399</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.4464</X><Y>1.4464</Y><Z>2.1464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX106"><Properties>
+<string name="Name">trunk_oak_2_66</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-72.1643</X><Y>14.3201</Y><Z>-1.7714</Z><R00>-0.4773</R00><R01>-0.6727</R01><R02>0.5654</R02><R10>0</R10><R11>-0.6435</R11><R12>-0.7655</R12><R20>0.8787</R20><R21>-0.3654</R21><R22>0.3071</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.3357</X><Y>1.3357</Y><Z>2.1286</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX107"><Properties>
+<string name="Name">trunk_oak_2_67</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.3179</X><Y>15.5273</Y><Z>-1.6571</Z><R00>0.5234</R00><R01>-0.4771</R01><R02>0.706</R02><R10>0</R10><R11>-0.8285</R11><R12>-0.5599</R12><R20>0.8521</R20><R21>0.2931</R21><R22>-0.4337</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8464</X><Y>0.8464</Y><Z>2.05</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX108"><Properties>
+<string name="Name">trunk_oak_2_68</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-74.6</X><Y>16.4916</Y><Z>-0.8143</Z><R00>0.5743</R00><R01>-0.4122</R01><R02>0.7073</R02><R10>0</R10><R11>-0.864</R11><R12>-0.5035</R12><R20>0.8187</R20><R21>0.2891</R21><R22>-0.4962</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7679</X><Y>0.7679</Y><Z>2.0393</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX109"><Properties>
+<string name="Name">trunk_oak_2_69</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-75.8929</X><Y>17.4666</Y><Z>0</Z><R00>0.4863</R00><R01>-0.4998</R01><R02>0.7167</R02><R10>0</R10><R11>-0.8203</R11><R12>-0.572</R12><R20>0.8738</R20><R21>0.2782</R21><R22>-0.3989</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6857</X><Y>0.6857</Y><Z>2.0286</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX110"><Properties>
+<string name="Name">trunk_oak_2_7</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.5179</X><Y>9.6451</Y><Z>-4.2536</Z><R00>-0.827</R00><R01>0.0089</R01><R02>0.5622</R02><R10>0</R10><R11>-0.9999</R11><R12>0.0159</R12><R20>0.5622</R20><R21>0.0131</R21><R22>0.8269</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9964</X><Y>0.9964</Y><Z>1.875</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX111"><Properties>
+<string name="Name">trunk_oak_2_70</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-77.2286</X><Y>18.4201</Y><Z>0.7679</Z><R00>0.5105</R00><R01>-0.4112</R01><R02>0.7552</R02><R10>0</R10><R11>-0.8782</R11><R12>-0.4782</R12><R20>0.8599</R20><R21>0.2442</R21><R22>-0.4484</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6071</X><Y>0.6071</Y><Z>2.0143</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX112"><Properties>
+<string name="Name">trunk_oak_2_71</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.2321</X><Y>15.6559</Y><Z>-2.3857</Z><R00>-0.5171</R00><R01>-0.6015</R01><R02>0.6089</R02><R10>0</R10><R11>-0.7114</R11><R12>-0.7028</R12><R20>0.8559</R20><R21>-0.3634</R21><R22>0.3679</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.2214</X><Y>1.2214</Y><Z>2.1107</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX113"><Properties>
+<string name="Name">trunk_oak_2_72</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-74.3786</X><Y>16.9237</Y><Z>-3.0036</Z><R00>-0.4337</R00><R01>-0.6224</R01><R02>0.6516</R02><R10>0</R10><R11>-0.7231</R11><R12>-0.6908</R12><R20>0.9011</R20><R21>-0.2996</R21><R22>0.3136</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1107</X><Y>1.1107</Y><Z>2.0929</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX114"><Properties>
+<string name="Name">trunk_oak_2_73</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-74.75</X><Y>18.2487</Y><Z>-3.8786</Z><R00>-0.9358</R00><R01>0.2624</R01><R02>-0.2356</R02><R10>0</R10><R11>-0.668</R11><R12>-0.7442</R12><R20>-0.3527</R20><R21>-0.6964</R21><R22>0.625</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6571</X><Y>0.6571</Y><Z>2.0893</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX115"><Properties>
+<string name="Name">trunk_oak_2_74</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-75.5</X><Y>18.2559</Y><Z>-3.5107</Z><R00>-0.3843</R00><R01>-0.7157</R01><R02>0.5831</R02><R10>0</R10><R11>-0.6316</R11><R12>-0.7753</R12><R20>0.9232</R20><R21>-0.2979</R21><R22>0.2427</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9964</X><Y>0.9964</Y><Z>2.0786</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX116"><Properties>
+<string name="Name">trunk_oak_2_75</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.9786</X><Y>18.9487</Y><Z>-3.9607</Z><R00>-0.2362</R00><R01>0.0125</R01><R02>0.9716</R02><R10>0</R10><R11>-0.9999</R11><R12>0.0129</R12><R20>0.9717</R20><R21>0.0031</R21><R22>0.2361</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6643</X><Y>0.6643</Y><Z>2.1679</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX117"><Properties>
+<string name="Name">trunk_oak_2_76</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-78.8786</X><Y>18.8916</Y><Z>-4.3964</Z><R00>-0.2072</R00><R01>0.0461</R01><R02>0.9772</R02><R10>0</R10><R11>-0.9989</R11><R12>0.0471</R12><R20>0.9783</R20><R21>0.0098</R21><R22>0.207</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6</X><Y>0.6</Y><Z>2.1607</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX118"><Properties>
+<string name="Name">trunk_oak_2_77</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.6036</X><Y>19.6523</Y><Z>-3.8714</Z><R00>-0.2338</R00><R01>-0.7388</R01><R02>0.6321</R02><R10>0</R10><R11>-0.6501</R11><R12>-0.7598</R12><R20>0.9723</R20><R21>-0.1776</R21><R22>0.152</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8821</X><Y>0.8821</Y><Z>2.0607</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX119"><Properties>
+<string name="Name">trunk_oak_2_78</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.6821</X><Y>13.213</Y><Z>-0.7357</Z><R00>0.2426</R00><R01>-0.9605</R01><R02>0.1362</R02><R10>0</R10><R11>-0.1404</R11><R12>-0.9901</R12><R20>0.9701</R20><R21>0.2402</R21><R22>-0.0341</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>2.0821</X><Y>2.0821</Y><Z>2.1393</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX120"><Properties>
+<string name="Name">trunk_oak_2_8</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-71.3929</X><Y>9.5487</Y><Z>-5.6214</Z><R00>-0.8562</R00><R01>0.0534</R01><R02>0.5139</R02><R10>0</R10><R11>-0.9946</R11><R12>0.1033</R12><R20>0.5167</R20><R21>0.0885</R21><R22>0.8516</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8786</X><Y>0.8786</Y><Z>1.8571</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX121"><Properties>
+<string name="Name">trunk_oak_2_9</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-72.2143</X><Y>9.4451</Y><Z>-7.0179</Z><R00>-0.8677</R00><R01>0.0129</R01><R02>0.497</R02><R10>0</R10><R11>-0.9997</R11><R12>0.026</R12><R20>0.4971</R20><R21>0.0226</R21><R22>0.8674</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4284564779</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7571</X><Y>0.7571</Y><Z>1.8393</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX122"><Properties>
+<string name="Name">trunk_pine_2_1</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-25</X><Y>0.813</Y><Z>-0.0036</Z><R00>-0.9164</R00><R01>0.4003</R01><R02>-0.0033</R02><R10>0</R10><R11>-0.0082</R11><R12>-1</R12><R20>-0.4003</R20><R21>-0.9163</R21><R22>0.0075</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.4821</X><Y>1.4821</Y><Z>1.1679</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX123"><Properties>
+<string name="Name">trunk_pine_2_10</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9464</X><Y>8.8237</Y><Z>0.0893</Z><R00>0.8746</R00><R01>0.4842</R01><R02>-0.0239</R02><R10>0</R10><R11>-0.0494</R11><R12>-0.9988</R12><R20>-0.4848</R20><R21>0.8736</R21><R22>-0.0432</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1429</X><Y>1.1429</Y><Z>1.1143</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX124"><Properties>
+<string name="Name">trunk_pine_2_11</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9357</X><Y>9.713</Y><Z>0.1214</Z><R00>0.997</R00><R01>-0.0776</R01><R02>0.0024</R02><R10>0</R10><R11>-0.0314</R11><R12>-0.9995</R12><R20>0.0776</R20><R21>0.9965</R21><R22>-0.0313</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1071</X><Y>1.1071</Y><Z>1.1107</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX125"><Properties>
+<string name="Name">trunk_pine_2_12</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.925</X><Y>10.6023</Y><Z>0.1536</Z><R00>0.859</R00><R01>0.5113</R01><R02>-0.0241</R02><R10>0</R10><R11>-0.0471</R11><R12>-0.9989</R12><R20>-0.5119</R20><R21>0.8581</R21><R22>-0.0405</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0679</X><Y>1.0679</Y><Z>1.1036</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX126"><Properties>
+<string name="Name">trunk_pine_2_13</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.8964</X><Y>11.4916</Y><Z>0.1964</Z><R00>0.7753</R00><R01>0.6299</R01><R02>-0.0471</R02><R10>0</R10><R11>-0.0746</R11><R12>-0.9972</R12><R20>-0.6316</R20><R21>0.7731</R21><R22>-0.0579</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.0321</X><Y>1.0321</Y><Z>1.1</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX127"><Properties>
+<string name="Name">trunk_pine_2_14</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.8679</X><Y>12.3809</Y><Z>0.25</Z><R00>0.9592</R00><R01>0.2821</R01><R02>-0.0175</R02><R10>0</R10><R11>-0.0617</R11><R12>-0.9981</R12><R20>-0.2827</R20><R21>0.9574</R21><R22>-0.0592</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9929</X><Y>0.9929</Y><Z>1.0929</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX128"><Properties>
+<string name="Name">trunk_pine_2_15</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.8571</X><Y>13.2701</Y><Z>0.3036</Z><R00>0.9998</R00><R01>0.0176</R01><R02>-0.0011</R02><R10>0</R10><R11>-0.061</R11><R12>-0.9981</R12><R20>-0.0176</R20><R21>0.998</R21><R22>-0.061</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9571</X><Y>0.9571</Y><Z>1.0857</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX129"><Properties>
+<string name="Name">trunk_pine_2_16</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.8464</X><Y>14.1559</Y><Z>0.3571</Z><R00>0.9203</R00><R01>0.3904</R01><R02>-0.025</R02><R10>0</R10><R11>-0.064</R11><R12>-0.9979</R12><R20>-0.3912</R20><R21>0.9184</R21><R22>-0.0589</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.9179</X><Y>0.9179</Y><Z>1.0821</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX130"><Properties>
+<string name="Name">trunk_pine_2_17</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.825</X><Y>15.0451</Y><Z>0.4179</Z><R00>0.9681</R00><R01>0.2498</R01><R02>-0.0212</R02><R10>0</R10><R11>-0.0844</R11><R12>-0.9964</R12><R20>-0.2507</R20><R21>0.9646</R21><R22>-0.0817</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8821</X><Y>0.8821</Y><Z>1.075</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX131"><Properties>
+<string name="Name">trunk_pine_2_18</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.8036</X><Y>15.9309</Y><Z>0.5</Z><R00>0.9637</R00><R01>0.2655</R01><R02>-0.0276</R02><R10>0</R10><R11>-0.1033</R11><R12>-0.9946</R12><R20>-0.2669</R20><R21>0.9586</R21><R22>-0.0996</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8429</X><Y>0.8429</Y><Z>1.0714</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX132"><Properties>
+<string name="Name">trunk_pine_2_19</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.7857</X><Y>16.8166</Y><Z>0.5857</Z><R00>0.9875</R00><R01>0.1567</R01><R02>-0.0153</R02><R10>0</R10><R11>-0.0969</R11><R12>-0.9953</R12><R20>-0.1575</R20><R21>0.9829</R21><R22>-0.0957</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.8071</X><Y>0.8071</Y><Z>1.0643</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX133"><Properties>
+<string name="Name">trunk_pine_2_2</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9857</X><Y>1.7023</Y><Z>-0.0107</Z><R00>-0.4559</R00><R01>0.8897</R01><R02>-0.0252</R02><R10>0</R10><R11>-0.0283</R11><R12>-0.9996</R12><R20>-0.8901</R20><R21>-0.4557</R21><R22>0.0129</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.4429</X><Y>1.4429</Y><Z>1.1607</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX134"><Properties>
+<string name="Name">trunk_pine_2_20</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.7643</X><Y>17.7023</Y><Z>0.6786</Z><R00>0.9625</R00><R01>0.2694</R01><R02>-0.0303</R02><R10>0</R10><R11>-0.1116</R11><R12>-0.9937</R12><R20>-0.2711</R20><R21>0.9565</R21><R22>-0.1075</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7679</X><Y>0.7679</Y><Z>1.0607</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX135"><Properties>
+<string name="Name">trunk_pine_2_21</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.75</X><Y>18.588</Y><Z>0.7714</Z><R00>0.999</R00><R01>0.0453</R01><R02>-0.0049</R02><R10>0</R10><R11>-0.1078</R11><R12>-0.9942</R12><R20>-0.0455</R20><R21>0.9931</R21><R22>-0.1077</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.7321</X><Y>0.7321</Y><Z>1.0536</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX136"><Properties>
+<string name="Name">trunk_pine_2_22</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.7536</X><Y>19.4737</Y><Z>0.875</Z><R00>0.9902</R00><R01>-0.1388</R01><R02>0.0175</R02><R10>0</R10><R11>-0.1253</R11><R12>-0.9921</R12><R20>0.1399</R20><R21>0.9824</R21><R22>-0.1241</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6929</X><Y>0.6929</Y><Z>1.0464</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX137"><Properties>
+<string name="Name">trunk_pine_2_23</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.7679</X><Y>20.3559</Y><Z>0.9857</Z><R00>0.9969</R00><R01>-0.0782</R01><R02>0.0099</R02><R10>0</R10><R11>-0.1257</R11><R12>-0.9921</R12><R20>0.0788</R20><R21>0.989</R21><R22>-0.1253</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6571</X><Y>0.6571</Y><Z>1.0429</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX138"><Properties>
+<string name="Name">trunk_pine_2_24</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.775</X><Y>21.2416</Y><Z>1.0929</Z><R00>0.9959</R00><R01>-0.0899</R01><R02>0.0104</R02><R10>0</R10><R11>-0.1149</R11><R12>-0.9934</R12><R20>0.0905</R20><R21>0.9893</R21><R22>-0.1145</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6179</X><Y>0.6179</Y><Z>1.0357</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX139"><Properties>
+<string name="Name">trunk_pine_2_3</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.975</X><Y>2.5916</Y><Z>-0.0286</Z><R00>-0.9849</R00><R01>-0.1731</R01><R02>0.0035</R02><R10>0</R10><R11>-0.0204</R11><R12>-0.9998</R12><R20>0.1731</R20><R21>-0.9847</R21><R22>0.0201</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.4071</X><Y>1.4071</Y><Z>1.1536</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX140"><Properties>
+<string name="Name">trunk_pine_2_4</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9857</X><Y>3.4844</Y><Z>-0.05</Z><R00>-0.8881</R00><R01>-0.4594</R01><R02>0.0163</R02><R10>0</R10><R11>-0.0354</R11><R12>-0.9994</R12><R20>0.4597</R20><R21>-0.8875</R21><R22>0.0315</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.3679</X><Y>1.3679</Y><Z>1.15</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX141"><Properties>
+<string name="Name">trunk_pine_2_5</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9929</X><Y>4.3737</Y><Z>-0.0679</Z><R00>-0.9916</R00><R01>0.1291</R01><R02>-0.001</R02><R10>0</R10><R11>-0.0079</R11><R12>-1</R12><R20>-0.1291</R20><R21>-0.9916</R21><R22>0.0078</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.3321</X><Y>1.3321</Y><Z>1.1429</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX142"><Properties>
+<string name="Name">trunk_pine_2_6</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9964</X><Y>5.263</Y><Z>-0.0643</Z><R00>0.9304</R00><R01>-0.3666</R01><R02>0.0074</R02><R10>0</R10><R11>-0.0201</R11><R12>-0.9998</R12><R20>0.3667</R20><R21>0.9302</R21><R22>-0.0187</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.2929</X><Y>1.2929</Y><Z>1.1393</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX143"><Properties>
+<string name="Name">trunk_pine_2_7</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9929</X><Y>6.1523</Y><Z>-0.0357</Z><R00>0.9825</R00><R01>0.1862</R01><R02>-0.0079</R02><R10>0</R10><R11>-0.0422</R11><R12>-0.9991</R12><R20>-0.1864</R20><R21>0.9816</R21><R22>-0.0415</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.2571</X><Y>1.2571</Y><Z>1.1321</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX144"><Properties>
+<string name="Name">trunk_pine_2_8</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9857</X><Y>7.0451</Y><Z>0</Z><R00>0.962</R00><R01>0.2729</R01><R02>-0.0111</R02><R10>0</R10><R11>-0.0407</R11><R12>-0.9992</R12><R20>-0.2731</R20><R21>0.9612</R21><R22>-0.0391</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.2179</X><Y>1.2179</Y><Z>1.1286</Z></Vector3>
+</Properties></Item>
+<Item class="Part" referent="RBX145"><Properties>
+<string name="Name">trunk_pine_2_9</string>
+<bool name="Anchored">true</bool>
+<CoordinateFrame name="CFrame"><X>-24.9679</X><Y>7.9344</Y><Z>0.0429</Z><R00>0.903</R00><R01>0.4288</R01><R02>-0.0275</R02><R10>0</R10><R11>-0.064</R11><R12>-0.9979</R12><R20>-0.4297</R20><R21>0.9011</R21><R22>-0.0578</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283708964</Color3uint8>
+<token name="Material">272</token>
+<float name="Transparency">0</float>
+<token name="shape">1</token>
+<Vector3 name="size"><X>1.1821</X><Y>1.1821</Y><Z>1.1214</Z></Vector3>
+</Properties></Item>
+</Item>
+</roblox>

@@ -194,30 +194,53 @@ F.setSelection({ ground })
 F.setNumber("Height (studs)", 30)
 F.setNumber("Seed (0 = random)", 5)
 F.click("Plant tree")
-local branches, leaves = F.partsNamed("branch_"), F.partsNamed("leaves_")
-print(("tree: %d branches, %d leaf clusters"):format(#branches, #leaves))
-assert(#branches > 40 and #leaves > 20)
+local branches, canopy = F.partsNamed("branch_"), F.partsNamed("canopy")
+print(("tree: %d branch parts, %d canopy mesh(es)"):format(#branches, #canopy))
+assert(#branches > 40, "trunk and branches are native Parts")
+assert(#canopy == 1 and canopy[1]:IsA("MeshPart"), "the canopy is a single MeshPart")
+assert(canopy[1].meshVerts > 100 and canopy[1].meshTris > 200, "canopy mesh has real geometry")
+assert(canopy[1].Size.X > 10 and canopy[1].Size.Y > 5, "canopy is crown sized")
+assert(canopy[1].CFrame.c[2] > 10 and canopy[1].CFrame.c[2] < 40, "canopy sits up in the air")
 assert(F.status():find("Planted a oak"), F.status())
 local maxY = -1e9
 for _, p in ipairs(branches) do
   assert(p.Shape.Name == "Cylinder" and p.Material.Name == "Wood" and p.Size.X > 0)
-  -- Roblox cylinders run along local X: that axis is the branch direction, a unit vector
-  local c = p.CFrame.c
+  local c = p.CFrame.c   -- Roblox cylinders run along local X: that axis is the branch direction, a unit vector
   assert(approx(c[4] ^ 2 + c[7] ^ 2 + c[10] ^ 2, 1))
   maxY = math.max(maxY, c[2])
 end
-for _, p in ipairs(leaves) do assert(p.Shape.Name == "Block", "leaves are sharp-edged blocks, never balls") end
-for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("BasePart") then assert(d.Shape.Name ~= "Ball", "no sphere parts") end end
+for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("BasePart") and d.Shape then assert(d.Shape.Name ~= "Ball", "no sphere parts") end end
 assert(branches[1].CFrame.c[2] > 0 and branches[1].CFrame.c[2] < 6, "trunk stands on the selected ground (top at y=0)")
-assert(maxY > 20, "tree is tall")
--- the same seed grows the same tree; another species differs
-local nBranches = #branches
+assert(maxY > 12, "tree is tall")
+-- the same seed grows the same tree
+local nBranches, nTris = #branches, canopy[1].meshTris
 clear(); F.setSelection({ F.newPart("Ground", 0, -1, 0, 200, 2, 200) })
 F.click("Plant tree")
-assert(#F.partsNamed("branch_") == nBranches, "same seed, same tree")
+assert(#F.partsNamed("branch_") == nBranches and F.partsNamed("canopy")[1].meshTris == nTris, "same seed, same tree")
+-- when Studio refuses EditableMesh the tool says so and still plants something
+clear(); F.setSelection({ F.newPart("Ground", 0, -1, 0, 200, 2, 200) })
+FakeStudio.meshFails = true
+F.click("Plant tree")
+FakeStudio.meshFails = false
+local stand = F.partsNamed("canopy")
+assert(#stand == 1 and not stand[1]:IsA("MeshPart") and stand[1].Size.X > 10, "a Block stands in")
+assert(F.status():find("mesh creation failed"), F.status())
+assert(FakeStudio.lastWarning and FakeStudio.lastWarning:find("EditableMesh"))
+-- blocks mode: stacked slabs, all Blocks
+local cn = F.find("TextButton", function(d) return d.Text:find("Canopy", 1, true) end)
+cn.Activated:Fire(); assert(cn.Text:find("blocks"))
+clear(); F.setSelection({ F.newPart("Ground", 0, -1, 0, 200, 2, 200) })
+F.click("Plant tree")
+local slabs = F.partsNamed("leaves_")
+assert(#slabs > 20 and #F.partsNamed("canopy") == 0)
+for _, p in ipairs(slabs) do assert(p.Shape.Name == "Block") end
+-- other species
 local sp = F.find("TextButton", function(d) return d.Text:find("Species", 1, true) end)
 sp.Activated:Fire(); assert(sp.Text:find("pine"))
-clear(); F.click("Plant tree")
+cn.Activated:Fire(); assert(cn.Text:find("mesh"))
+clear(); F.setSelection({ F.newPart("Ground", 0, -1, 0, 200, 2, 200) })
+F.click("Plant tree")
 assert(F.status():find("Planted a pine"), F.status())
+assert(#F.partsNamed("canopy") == 1)
 
 print("plugin ok: decylinder, cut, dezfight, notclip, cam, tree")

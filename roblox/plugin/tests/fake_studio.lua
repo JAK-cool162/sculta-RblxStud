@@ -168,12 +168,36 @@ function Geometry:SubtractAsync(target, cutters, opts)
   u.IsUnion = true; u.CutCount = #cutters
   return { u }
 end
-local services = { Selection = Selection, ChangeHistoryService = History, RunService = RunService, GeometryService = Geometry }
+-- AssetService: EditableMesh -> MeshPart, recording what it was given
+Content = { fromObject = function(o) return o end }
+local Assets = {}
+function Assets:CreateEditableMesh()
+  local em = { verts = {}, tris = {} }
+  function em:AddVertex(v) table.insert(self.verts, v); return #self.verts end
+  function em:AddTriangle(a, b, c)
+    assert(self.verts[a] and self.verts[b] and self.verts[c], "triangle uses a vertex that was never added")
+    table.insert(self.tris, { a, b, c }); return #self.tris
+  end
+  return em
+end
+function Assets:CreateMeshPartAsync(em)
+  if FakeStudio.meshFails then error("EditableMesh is not enabled") end
+  local p = newInstance("MeshPart")
+  local lo, hi = { 1e9, 1e9, 1e9 }, { -1e9, -1e9, -1e9 }
+  for _, v in ipairs(em.verts) do
+    for i, k in ipairs({ "X", "Y", "Z" }) do lo[i] = math.min(lo[i], v[k]); hi[i] = math.max(hi[i], v[k]) end
+  end
+  p.Size = Vector3.new(hi[1] - lo[1], hi[2] - lo[2], hi[3] - lo[3])
+  p.meshVerts = #em.verts; p.meshTris = #em.tris
+  return p
+end
+function warn(...) FakeStudio.lastWarning = table.concat({ ... }, " ") end
+local services = { AssetService = Assets, Selection = Selection, ChangeHistoryService = History, RunService = RunService, GeometryService = Geometry }
 game = { GetService = function(_, n) return assert(services[n], "unknown service " .. n) end }
 
 -- the plugin object
 FakeStudio = { selection = function() return selection end, setSelection = function(t) selection = t end,
-  history = History, heartbeat = Heartbeat, geometry = Geometry, widgets = {}, toolbars = {} }
+  history = History, heartbeat = Heartbeat, geometry = Geometry, widgets = {}, toolbars = {}, meshFails = false }
 plugin = {
   CreateToolbar = function(_, name)
     local tb = { name = name, buttons = {} }

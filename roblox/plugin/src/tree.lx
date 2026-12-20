@@ -309,3 +309,62 @@ fn canopy(t: &Tree, p: &TreeParams, base: &V3, rng: &mut Rng) -> Vec<Slab> {
     }
     out
 }
+
+// ----------------------------------------------------------------------------- mesh canopy
+// The same anchors as `canopy`, but as one merged faceted mesh: lumpy icosahedron blobs for broadleaf trees, a
+// flat umbrella for acacia, stacked cone tiers for pine. Meant to sit on a trunk built from real Parts.
+fn canopy_mesh(t: &Tree, p: &TreeParams, base: &V3, rng: &mut Rng) -> Mesh {
+    let mut out = mesh_new();
+    if p.whorl {
+        let n = t.leaves.len();
+        let mut k = 0;
+        for l in &t.leaves {
+            let c = vadd(base, &l.pos);
+            let spacing = p.trunk_len * 0.1;
+            let yaw = rnd_range(rng, 0.0, 6.2832);
+            let tier = cone_mesh(rng, l.r * 1.05, l.r * 0.5, spacing * 1.5, 7, 0.09, yaw, &vadd(&c, &v3(0.0, -spacing * 0.35, 0.0)));
+            mesh_add(&mut out, &tier);
+            k += 1;
+        }
+        let _ = n;
+        return out;
+    }
+    let flat = p.species == "acacia";
+    let mut clumps: Vec<Clump> = Vec::new();
+    let reach = p.leaf_r * (if flat { 1.6 } else { 3.2 });
+    for l in &t.leaves {
+        let mut hit: int = -1;
+        for i in 0..clumps.len() {
+            if hit < 0 && vlen(&vsub(&clumps[i].pos, &l.pos)) < reach { hit = i as int; }
+        }
+        if hit < 0 {
+            clumps.push(Clump { pos: l.pos, r: l.r, n: 1 });
+        } else {
+            let c = &mut clumps[hit];
+            let n = (c.n + 1) as float;
+            c.pos = vadd(&vscale(&c.pos, (n - 1.0) / n), &vscale(&l.pos, 1.0 / n));
+            c.r = c.r.max(l.r);
+            c.n += 1;
+        }
+    }
+    for c in &clumps {
+        let r = c.r * (1.7 + 0.1 * ((c.n - 1).min(8) as float));
+        let centre = vadd(base, &c.pos);
+        let yaw = rnd_range(rng, 0.0, 6.2832);
+        if flat {
+            let m1 = lump_mesh(rng, r * 1.0, 1.3, 0.3, 1.15, 0.12, 1, yaw, &vadd(&centre, &v3(0.0, r * 0.15, 0.0)));
+            mesh_add(&mut out, &m1);
+        } else {
+            let m1 = lump_mesh(rng, r, 1.1, 0.88, 1.1, 0.16, 1, yaw, &vadd(&centre, &v3(0.0, r * 0.25, 0.0)));
+            mesh_add(&mut out, &m1);
+            let sats = if c.n > 2 { 2 } else { 1 };
+            for _ in 0..sats {
+                let a = rnd_range(rng, 0.0, 6.2832);
+                let off = v3(a.cos() * r * 0.85, -r * 0.1, a.sin() * r * 0.85);
+                let sm = lump_mesh(rng, r * rnd_range(rng, 0.5, 0.65), 1.0, 0.85, 1.0, 0.18, 0, a, &vadd(&centre, &off));
+                mesh_add(&mut out, &sm);
+            }
+        }
+    }
+    out
+}

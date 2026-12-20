@@ -95,6 +95,40 @@ function SculptHost.makePart(name, cf, size, color, material, shape, transparenc
 	return p
 end
 
+local lastMeshOk = true
+function SculptHost.meshOk() return lastMeshOk end
+
+-- A single MeshPart from raw triangles, through EditableMesh. API names are from the Roblox docs as I remember
+-- them and have not been run in real Studio: on any error a plain Block of the same size stands in.
+function SculptHost.makeMeshPart(name, verts, tris, cf, size, color, material, parent)
+	local part
+	local ok, err = pcall(function()
+		local assets = game:GetService("AssetService")
+		local em = assets:CreateEditableMesh()
+		local ids = {}
+		for i = 1, #verts // 3 do
+			ids[i] = em:AddVertex(Vector3.new(verts[i * 3 - 2], verts[i * 3 - 1], verts[i * 3]))
+		end
+		for i = 1, #tris // 3 do
+			em:AddTriangle(ids[tris[i * 3 - 2] + 1], ids[tris[i * 3 - 1] + 1], ids[tris[i * 3] + 1])
+		end
+		part = assets:CreateMeshPartAsync(Content.fromObject(em))
+	end)
+	lastMeshOk = ok and part ~= nil
+	if not lastMeshOk then
+		warn("[Sculpt] could not build a MeshPart (" .. tostring(err) .. "); using a Block instead")
+		part = Instance.new("Part")
+		part.Size = Vector3.new(size[1], size[2], size[3])
+	end
+	part.Name = name
+	part.Anchored = true
+	part.CFrame = CFrame.new(cf[1], cf[2], cf[3], cf[4], cf[5], cf[6], cf[7], cf[8], cf[9], cf[10], cf[11], cf[12])
+	part.Color = Color3.new(color[1], color[2], color[3])
+	part.Material = tokenMaterial(material)
+	part.Parent = parent
+	return part
+end
+
 function SculptHost.setCFrame(p, cf)
 	p.CFrame = CFrame.new(cf[1], cf[2], cf[3], cf[4], cf[5], cf[6], cf[7], cf[8], cf[9], cf[10], cf[11], cf[12])
 end

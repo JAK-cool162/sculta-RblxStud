@@ -1,0 +1,47 @@
+// uses: tree
+fn main() {
+    let mut rng = rng_new(3);
+    let p0 = v3(0.0, 0.0, 0.0);
+    // plain icosahedron and one split level: right counts, watertight, outward winding
+    let a = ico_unit(0);
+    let b = ico_unit(1);
+    assert_eq!(a.v.len(), 12); assert_eq!(mesh_tris(&a), 20);
+    assert_eq!(b.v.len(), 42); assert_eq!(mesh_tris(&b), 80);
+    assert!(mesh_watertight(&a) && mesh_watertight(&b));
+    assert!(mesh_volume(&a) > 2.5 && mesh_volume(&b) > mesh_volume(&a));
+    for sub in 0..2 {
+        for _ in 0..20 {
+            let r = rnd_range(&mut rng, 1.0, 5.0);
+            let m = lump_mesh(&mut rng, r, 1.2, 0.8, 1.0, 0.25, sub, rnd_range(&mut rng, 0.0, 6.28), &v3(3.0, 4.0, 5.0));
+            assert!(mesh_watertight(&m));
+            assert!(mesh_volume(&m) > 0.0);                          // wound outward
+            let (lo, hi) = mesh_bounds(&m);
+            assert!(hi.y - lo.y < 2.0 * r * 0.8 * 1.3 && hi.y - lo.y > 2.0 * r * 0.8 * 0.5);
+            assert!(lo.y > 4.0 - r && hi.y < 4.0 + r);
+        }
+    }
+    // a lump is not a sphere: its corners are not all the same distance from the centre
+    let m = lump_mesh(&mut rng, 2.0, 1.0, 1.0, 1.0, 0.2, 0.0 as int, 0.0, &p0);
+    let mut lo = 100.0; let mut hi = 0.0;
+    for q in &m.v { let d = vlen(q); if d < lo { lo = d; } if d > hi { hi = d; } }
+    assert!(hi - lo > 0.3);
+    // cone tiers: closed, outward, and the top is where it should be
+    for n in 5..10 {
+        let c = cone_mesh(&mut rng, 3.0, 1.0, 1.5, n, 0.1, 0.4, &v3(0.0, 2.0, 0.0));
+        assert!(mesh_watertight(&c));
+        assert!(mesh_volume(&c) > 0.0);
+        let (lo, hi) = mesh_bounds(&c);
+        assert!((lo.y - 2.0).abs() < 0.0001 && (hi.y - 3.5).abs() < 0.0001);
+        assert_eq!(mesh_tris(&c), n * 4);
+    }
+    // merging shifts indices
+    let mut big = mesh_new();
+    mesh_add(&mut big, &a); mesh_add(&mut big, &b);
+    assert_eq!(big.v.len(), 54); assert_eq!(mesh_tris(&big), 100); assert!(mesh_watertight(&big));
+    // determinism
+    let mut r1 = rng_new(9); let mut r2 = rng_new(9);
+    let x = lump_mesh(&mut r1, 2.0, 1.0, 1.0, 1.0, 0.2, 1, 0.5, &p0);
+    let y = lump_mesh(&mut r2, 2.0, 1.0, 1.0, 1.0, 0.2, 1, 0.5, &p0);
+    for i in 0..x.v.len() { assert!(vlen(&vsub(&x.v[i], &y.v[i])) < 0.0000001); }
+    println!("lump ok");
+}
