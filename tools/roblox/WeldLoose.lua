@@ -2,7 +2,8 @@
 --
 -- Select the car Model, then paste this into the Command Bar (View > Command Bar) and press Enter.
 -- Every part that is not joined to anything yet is welded to its wheel (if its name, or a parent's name,
--- contains wheel_FL / wheel_FR / wheel_RL / wheel_RR) or else to the body. Use it after dragging the
+-- contains wheel_FL / wheel_FR / wheel_RL / wheel_RR), to its door (door_FL / door_FR / door_RL / door_RR)
+-- or else to the body. Use it after dragging the
 -- MeshParts from Import 3D into a car rigged by rig.py. The drive rig also does this by itself when the game
 -- starts; the animation rig needs it before you open the Animation Editor.
 
@@ -37,6 +38,10 @@ local function targetFor(part: Instance): BasePart
 		for _, corner in CORNERS do
 			if string.find(lower, "wheel_" .. string.lower(corner), 1, true) then
 				return rig:FindFirstChild("Wheel_" .. corner) :: BasePart
+			end
+			local doorRoot = rig:FindFirstChild("DoorRoot_" .. corner)
+			if doorRoot and string.find(lower, "door_" .. string.lower(corner), 1, true) then
+				return doorRoot :: BasePart
 			end
 		end
 		node = node.Parent

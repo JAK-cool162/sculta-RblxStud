@@ -97,14 +97,70 @@ def wheel_corner(name):
     return None
 
 
-def build(root, mode="drive", meshes=(), stud_m=rc.STUD_M):
-    # ---- geometry of body and wheels, from the parts and any mesh files -------------------------------
+def door_corner(name):
+    low = name.lower()
+    for c in CORNERS:
+        if f"door_{c.lower()}" in low:
+            return c
+    return None
+
+
+def rotate_about(P, point, axis, angle):
+    """Rodrigues rotation of points P about the line through `point` along unit `axis`."""
+    v = P - point
+    k = axis / np.linalg.norm(axis)
+    c, s = np.cos(angle), np.sin(angle)
+    return point + v * c + np.cross(k, v) * s + np.outer(v @ k, k) * (1 - c)
+
+
+def axis_frame(x):
+    """Right-handed rotation whose X axis is the unit vector x."""
+    x = x / np.linalg.norm(x)
+    helper = np.array([0.0, 1.0, 0.0]) if abs(x[1]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    y = np.cross(helper, x)
+    y /= np.linalg.norm(y)
+    return np.column_stack([x, y, np.cross(x, y)])
+
+
+def door_hinges(door_tris, local, world, Rc, style, open_deg):
+    """Hinge point, opening axis (world, signed so a positive angle opens) and prompt point per door."""
+    out = {}
+    for c, tris in door_tris.items():
+        if not tris:
+            continue
+        L = local(np.concatenate(tris).reshape(-1, 3))
+        lo, hi = L.min(0), L.max(0)
+        side = 1.0 if L[:, 0].mean() > 0 else -1.0
+        x_out = hi[0] if side > 0 else lo[0]
+        if style == "scissor":
+            # low at the front edge, turning about the car's sideways axis: the door swings up
+            hinge_l = np.array([(lo[0] + hi[0]) / 2, lo[1] + 0.35 * (hi[1] - lo[1]), lo[2]])
+            axis_l = np.array([1.0, 0.0, 0.0])
+            opens = lambda before, after: after[:, 1].mean() > before[:, 1].mean()
+        else:
+            # front edge, outer side, turning about the vertical: the back of the door swings out
+            hinge_l = np.array([x_out, (lo[1] + hi[1]) / 2, lo[2]])
+            axis_l = np.array([0.0, 1.0, 0.0])
+            opens = lambda before, after: np.abs(after[:, 0]).mean() > np.abs(before[:, 0]).mean()
+        if not opens(L, rotate_about(L, hinge_l, axis_l, np.radians(open_deg))):
+            axis_l = -axis_l
+        prompt_l = np.array([x_out, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2])
+        out[c] = {"hinge": world(hinge_l), "axis": Rc @ axis_l, "prompt": world(prompt_l), "side": side}
+    return out
+
+
+def build(root, mode="drive", meshes=(), stud_m=rc.STUD_M, door_style="swing"):
+    # ---- geometry of body, wheels and doors, from the parts and any mesh files -------------------------
     body_tris, wheel_tris = [], {c: [] for c in CORNERS}
+    door_tris = {c: [] for c in CORNERS}
     visual = list(collect(root))
     for grp, p in visual:
         t = rc.part_triangles(p)
         c = wheel_corner(grp) or wheel_corner(p.name)
         (wheel_tris[c] if c else body_tris).append(t)
+        d = door_corner(grp) or door_corner(p.name)
+        if d:
+            door_tris[d].append(t)
     mesh_groups = []  # (name, triangles) of MeshParts that will be dropped in later
     for path in meshes:
         parts, _ = rc.load_glb(path, stud_m)
@@ -112,6 +168,9 @@ def build(root, mode="drive", meshes=(), stud_m=rc.STUD_M):
             c = wheel_corner(mp.name)
             (wheel_tris[c] if c else body_tris).append(mp.tris)
             mesh_groups.append((mp.name, mp.tris))
+            d = door_corner(mp.name)
+            if d:
+                door_tris[d].append(mp.tris)
     missing = [c for c in CORNERS if not wheel_tris[c]]
     if missing:
         raise SystemExit(f"no wheel_{', wheel_'.join(missing)} found: name the wheels wheel_FL/FR/RL/RR "
@@ -183,10 +242,17 @@ def build(root, mode="drive", meshes=(), stud_m=rc.STUD_M):
         if c.startswith("F"):
             knuckles[c] = rigf.add(rig_part(f"Knuckle_{c}", centre[c], Rc, np.full(3, 0.3), massless=False))
 
-    # ---- visual parts: unanchored, no collision, joined to the body or their wheel ---------------------
+    # ---- doors: an invisible DoorRoot on each hinge that the door's parts are welded to --------------------
+    open_deg = 75.0 if door_style == "scissor" else 65.0
+    doors = door_hinges(door_tris, local, world, Rc, door_style, open_deg)
+    door_roots = {c: rigf.add(rig_part(f"DoorRoot_{c}", d["hinge"], axis_frame(d["axis"]), np.full(3, 1.0),
+                                       massless=False)) for c, d in doors.items()}
+
+    # ---- visual parts: unanchored, no collision, joined to the body, their wheel or their door ------------
     for grp, p in visual:
         c = wheel_corner(grp) or wheel_corner(p.name)
-        weld(colliders[c] if c else body_root, p)
+        d = door_corner(grp) or door_corner(p.name)
+        weld(colliders[c] if c else door_roots[d] if d in door_roots else body_root, p)
         p.set("bool", "Anchored", False)
         p.set("bool", "Massless", True)
         p.set("bool", "CanCollide", False)
@@ -210,6 +276,13 @@ def build(root, mode="drive", meshes=(), stud_m=rc.STUD_M):
             rigf.add(hinge(f"Axle_{c}", attachment(carrier, f"Axle_{c}", hub, Rc),
                            attachment(wheel, "Axle", hub, Rc), "Motor",
                            MotorMaxTorque=0.0, AngularVelocity=0.0))
+        for c, d in doors.items():
+            frame = axis_frame(d["axis"])  # X axis = opening axis: a positive TargetAngle opens the door
+            rigf.add(hinge(f"Door_{c}", attachment(hull, f"Door_{c}", d["hinge"], frame),
+                           attachment(door_roots[c], "Hinge", d["hinge"], frame), "Servo",
+                           ServoMaxTorque=20000.0, AngularSpeed=2.5, TargetAngle=0.0,
+                           LimitsEnabled=True, LowerAngle=-1.0, UpperAngle=open_deg + 15.0))
+            attachment(door_roots[c], "DoorPrompt", d["prompt"], frame)
         # constraints do not stop the parts they join from colliding: keep wheels and hull apart
         for c in CORNERS:
             rigf.add(rc.Inst("NoCollisionConstraint", f"NoCollide_{c}",
@@ -222,7 +295,7 @@ def build(root, mode="drive", meshes=(), stud_m=rc.STUD_M):
         config.add(value("NumberValue", "MaxSpeed", 60), value("NumberValue", "Torque", 20000),
                    value("NumberValue", "BrakeTorque", 8000), value("NumberValue", "SteerAngle", 30),
                    value("StringValue", "DriveWheels", "Rear"), value("NumberValue", "Direction", 1),
-                   value("NumberValue", "SteerDirection", 1))
+                   value("NumberValue", "SteerDirection", 1), value("NumberValue", "DoorOpenAngle", open_deg))
         source = open(os.path.join(HERE, "CarDrive.server.lua"), encoding="utf-8").read()
         script = rc.Inst("Script", "CarDrive", props=[("source", "Source", source)])
         added += [seat, config, script]
@@ -235,13 +308,46 @@ def build(root, mode="drive", meshes=(), stud_m=rc.STUD_M):
                 motor6d(f"Spin_{c}", knuckles[c], colliders[c], hub, Rc)
             else:
                 motor6d(f"Spin_{c}", hull, colliders[c], hub, Rc)
+        for c, d in doors.items():
+            motor6d(f"Door_{c}", hull, door_roots[c], d["hinge"], axis_frame(d["axis"]))
         controller = rc.Inst("AnimationController", "AnimationController")
         controller.add(rc.Inst("Animator", "Animator"))
         added.append(controller)
+        if doors:
+            anims = rc.Inst("Folder", "Animations")
+            anims.add(door_keyframes("DoorsOpen", list(doors), 0.0, open_deg),
+                      door_keyframes("DoorsClose", list(doors), open_deg, 0.0),
+                      rc.Inst("Animation", "DoorsOpenAnimation", props=[("raw", "AnimationId",
+                              '<Content name="AnimationId"><null></null></Content>')]),
+                      rc.Inst("Animation", "DoorsCloseAnimation", props=[("raw", "AnimationId",
+                              '<Content name="AnimationId"><null></null></Content>')]))
+            source = open(os.path.join(HERE, "CarDoors.server.lua"), encoding="utf-8").read()
+            added += [anims, rc.Inst("Script", "CarDoors", props=[("source", "Source", source)])]
 
     root.children = added + [rigf] + root.children
     root.set("ref", "PrimaryPart", hull)
-    return root, {"forward": forward, "right": right, "radius": {c: colliders[c].get("size")[1] / 2 for c in CORNERS}}
+    return root, {"forward": forward, "right": right, "radius": {c: colliders[c].get("size")[1] / 2 for c in CORNERS},
+                  "doors": doors, "open_deg": open_deg}
+
+
+def door_keyframes(name, corners, start_deg, end_deg, length=0.8):
+    """KeyframeSequence turning every door joint from start_deg to end_deg about its hinge (the joint's X)."""
+    def rx(deg):
+        a = np.radians(deg)
+        return np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+
+    seq = rc.Inst("KeyframeSequence", name, props=[("bool", "Loop", False), ("token", "Priority", 2)])
+    for t, deg, label in ((0.0, start_deg, "Start"), (length, end_deg, "End")):
+        kf = seq.add(rc.Inst("Keyframe", label, props=[("float", "Time", t)]))
+        rootpose = kf.add(rc.Inst("Pose", "Hull", props=[("cframe", "CFrame", (np.zeros(3), np.eye(3))),
+                                                        ("float", "Weight", 0.0)]))
+        for c in corners:
+            # CubicV2 easing, in and out
+            rootpose.add(rc.Inst("Pose", f"DoorRoot_{c}", props=[("cframe", "CFrame", (np.zeros(3), rx(deg))),
+                                                                 ("float", "Weight", 1.0),
+                                                                 ("token", "EasingStyle", 5),
+                                                                 ("token", "EasingDirection", 2)]))
+    return seq
 
 
 def verify(path, tol=1e-4):
@@ -281,6 +387,26 @@ def verify(path, tol=1e-4):
             c1p, c1r = cframe(prop(item, "CoordinateFrame", "C1"))
             if np.linalg.norm((p0 + r0 @ c0p) - (p1 + r1 @ c1p)) > tol or np.abs(r0 @ c0r - r1 @ c1r).max() > tol:
                 problems.append(f"Motor6D {name}: C0 and C1 do not meet")
+    # animations: every Pose must name a part that a Motor6D joins to its parent Pose's part
+    names = {i: prop(i, "string", "Name").text for i in tree.iter("Item")}
+    joints = set()
+    for item in tree.iter("Item"):
+        if item.get("class") == "Motor6D":
+            p0, p1 = (refs[prop(item, "Ref", k).text] for k in ("Part0", "Part1"))
+            joints.add((names[p0], names[p1]))
+    part_names = {names[i] for i in tree.iter("Item") if i.get("class") in ("Part", "WedgePart", "MeshPart")}
+    for seq in (i for i in tree.iter("Item") if i.get("class") == "KeyframeSequence"):
+        for kf in seq.findall("Item"):
+            for rootpose in kf.findall("Item"):
+                if names[rootpose] not in part_names:
+                    problems.append(f"{names[seq]}: root pose {names[rootpose]} is not a part")
+                stack = [rootpose]
+                while stack:
+                    pose = stack.pop()
+                    for child in pose.findall("Item"):
+                        if (names[pose], names[child]) not in joints:
+                            problems.append(f"{names[seq]}: no Motor6D from {names[pose]} to {names[child]}")
+                        stack.append(child)
     return problems
 
 
@@ -288,6 +414,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("src"); ap.add_argument("dst")
     ap.add_argument("--mode", choices=["drive", "animate"], default="drive")
+    ap.add_argument("--doors", choices=["swing", "scissor"], default="swing",
+                    help="how doors named door_FL/FR/RL/RR open: swing out (default) or scissor up")
     ap.add_argument("--meshes", nargs="*", default=[], help="MeshPart .glb files that belong to this car")
     ap.add_argument("--stud-m", type=float, default=rc.STUD_M)
     a = ap.parse_args()
@@ -299,13 +427,14 @@ def main():
         roots = rc.read_rbxmx_tree(a.src)
     if len(roots) != 1 or roots[0].cls != "Model":
         raise SystemExit(f"{a.src}: expected one top-level Model")
-    root, info = build(roots[0], a.mode, a.meshes, a.stud_m)
+    root, info = build(roots[0], a.mode, a.meshes, a.stud_m, a.doors)
     rc.write_rbxmx(root, a.dst)
     problems = verify(a.dst)
     if problems:
         raise SystemExit(f"{a.dst}: rig check failed: " + "; ".join(problems[:10]))
     print(f"{a.dst}: {a.mode} rig, forward {np.round(info['forward'], 3).tolist()}, wheel radius "
           f"{min(info['radius'].values()):.2f}-{max(info['radius'].values()):.2f} studs, "
+          f"{len(info['doors'])} {a.doors} door(s), "
           f"{rc.count_parts(root)} parts" + (f"; drop the MeshParts from {', '.join(a.meshes)} into the Model"
                                              if a.meshes else ""))
 

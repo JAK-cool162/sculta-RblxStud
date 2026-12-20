@@ -364,6 +364,8 @@ def build(tris, thickness, merge=True, mat_ids=None):
     """
     if mat_ids is None:
         mat_ids = np.zeros(len(tris), int)
+    tris, parent = rc.fix_tjunctions(tris)
+    mat_ids = np.asarray(mat_ids)[parent]
     V, F = rc.weld(tris)
     n, area = rc.tri_normals(V[F])
     good = area > 1e-12

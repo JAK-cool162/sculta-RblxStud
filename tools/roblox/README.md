@@ -9,7 +9,7 @@ Python scripts that turn any `.glb` into something Roblox Studio can use: native
 | `t2p.py` | The whole model rebuilt from rotated **Parts and WedgeParts** | Everything as editable native parts, no meshes |
 | `blockify.py` | The model rebuilt from **loose blocks**: cylinders become stepped stacks | A voxel or brick look |
 | `secp.py` | **Native Parts where Roblox has the shape** (Block, Ball, Cylinder, Wedge); the rest as a MeshPart `.glb` | The fewest parts that still look right |
-| `rig.py` | The same `.rbxmx` with welds and wheel joints, either **drivable** (hinges, VehicleSeat, drive script) or **animatable** (Motor6Ds, AnimationController) | Making a car work in a game |
+| `rig.py` | The same `.rbxmx` with welds, wheel and door joints, either **drivable** (hinges, VehicleSeat, drive script, door prompts) or **animatable** (Motor6Ds, AnimationController, door animations) | Making a car work in a game |
 | `dezfight.py` | The same `.glb`, with every part except `body` pulled inward 1.5 mm | MeshPart imports with no faces shared between parts |
 | `check_zfight.py` | A report of coplanar overlapping faces between parts, for a `.glb` or `.rbxmx` | Checking any of the above |
 | `preview.py` | A `.glb` rebuilt from an `.rbxmx` (plus its meshes) | Viewing or rendering what Studio will build |
@@ -100,11 +100,22 @@ Both modes add these to the car Model:
 - **Animation Editor:** an AnimationController with an Animator, and an anchored Hull, so the car opens in the Animation Editor. You can animate the body bouncing or rolling, the wheels spinning and the steering, then play it with `AnimationController.Animator:LoadAnimation(...)`.
 - **Mesh wheels:** if the wheels are MeshParts, drop them into the Model, select the Model, and run [`WeldLoose.lua`](WeldLoose.lua) in the Command Bar. That welds them in edit mode so they follow the joints.
 
+**Doors.** Parts named `door_FL`, `door_FR`, `door_RL` or `door_RR` (or starting with those, such as `door_FL_glass`) each make one door.
+
+- **Hinge:** `rig.py` puts the hinge on the door's front edge. With `--doors swing` (the default) it is on the outer side, on a vertical axis, so the back of the door swings out. With `--doors scissor` it sits low at the front on a sideways axis, so the door swings up. The turning direction is worked out so a positive angle always opens.
+- **Parts:** each door's parts are welded to an invisible `Rig/DoorRoot_*`.
+- **Drive mode:** a servo hinge (`Rig/Door_*`) and an **Open door / Close door** prompt on key F. `Config/DoorOpenAngle` sets the angle: 65° for swing doors, 75° for scissor doors.
+- **Animate mode:**
+  - a Motor6D (`Door_*`)
+  - an `Animations` folder with the `DoorsOpen` and `DoorsClose` KeyframeSequences, plus `DoorsOpenAnimation` and `DoorsCloseAnimation` (Animation objects for the published ids)
+  - the [`CarDoors`](CarDoors.server.lua) script: a prompt (E) that opens and closes every door. It plays the published animations, and in a Studio play test it plays the KeyframeSequences directly.
+
 `rig.py` checks every rig it writes:
 
 - every reference points at an instance in the file
 - each hinge's two attachments sit at the same point with the same axis
 - each Motor6D's `C0` and `C1` meet
+- every Pose in an animation names a part that a Motor6D joins to the part of the Pose above it
 
 ## Importing into Roblox Studio
 
@@ -148,5 +159,5 @@ How the panel builders avoid overlaps:
   - DeZfight
 - **File format:** every `.rbxmx` has been parsed with Rojo's `rbx_xml` library with unknown properties set to fail. Each property maps to the real Roblox one: `Size`, `CFrame`, `Color`, `Material`, `Shape`, `Transparency`, `Anchored`, `WorldPivotData`.
 - **WedgePart orientation** matches the standard Roblox triangle-drawing method.
-- **Rigs:** checked by `rig.py` on every write and covered by tests (drive, animate, a rotated car, a tampered file, missing wheels). Both Luau scripts parse under StyLua's Luau grammar.
+- **Rigs:** checked by `rig.py` on every write. Tests cover drive and animate rigs, a rotated car, swing and scissor doors opening the right way, door animations, a tampered joint, a tampered animation, and missing wheels. All three Luau scripts parse under StyLua's Luau grammar.
 - **Not yet checked:** the files haven't been opened in Roblox Studio yet, and the driving hasn't been tried in Roblox physics. The motor and steering signs follow Roblox's right-hand rule for hinges. If a car drives or steers the wrong way, set `Direction` or `SteerDirection` to −1. Speeds and torques are reasonable starting points; tune them in `Config`.

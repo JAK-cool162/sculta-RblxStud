@@ -262,9 +262,14 @@ class Files(unittest.TestCase):
             self.assertEqual(subprocess.run(base + [dst], capture_output=True).returncode, 0)
 
 
-def toy_car(R=np.eye(3), at=(0, 0, 0)):
+def toy_car(R=np.eye(3), at=(0, 0, 0), doors=False):
     """A body box and four wheels named like the converters name them; forward is R @ (0, 0, -1)."""
     root = rc.model("Toy")
+    if doors:
+        for c, (x, z) in {"FL": (-3.1, -1.5), "FR": (3.1, -1.5)}.items():
+            d = rc.model(f"door_{c}")
+            d.children.append(rc.part(f"door_{c}", np.array([x, 2.6, z]), np.eye(3), [0.2, 1.8, 3.0], RED))
+            root.children.append(d)
     body = rc.model("body")
     body.children.append(rc.part("body", np.array([0, 2.5, 0]), np.eye(3), [6, 2, 14], RED))
     seats = rc.model("seats")
@@ -285,12 +290,12 @@ def toy_car(R=np.eye(3), at=(0, 0, 0)):
 
 
 class Rig(unittest.TestCase):
-    def rig_file(self, mode, R=np.eye(3), at=(0, 0, 0)):
+    def rig_file(self, mode, R=np.eye(3), at=(0, 0, 0), doors=False, style="swing"):
         d = tempfile.mkdtemp()
         src, dst = os.path.join(d, "toy.rbxmx"), os.path.join(d, f"toy.{mode}.rbxmx")
-        rc.write_rbxmx(toy_car(R, at), src)
+        rc.write_rbxmx(toy_car(R, at, doors), src)
         (root,) = rc.read_rbxmx_tree(src)
-        root, info = rig.build(root, mode)
+        root, info = rig.build(root, mode, door_style=style)
         rc.write_rbxmx(root, dst)
         return dst, info
 
@@ -340,6 +345,52 @@ class Rig(unittest.TestCase):
         k = text.index("</X>", j)
         open(path, "w").write(text[:j] + "<X>0.5" + text[k:])
         self.assertTrue(any("hinge" in p for p in rig.verify(path)))
+
+    def door_points(self, info, corner):
+        return np.array([[x, y, z] for x in ((-3.2, -3.0) if corner == "FL" else (3.0, 3.2))
+                         for y in (1.7, 3.5) for z in (-3.0, 0.0)])
+
+    def test_swing_doors_open_outward(self):
+        path, info = self.rig_file("drive", doors=True)
+        self.assertEqual(rig.verify(path), [])
+        self.assertEqual(sorted(info["doors"]), ["FL", "FR"])
+        for c, d in info["doors"].items():
+            np.testing.assert_allclose(abs(d["axis"] @ [0, 1, 0]), 1, atol=1e-9)  # vertical hinge
+            self.assertAlmostEqual(d["hinge"][2], -3.0, places=6)  # at the door's front edge
+            P = self.door_points(info, c)
+            opened = rig.rotate_about(P, d["hinge"], d["axis"], np.radians(60))
+            self.assertGreater(np.abs(opened[:, 0]).mean(), np.abs(P[:, 0]).mean())
+        cls = self.classes(path)
+        self.assertEqual(cls.count("HingeConstraint"), 6 + 2)
+        tree = ET.parse(path).getroot()
+        src = [e.text for e in tree.iter("ProtectedString")][0]
+        self.assertIn("Open door", src)
+
+    def test_scissor_doors_open_upward(self):
+        path, info = self.rig_file("drive", doors=True, style="scissor")
+        self.assertEqual(rig.verify(path), [])
+        for c, d in info["doors"].items():
+            np.testing.assert_allclose(abs(d["axis"] @ [1, 0, 0]), 1, atol=1e-9)  # sideways hinge
+            P = self.door_points(info, c)
+            opened = rig.rotate_about(P, d["hinge"], d["axis"], np.radians(70))
+            self.assertGreater(opened[:, 1].mean(), P[:, 1].mean() + 0.5)
+
+    def test_door_animations(self):
+        path, info = self.rig_file("animate", doors=True)
+        self.assertEqual(rig.verify(path), [])
+        tree = ET.parse(path).getroot()
+        seqs = {i.find("Properties/string[@name='Name']").text: i for i in tree.iter("Item")
+                if i.get("class") == "KeyframeSequence"}
+        self.assertEqual(sorted(seqs), ["DoorsClose", "DoorsOpen"])
+        poses = [p.find("Properties/string[@name='Name']").text for p in seqs["DoorsOpen"].iter("Item")
+                 if p.get("class") == "Pose"]
+        self.assertEqual(sorted(set(poses)), ["DoorRoot_FL", "DoorRoot_FR", "Hull"])
+        self.assertEqual(self.classes(path).count("Motor6D"), 7 + 2)
+        # a pose that names a part with no joint is caught
+        text = open(path).read().replace('<string name="Name">DoorRoot_FL</string><CoordinateFrame name="CFrame">',
+                                         '<string name="Name">Nowhere</string><CoordinateFrame name="CFrame">', 1)
+        open(path, "w").write(text)
+        self.assertTrue(any("Nowhere" in p for p in rig.verify(path)))
 
     def test_missing_wheels_is_an_error(self):
         root = toy_car()

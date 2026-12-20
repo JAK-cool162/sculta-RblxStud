@@ -27,9 +27,9 @@ _hollow = _shell | cut(_cav)
 # ---- Glass: windscreen, rear screen, four side windows (B-pillar between)
 _ws = front([(-0.76,0.92),(0.76,0.92),(0.63,1.28),(-0.63,1.28)], 0.0, 1.2)
 _rw = front([(-0.76,0.93),(0.76,0.93),(0.63,1.28),(-0.63,1.28)], -2.2, -1.2)
-_sw = [side([(0.60,0.93),(0.00,1.28),(-0.44,1.28),(-0.44,0.93)], 3), side([(-0.54,0.93),(-0.54,1.28),(-1.08,1.28),(-1.42,0.93)], 3)]
+_sw = [side([(0.57,0.93),(-0.03,1.28),(-0.44,1.28),(-0.44,0.93)], 3), side([(-0.54,0.93),(-0.54,1.28),(-1.08,1.28),(-1.42,0.93)], 3)]
 _win = [_ws, _rw] + _sw
-glass = _hollow | intersect(_win)
+glass = _hollow | intersect([_ws, _rw])
   | mat("glass", color=(0.62,0.80,0.90), alpha=0.35, roughness=0.05)
 
 # ---- Trim pieces (each is also cut out of the body so faces meet cleanly)
@@ -48,10 +48,22 @@ _mir = [union([slab(0.66, 0.74, 0.84, 0.93, 0.875, 0.91), slab(0.63, 0.74, 0.91,
 _hdl = pair(0.12, 0.26, 0.872, 0.895, 0.80, 0.83) + pair(-0.98, -0.84, 0.872, 0.895, 0.80, 0.83)
 _fp = slab(2.40, 2.475, -0.18, 0.18, 0.35, 0.47)
 _rp = slab(-2.38, -2.30, -0.20, 0.20, 0.55, 0.72)
-_groove = pair(0.614, 0.626, 0.872, 0.95, 0.40, 0.88) + pair(-0.496, -0.484, 0.872, 0.95, 0.40, 0.88) + pair(-1.506, -1.494, 0.872, 0.95, 0.40, 0.88)
+
+# ---- Doors: each door's outline is cut out of the body; the door itself is the same outline 6 mm smaller,
+# which leaves a real 12 mm panel gap. A door is its panel, window glass, handle and trim, all named door_XX*
+def doorvol(p, y) = side(p, 0.56) | move(0, y, 0)
+_fb_out = [(0.63,0.40),(0.63,0.92),(0.02,1.33),(-0.49,1.33),(-0.49,0.40)]
+_fb_in = [(0.624,0.406),(0.624,0.9168),(0.0182,1.324),(-0.484,1.324),(-0.484,0.406)]
+_rb_out = [(-0.49,0.40),(-0.49,1.33),(-1.12,1.33),(-1.50,0.92),(-1.50,0.40)]
+_rb_in = [(-0.496,0.406),(-0.496,1.324),(-1.1174,1.324),(-1.494,0.9176),(-1.494,0.406)]
+_cut_doors = [doorvol(_fb_out, 0.92), doorvol(_fb_out, -0.92), doorvol(_rb_out, 0.92), doorvol(_rb_out, -0.92)]
+_v_FL = doorvol(_fb_in, 0.92)
+_v_FR = doorvol(_fb_in, -0.92)
+_v_RL = doorvol(_rb_in, 0.92)
+_v_RR = doorvol(_rb_in, -0.92)
 
 body = _hollow | cut(_win) | cut(_wells)
-  | cut(_hl + _ind + [_gr] + _tl + _rv + [_fb, _rb, _rock] + _strip + _mir + _hdl + [_rp] + _groove)
+  | cut(_hl + _ind + [_gr] + _tl + _rv + [_fb, _rb, _rock] + _strip + _mir + [_rp] + _cut_doors)
   | mat("paint", color=(0.55,0.76,0.90), roughness=0.35, metallic=0.1)
 
 headlights = _shell | intersect(_hl)
@@ -70,8 +82,29 @@ bumpers = union([_fb, _rb]) | cut(_fp)
 plates = union([_fp, _rp | intersect(_shell)])
   | mat("plate", color=(0.97,0.97,0.97), roughness=0.6)
 rockers = _rock | mat("rocker", color=(0.45,0.46,0.48), metallic=0.5, roughness=0.45)
-side_trim = union(_strip) | mat("chrome", color=(0.88,0.90,0.93), metallic=1.0, roughness=0.15)
-door_handles = union(_hdl) | mat("chrome", color=(0.88,0.90,0.93), metallic=1.0, roughness=0.15)
+side_trim = union(_strip) | cut(_cut_doors) | mat("chrome", color=(0.88,0.90,0.93), metallic=1.0, roughness=0.15)
+
+def door_panel(v) = _hollow | cut(_wells) | intersect(v) | cut(_win + _hdl + _strip)
+  | mat("paint", color=(0.55,0.76,0.90), roughness=0.35, metallic=0.1)
+def door_glass(v) = _hollow | intersect(_sw) | intersect(v) | cut([_ws, _rw])
+  | mat("glass", color=(0.62,0.80,0.90), alpha=0.35, roughness=0.05)
+def door_chrome(v, m) = union(m) | intersect(v) | mat("chrome", color=(0.88,0.90,0.93), metallic=1.0, roughness=0.15)
+door_FL = door_panel(_v_FL)
+door_FL_glass = door_glass(_v_FL)
+door_FL_handle = door_chrome(_v_FL, _hdl)
+door_FL_trim = door_chrome(_v_FL, _strip)
+door_FR = door_panel(_v_FR)
+door_FR_glass = door_glass(_v_FR)
+door_FR_handle = door_chrome(_v_FR, _hdl)
+door_FR_trim = door_chrome(_v_FR, _strip)
+door_RL = door_panel(_v_RL)
+door_RL_glass = door_glass(_v_RL)
+door_RL_handle = door_chrome(_v_RL, _hdl)
+door_RL_trim = door_chrome(_v_RL, _strip)
+door_RR = door_panel(_v_RR)
+door_RR_glass = door_glass(_v_RR)
+door_RR_handle = door_chrome(_v_RR, _hdl)
+door_RR_trim = door_chrome(_v_RR, _strip)
 mirrors = union(_mir) | mat("trim_black", color=(0.08,0.08,0.09), roughness=0.5)
 
 # ---- Interior
@@ -110,7 +143,22 @@ bumpers = bumpers | rot(0, 0, 90)
 plates = plates | rot(0, 0, 90)
 rockers = rockers | rot(0, 0, 90)
 side_trim = side_trim | rot(0, 0, 90)
-door_handles = door_handles | rot(0, 0, 90)
+door_FL = door_FL | rot(0, 0, 90)
+door_FL_glass = door_FL_glass | rot(0, 0, 90)
+door_FL_handle = door_FL_handle | rot(0, 0, 90)
+door_FL_trim = door_FL_trim | rot(0, 0, 90)
+door_FR = door_FR | rot(0, 0, 90)
+door_FR_glass = door_FR_glass | rot(0, 0, 90)
+door_FR_handle = door_FR_handle | rot(0, 0, 90)
+door_FR_trim = door_FR_trim | rot(0, 0, 90)
+door_RL = door_RL | rot(0, 0, 90)
+door_RL_glass = door_RL_glass | rot(0, 0, 90)
+door_RL_handle = door_RL_handle | rot(0, 0, 90)
+door_RL_trim = door_RL_trim | rot(0, 0, 90)
+door_RR = door_RR | rot(0, 0, 90)
+door_RR_glass = door_RR_glass | rot(0, 0, 90)
+door_RR_handle = door_RR_handle | rot(0, 0, 90)
+door_RR_trim = door_RR_trim | rot(0, 0, 90)
 mirrors = mirrors | rot(0, 0, 90)
 seats = seats | rot(0, 0, 90)
 dash = dash | rot(0, 0, 90)

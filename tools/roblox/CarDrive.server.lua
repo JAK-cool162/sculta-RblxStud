@@ -6,9 +6,11 @@
 --   Rig          Folder with Wheel_FL/FR/RL/RR (round colliders), Axle_* hinges (motors) and
 --                Steer_FL/FR hinges (servos)
 --   Config       NumberValue / StringValue children you can tune in the Explorer, even while playing
+--   Rig/Door_*   optional door hinges (servos) with a DoorRoot_* each; every door gets an Open/Close prompt (F)
 --
 -- Any part that is not welded yet when the game starts is welded on now: a part whose name (or a parent's
--- name) contains wheel_FL / wheel_FR / wheel_RL / wheel_RR goes on that wheel, everything else on the body.
+-- name) contains wheel_FL / wheel_FR / wheel_RL / wheel_RR goes on that wheel, one containing door_FL /
+-- door_FR / door_RL / door_RR on that door, everything else on the body.
 -- So MeshParts brought in later with Import 3D just need to be dropped into the car Model.
 
 local Players = game:GetService("Players")
@@ -68,13 +70,17 @@ for _, item in car:GetDescendants() do
 	end
 end
 
-local function wheelFor(part: Instance): BasePart?
+local function ownerFor(part: Instance): BasePart?
 	local node: Instance? = part
 	while node and node ~= car do
 		local lower = string.lower(node.Name)
 		for _, corner in CORNERS do
 			if string.find(lower, "wheel_" .. string.lower(corner), 1, true) then
 				return wheels[corner].collider
+			end
+			local doorRoot = rig:FindFirstChild("DoorRoot_" .. corner)
+			if doorRoot and string.find(lower, "door_" .. string.lower(corner), 1, true) then
+				return doorRoot :: BasePart
 			end
 		end
 		node = node.Parent
@@ -85,7 +91,7 @@ end
 for _, item in car:GetDescendants() do
 	if item:IsA("BasePart") and not joined[item] then
 		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = wheelFor(item) or bodyRoot
+		weld.Part0 = ownerFor(item) or bodyRoot
 		weld.Part1 = item
 		weld.Parent = item
 		item.Massless = true
@@ -156,7 +162,34 @@ seat:GetPropertyChangedSignal("Occupant"):Connect(function()
 	prompt.Enabled = seat.Occupant == nil
 end)
 
--- 4. the driver's computer simulates the car, so it responds without network lag -------------------------
+-- 4. doors: each one opens and closes from its own prompt -----------------------------------------------
+
+for _, item in rig:GetChildren() do
+	if item:IsA("HingeConstraint") and string.sub(item.Name, 1, 5) == "Door_" then
+		local doorHinge = item :: HingeConstraint
+		local doorRoot = rig:FindFirstChild("DoorRoot_" .. string.sub(item.Name, 6))
+		local spot = doorRoot and doorRoot:FindFirstChild("DoorPrompt")
+		if spot then
+			local doorPrompt = Instance.new("ProximityPrompt")
+			doorPrompt.ActionText = "Open door"
+			doorPrompt.ObjectText = car.Name
+			doorPrompt.KeyboardKeyCode = Enum.KeyCode.F
+			doorPrompt.MaxActivationDistance = 8
+			doorPrompt.RequiresLineOfSight = false
+			doorPrompt.Parent = spot
+			local isOpen = false
+			doorPrompt.Triggered:Connect(function()
+				isOpen = not isOpen
+				local angle = setting("DoorOpenAngle", 65) -- degrees
+				doorHinge.UpperAngle = math.max(doorHinge.UpperAngle, angle + 5)
+				doorHinge.TargetAngle = if isOpen then angle else 0
+				doorPrompt.ActionText = if isOpen then "Close door" else "Open door"
+			end)
+		end
+	end
+end
+
+-- 5. the driver's computer simulates the car, so it responds without network lag -------------------------
 
 seat:GetPropertyChangedSignal("Occupant"):Connect(function()
 	local humanoid = seat.Occupant

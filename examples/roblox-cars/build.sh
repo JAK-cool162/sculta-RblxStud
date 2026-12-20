@@ -28,10 +28,12 @@ for car in supercar sedan classic; do
   [[ $T2P == 1 ]] && python3 "$TOOLS/t2p.py" "$tmp/$car.glb" "$car.t2p.rbxmx"
   python3 "$TOOLS/dezfight.py" "$tmp/$car.glb" "$car.glb"
   python3 "$TOOLS/blockify.py" "$car.glb" "$car.blocks.rbxmx"
-  # rigs (rig.py checks every joint it writes)
-  python3 "$TOOLS/rig.py" "$car.blocks.rbxmx" "$car.blocks.drive.rbxmx"
-  python3 "$TOOLS/rig.py" "$car.secp.rbxmx" "$car.drive.rbxmx" --meshes "$car.secp_meshes.glb"
-  python3 "$TOOLS/rig.py" "$car.secp.rbxmx" "$car.anim.rbxmx" --mode animate --meshes "$car.secp_meshes.glb"
+  # rigs (rig.py checks every joint it writes); the supercar has scissor doors
+  doors=swing
+  [[ $car == supercar ]] && doors=scissor
+  python3 "$TOOLS/rig.py" "$car.blocks.rbxmx" "$car.blocks.drive.rbxmx" --doors $doors
+  python3 "$TOOLS/rig.py" "$car.secp.rbxmx" "$car.drive.rbxmx" --meshes "$car.secp_meshes.glb" --doors $doors
+  python3 "$TOOLS/rig.py" "$car.secp.rbxmx" "$car.anim.rbxmx" --mode animate --meshes "$car.secp_meshes.glb" --doors $doors
 done
 
 python3 "$TOOLS/check_zfight.py" --strict supercar.glb sedan.glb classic.glb

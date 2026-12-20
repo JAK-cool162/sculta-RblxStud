@@ -181,6 +181,37 @@ def weld(tris, tol=1e-5):
     return P[first], inv.reshape(-1, 3)
 
 
+def fix_tjunctions(tris, tol=1e-6):
+    """Split triangle edges at vertices that lie on them (T-junctions), so neighbouring faces share exact edges.
+
+    Returns (triangles, parent index of each new triangle). Boolean results often have a vertex of one face
+    halfway along the edge of another; tools that follow faces through shared edges would otherwise treat
+    those two faces as unconnected."""
+    V, F = weld(tris)
+    faces = [(tuple(f), i) for i, f in enumerate(F)]
+    out = []
+    while faces:
+        (a, b, c), parent = faces.pop()
+        for (i, j, k) in ((a, b, c), (b, c, a), (c, a, b)):
+            e = V[j] - V[i]
+            L2 = e @ e
+            if L2 < 1e-24:
+                continue
+            t = (V - V[i]) @ e / L2
+            dist = np.linalg.norm(V - V[i] - np.outer(t, e), axis=1)
+            cand = np.nonzero((t > 1e-9) & (t < 1 - 1e-9) & (dist < tol * max(1.0, np.sqrt(L2))))[0]
+            cand = [v for v in cand if v not in (i, j, k)]
+            if cand:
+                v = min(cand, key=lambda q: abs(t[q] - 0.5))
+                faces.append(((i, v, k), parent))
+                faces.append(((v, j, k), parent))
+                break
+        else:
+            out.append(((a, b, c), parent))
+    out.sort(key=lambda x: x[1])
+    return V[np.array([f for f, _ in out])], np.array([p for _, p in out])
+
+
 def shells(tris, tol=1e-5):
     """Split triangles into edge-connected shells. Returns list of index arrays into tris."""
     if len(tris) == 0:
@@ -608,8 +639,9 @@ def resolve_fights(root, max_drop=0.02):
 
     Runs the z-fight check on the finished model. For each visible overlap the smaller of the two parts is
     removed, but only if it is a sliver no wider than `max_drop` studs (5x that for a plate already at
-    Roblox's minimum thickness, which only happens in sub-millimetre geometry); of two exact duplicates one
-    is always removed. Anything larger is reported as unresolved, never hidden. Returns (removed, unresolved).
+    Roblox's minimum thickness, which only happens in sub-millimetre geometry); of two exact duplicates, and of
+    two minimum-thickness plates on either side of one sub-millimetre wall, one is always removed (a Part
+    renders from both sides). Anything else larger is reported as unresolved, never hidden. Returns (removed, unresolved).
     """
     import check_zfight as cz
     removed = 0
@@ -633,6 +665,15 @@ def resolve_fights(root, max_drop=0.02):
                 drop.add(id(insts[b]))  # exact duplicate: one copy is enough
                 continue
             sa, sb = pa["size"], pb["size"]
+            if min(sa) <= MIN_SIZE * 1.01 and min(sb) <= MIN_SIZE * 1.01:
+                # two minimum-thickness plates on the two sides of a wall thinner than any plate: one Part
+                # shows from both sides, so the smaller one goes
+                na = pa["CFrame"][1][:, int(np.argmin(sa))]
+                nb = pb["CFrame"][1][:, int(np.argmin(sb))]
+                if abs(na @ nb) > 0.9:
+                    small = a if np.prod(np.sort(sa)[1:]) <= np.prod(np.sort(sb)[1:]) else b
+                    drop.add(id(insts[small]))
+                    continue
             k, s = (a, sa) if np.prod(np.sort(sa)[1:]) <= np.prod(np.sort(sb)[1:]) else (b, sb)
             # width (thickness is the smallest side); a plate already squeezed to Roblox's minimum thickness
             # only exists in sub-millimetre geometry, so it may be a little wider

@@ -19,27 +19,36 @@ Three low-poly cars built with Sculta, ready for Roblox Studio as MeshParts, as 
 
 | Car | MeshParts | SecP | All-parts | Blocks | T2P |
 |---|---|---|---|---|---|
-| Supercar | 19 | 615 parts + 8 meshes | 1,894 parts + 6 meshes | 640 | 10,414 |
-| Sedan | 20 | 431 parts + 6 meshes | 1,537 parts + 5 meshes | 480 | 12,086 |
-| Classic | 17 | 275 parts + 6 meshes | 983 parts + 5 meshes | 408 | 10,753 |
+| Supercar | 23 | 672 parts + 10 meshes | 2,142 parts + 6 meshes | 678 | 10,662 |
+| Sedan | 35 | 453 parts + 10 meshes | 1,695 parts + 7 meshes | 577 | 12,590 |
+| Classic | 28 | 500 parts + 8 meshes | 1,382 parts + 5 meshes | 482 | 11,152 |
 
 The converters and the rigger live in [`tools/roblox`](../../tools/roblox/README.md), and you can use them on any `.glb`. [Rig: welds, wheels, driving and animation](../../tools/roblox/README.md#rig-welds-wheels-driving-and-animation) explains the rigs and their `Config` values.
 
 ![The sedan through each converter](converters.png)
 
+## Doors that open
+
+Every door is its own set of parts, cut from the body with a real 12 mm panel gap: `door_FL`, `door_FR`, and on the sedan and the classic `door_RL` and `door_RR`. Each door has its panel and window glass, plus the handle and trim strip where the car has them (`door_FL_glass`, `door_FL_handle`, `door_FL_trim`). The sedan and the classic have four doors that swing out from their front edge. The supercar has two scissor doors that swing up.
+
+![Doors open, as the rig hinges them](doors.png)
+
+- **Drive rigs** (`*.drive.rbxmx`): walk up to a door and press **F** to open or close it. Each door turns on a servo hinge, so it moves with the car's physics; set how far it opens with `Config/DoorOpenAngle`.
+- **Animation rigs** (`*.anim.rbxmx`): each door has a Motor6D (`Door_FL`, ...), and `Animations` holds the `DoorsOpen` and `DoorsClose` animations. Press **E** on the car in a Studio play test to try them. For a live game, right-click each animation, choose **Save to Roblox**, and paste the ids into `DoorsOpenAnimation` and `DoorsCloseAnimation`. You can also edit them in the Animation Editor.
+
 ## The MeshPart models
 
 | Car | File | Size (L × W × H) | Parts | Triangles |
 |---|---|---|---|---|
-| Wedge supercar (yellow, rear wing) | `supercar.glb` | 4.96 × 2.20 × 1.46 m | 19 | 6,908 |
-| Retro sedan (light blue, chrome trim) | `sedan.glb` | 4.93 × 2.02 × 1.38 m | 20 | 8,980 |
-| Boxy classic (red, twin square lamps) | `classic.glb` | 4.80 × 1.96 × 1.32 m | 17 | 7,906 |
+| Wedge supercar (yellow, rear wing, scissor doors) | `supercar.glb` | 4.96 × 2.20 × 1.46 m | 23 | 7,152 |
+| Retro sedan (light blue, chrome trim, 4 doors) | `sedan.glb` | 4.93 × 2.02 × 1.38 m | 35 | 9,468 |
+| Boxy classic (red, twin square lamps, 4 doors) | `classic.glb` | 4.80 × 1.96 × 1.32 m | 28 | 8,302 |
 
 All three are original, unbranded designs.
 
 ## What's in each model
 
-- **Separate parts, named by job.** Examples: `body`, `glass`, `headlights`, `taillights`, `bumpers`, `seats`, `steering`, `wheel_FL`, `wheel_FR`, `wheel_RL`, `wheel_RR`. In Roblox each one becomes its own MeshPart, so you can recolour the paint, add lights or animate parts without editing the mesh.
+- **Separate parts, named by job.** Examples: `body`, `glass`, `headlights`, `taillights`, `bumpers`, `seats`, `steering`, `door_FL` … `door_RR`, `wheel_FL` … `wheel_RR`. In Roblox each one becomes its own MeshPart, so you can recolour the paint, add lights or animate parts without editing the mesh.
 - **Wheels pivot on their hubs.** Each wheel's origin is the centre of its axle, so you can spin it or attach a `HingeConstraint` or `CylindricalConstraint` directly.
 - **Forward is −Z.** The nose points along a Roblox part's `LookVector`, the car's right is +X, and the tyres touch Y = 0.
 - **Real interiors.** The cabins are hollow, with seats, a dash and a steering wheel behind see-through glass (alpha 0.35; the supercar's glass is darker at 0.6).
