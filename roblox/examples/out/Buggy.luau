@@ -5856,4 +5856,6 @@ return {
 		{ name = "tail_0", shape = "Block", material = "Neon", size = { 0.2143, 0.3571, 1 }, color = { 0.9, 0.05, 0.05 }, alpha = 1, cframe = { -6.0714, 2.6429, -1.9643, 1, 0, 0, 0, 1, 0, 0, 0, 1 } },
 		{ name = "tail_1", shape = "Block", material = "Neon", size = { 0.2143, 0.3571, 1 }, color = { 0.9, 0.05, 0.05 }, alpha = 1, cframe = { -6.0714, 2.6429, 1.9643, 1, 0, 0, 0, 1, 0, 0, 0, 1 } },
 	},
+	camera = {
+	},
 }

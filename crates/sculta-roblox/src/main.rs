@@ -9,12 +9,13 @@ use std::process::ExitCode;
 const HELP: &str = "sculta-roblox: export a Sculta-Pipe script for Roblox (Y-up, studs)
 
 USAGE: sculta-roblox <script.sculta | -> [--luau Model.luau] [--obj model.obj] [--rbxmx Parts.rbxmx]
-                     [--studs-per-metre N] [--smooth DEG] [--max-tris N] [--ground] [--no-primitives]
+                     [--studs-per-metre N] [--smooth DEG] [--max-tris N] [--ground] [--no-primitives] [--balls]
 
   --luau   Luau data module for a loader (see roblox/loader.lx)
   --obj    Wavefront OBJ with normals, for Studio's 3D Importer
   --rbxmx  Roblox XML model of the native Parts (boxes, cylinders, spheres); drag into Studio
-  --no-primitives  keep boxes/cylinders/spheres as meshes (then the .obj has everything)
+  --no-primitives  keep boxes/cylinders as meshes too (then the .obj has everything)
+  --balls  also turn exact spheres into Ball Parts (off by default: spheres stay meshes)
   --ground translate the model so its lowest point is at Y = 0
 Defaults: 1 stud = 0.28 m, smoothing 30 degrees, 20000 triangles per mesh (warning only).";
 
@@ -36,6 +37,7 @@ fn run() -> Result<(), String> {
             "--obj" => obj = Some(val("--obj")?),
             "--rbxmx" => rbxmx = Some(val("--rbxmx")?),
             "--no-primitives" => opts.primitives = false,
+            "--balls" => opts.balls = true,
             "--studs-per-metre" => {
                 opts.studs_per_metre = val(&a)?.parse().map_err(|_| "bad --studs-per-metre")?
             }

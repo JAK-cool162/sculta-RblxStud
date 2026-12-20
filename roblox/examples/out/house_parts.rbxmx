@@ -217,8 +217,8 @@
 <Color3uint8 name="Color3uint8">4294963916</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
-<token name="shape">0</token>
-<Vector3 name="size"><X>0.7143</X><Y>0.7143</Y><Z>0.7143</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6429</X><Y>0.6429</Y><Z>0.6429</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX23"><Properties>
 <string name="Name">bulb_1</string>
@@ -227,8 +227,8 @@
 <Color3uint8 name="Color3uint8">4294963916</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
-<token name="shape">0</token>
-<Vector3 name="size"><X>0.7143</X><Y>0.7143</Y><Z>0.7143</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6429</X><Y>0.6429</Y><Z>0.6429</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX24"><Properties>
 <string name="Name">bulb_2</string>
@@ -237,8 +237,8 @@
 <Color3uint8 name="Color3uint8">4294963916</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
-<token name="shape">0</token>
-<Vector3 name="size"><X>0.7143</X><Y>0.7143</Y><Z>0.7143</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6429</X><Y>0.6429</Y><Z>0.6429</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX25"><Properties>
 <string name="Name">bulb_3</string>
@@ -247,8 +247,8 @@
 <Color3uint8 name="Color3uint8">4294963916</Color3uint8>
 <token name="Material">288</token>
 <float name="Transparency">0</float>
-<token name="shape">0</token>
-<Vector3 name="size"><X>0.7143</X><Y>0.7143</Y><Z>0.7143</Z></Vector3>
+<token name="shape">1</token>
+<Vector3 name="size"><X>0.6429</X><Y>0.6429</Y><Z>0.6429</Z></Vector3>
 </Properties></Item>
 <Item class="Part" referent="RBX26"><Properties>
 <string name="Name">chback_0</string>

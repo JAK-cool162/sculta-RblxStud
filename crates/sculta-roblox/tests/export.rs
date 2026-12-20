@@ -141,8 +141,13 @@ fn cylinder_becomes_a_cylinder_part_along_its_axis() {
 }
 
 #[test]
-fn sphere_becomes_a_ball_part() {
-    let p = prim_of("s = sphere(0.5)");
+fn sphere_becomes_a_ball_part_only_when_asked() {
+    // by default a sphere stays a smooth mesh
+    let ex = export_scene(&scene("s = sphere(0.5)"), &Options::default()).expect("export");
+    assert!(ex.primitives.is_empty() && ex.meshes.len() == 1);
+    let ex = export_scene(&scene("s = sphere(0.5)"), &Options { balls: true, ..Options::default() }).expect("export");
+    assert!(ex.meshes.is_empty() && ex.primitives.len() == 1);
+    let p = ex.primitives[0].clone();
     let k = 1.0 / METRES_PER_STUD;
     assert_eq!(p.shape, Shape::Ball);
     assert!((p.size[0] - 1.0 * k).abs() < 0.03 * k, "{:?}", p.size);

@@ -208,3 +208,27 @@ fn tree_bounds(t: &Tree) -> (V3, V3) {
     }
     (lo, hi)
 }
+
+// A leaf cluster as one sharp-edged Block, tumbled at random so a crown reads as faceted foliage
+// (no spheres). Conifers get flat, slightly drooping layers instead.
+fn leaf_block(pos: &V3, r: float, species: &str, rng: &mut Rng) -> BlockSpec {
+    if species == "pine" {
+        let tilt = v3(rnd_range(rng, -0.35, 0.35), 1.0, rnd_range(rng, -0.35, 0.35));
+        let up = vnorm(&tilt);
+        let (u, w) = perp_basis(&up);
+        let yaw = rnd_range(rng, 0.0, 2.0 * pi());
+        let right = vadd(&vscale(&u, yaw.cos()), &vscale(&w, yaw.sin()));
+        let back = vcross(&right, &up);
+        let s = r * rnd_range(rng, 2.3, 2.9);
+        BlockSpec { cf: cf_from_axes(pos, &right, &up, &back), size: v3(s, r * rnd_range(rng, 0.7, 0.95), s) }
+    } else {
+        let right = random_unit(rng);
+        let (u, w) = perp_basis(&right);
+        let phi = rnd_range(rng, 0.0, 2.0 * pi());
+        let up = vadd(&vscale(&u, phi.cos()), &vscale(&w, phi.sin()));
+        let back = vcross(&right, &up);
+        let s = r * 1.75;
+        BlockSpec { cf: cf_from_axes(pos, &right, &up, &back),
+                    size: v3(s * rnd_range(rng, 0.85, 1.15), s * rnd_range(rng, 0.75, 1.0), s * rnd_range(rng, 0.85, 1.15)) }
+    }
+}

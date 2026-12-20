@@ -99,7 +99,7 @@ basin = cyl(0.2, 0.05, at=(-1.8, 2.55, 0.83)) | mat("porcelain", color=(0.95, 0.
 mirror = box(0.6, 0.03, 0.7, at=(-1.8, 2.76, 1.5)) | mat("mirror", color=(0.75, 0.85, 0.9), metallic=1, roughness=0.05)
 
 # ---------- Lights ----------
-_bulb = sphere(0.1, segs=12, rings=8) | mat("light", color=(1.0, 0.95, 0.8), emissive=(1.0, 0.9, 0.6))
+_bulb = box(0.18, 0.18, 0.18) | mat("light", color=(1.0, 0.95, 0.8), emissive=(1.0, 0.9, 0.6))
 lights = inst(_bulb, at=[(-2.0, -1.2, 2.55), (1.5, -1.2, 2.55), (2.3, 1.7, 2.55), (-2.55, 1.6, 2.55)])
 
 # ---------- Walk-through path for the Cam Showcase tool ----------

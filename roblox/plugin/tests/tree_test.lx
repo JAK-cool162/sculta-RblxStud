@@ -62,5 +62,22 @@ fn main() {
         let (lo, hi) = tree_bounds(&t);
         assert!(finite(&lo) && finite(&hi) && hi.y > 5.0);
     }
+    // leaf blocks: proper rotations, sizes near the cluster radius, deterministic, never a sphere
+    for sp in vec!["oak", "pine", "birch"] {
+        let mut rng = rng_new(4);
+        let mut rng2 = rng_new(4);
+        for _ in 0..50 {
+            let b = leaf_block(&v3(1.0, 2.0, 3.0), 2.0, sp, &mut rng);
+            let c = leaf_block(&v3(1.0, 2.0, 3.0), 2.0, sp, &mut rng2);
+            let r = v3(b.cf[3], b.cf[6], b.cf[9]);
+            let u = v3(b.cf[4], b.cf[7], b.cf[10]);
+            let k = v3(b.cf[5], b.cf[8], b.cf[11]);
+            assert!((vdot(&vcross(&r, &u), &k) - 1.0).abs() < 0.000001);
+            assert!((vlen(&r) - 1.0).abs() < 0.000001 && (vlen(&u) - 1.0).abs() < 0.000001);
+            assert!(b.size.x > 1.5 && b.size.x < 8.0 && b.size.y > 1.0 && b.size.y < 8.0 && b.size.z > 1.5 && b.size.z < 8.0);
+            assert!((b.size.x - c.size.x).abs() < 0.0000001 && (b.cf[3] - c.cf[3]).abs() < 0.0000001);
+            if sp == "pine" { assert!(u.y > 0.9 && b.size.y < b.size.x); }   // flat layer, mostly level
+        }
+    }
     println!("tree ok");
 }

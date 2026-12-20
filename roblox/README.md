@@ -31,9 +31,9 @@ becomes one mesh per material, named `part.material`.
 
 ## Native Parts for simple shapes
 
-By default `sculta-roblox` recognises parts that are **exactly** a box, a cylinder (12 or more sides, regular) or a
-sphere, in any orientation, and exports them as real Roblox `Part`s (`Block`, `Cylinder`, `Ball`) with `Size`, `CFrame`,
-colour, transparency and a Roblox `Material`. Everything else (bevelled, cut, scaled, torus, cone, lofts) stays a mesh.
+By default `sculta-roblox` recognises parts that are **exactly** a box or a cylinder (12 or more sides, regular), in
+any orientation, and exports them as real Roblox `Part`s (`Block`, `Cylinder`) with `Size`, `CFrame`,
+colour, transparency and a Roblox `Material`. Everything else (spheres, bevelled, cut, scaled, torus, cone, lofts) stays a mesh. Pass `--balls` if you do want exact spheres as `Ball` Parts.
 Native Parts are easier to edit in Studio, cost nothing to upload, and collide cheaply. Axis-aligned boxes get an
 identity rotation. Roblox cylinders run along local X, so an upright cylinder has a 90 degree `CFrame`.
 
@@ -65,7 +65,7 @@ Outputs when primitives are on (the default): `--rbxmx` holds only the Parts, `-
 
 Tested (`cargo test -p sculta-roblox`, `roblox/tests/run.sh`):
 - axis mapping, stud scale, outward winding, hard vs smooth normals, material splitting, grounding, empty scenes;
-- primitive detection (box, rotated box, cylinder along each axis, sphere; bevelled/cut/cone/torus stay meshes), material
+- primitive detection (box, rotated box, cylinder along each axis; bevelled/cut/cone/torus stay meshes), material
   mapping, the `.rbxmx` being well-formed XML, and each Part's volume matching Sculta's (checked on the examples);
 - the loader compiled by LuaX runs on Lua 5.4 against a **fake** Roblox host and creates exactly the vertices and
   triangles in the data, with the right colour and material per mesh, and the Luau and OBJ outputs agree.

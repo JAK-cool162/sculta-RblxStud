@@ -206,7 +206,8 @@ for _, p in ipairs(branches) do
   assert(approx(c[4] ^ 2 + c[7] ^ 2 + c[10] ^ 2, 1))
   maxY = math.max(maxY, c[2])
 end
-for _, p in ipairs(leaves) do assert(p.Shape.Name == "Ball" and p.Size.X == p.Size.Y and p.Size.X == p.Size.Z) end
+for _, p in ipairs(leaves) do assert(p.Shape.Name == "Block", "leaves are sharp-edged blocks, never balls") end
+for _, d in ipairs(workspace:GetDescendants()) do if d:IsA("BasePart") then assert(d.Shape.Name ~= "Ball", "no sphere parts") end end
 assert(branches[1].CFrame.c[2] > 0 and branches[1].CFrame.c[2] < 6, "trunk stands on the selected ground (top at y=0)")
 assert(maxY > 20, "tree is tall")
 -- the same seed grows the same tree; another species differs

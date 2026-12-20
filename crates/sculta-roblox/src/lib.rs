@@ -27,8 +27,10 @@ pub struct Options {
     pub ground: bool,
     /// Triangle budget per output mesh. Exceeding it produces a warning, not an error.
     pub max_tris: usize,
-    /// Export boxes, cylinders and spheres as native Roblox Parts instead of meshes.
+    /// Export boxes and cylinders as native Roblox Parts instead of meshes.
     pub primitives: bool,
+    /// Also export exact spheres as `Ball` Parts. Off by default: spheres stay smooth meshes.
+    pub balls: bool,
 }
 
 impl Default for Options {
@@ -39,6 +41,7 @@ impl Default for Options {
             ground: false,
             max_tris: 20_000,
             primitives: true,
+            balls: false,
         }
     }
 }
@@ -187,7 +190,7 @@ pub fn export_scene(scene: &Scene, opts: &Options) -> Result<Export, String> {
             cams.push((n, c));
             continue;
         }
-        convert_part(name, mesh, k, cos_limit, opts.primitives, &mut out);
+        convert_part(name, mesh, k, cos_limit, opts.primitives, opts.balls, &mut out);
     }
     cams.sort_by_key(|c| c.0);
     out.cam_points = cams.into_iter().map(|c| c.1).collect();
@@ -232,6 +235,7 @@ fn convert_part(
     k: f64,
     cos_limit: f64,
     primitives: bool,
+    balls: bool,
     out: &mut Export,
 ) {
     // Triangles in Roblox space, grouped by material id, with one geometric normal each.
@@ -250,7 +254,7 @@ fn convert_part(
         }
     }
     if primitives {
-        if let Some(prim) = detect_primitive(name, mesh, &pos) {
+        if let Some(prim) = detect_primitive(name, mesh, &pos, balls) {
             out.primitives.push(prim);
             return;
         }
@@ -425,14 +429,14 @@ fn cframe(pos: V3, r: [f64; 9]) -> [f64; 12] {
 
 /// Recognise a part that is exactly a box, a cylinder, or a sphere (any orientation) and describe it as
 /// a native Roblox Part. Anything bevelled, cut, scaled non-uniformly, or multi-material stays a mesh.
-fn detect_primitive(name: &str, mesh: &PolyMesh, pos: &[V3]) -> Option<Primitive> {
+fn detect_primitive(name: &str, mesh: &PolyMesh, pos: &[V3], balls: bool) -> Option<Primitive> {
     let mat0 = mesh.faces.first()?.mat_id;
     if mesh.faces.iter().any(|f| f.mat_id != mat0) {
         return None;
     }
     let (shape, size, cf) = detect_box(mesh, pos)
         .or_else(|| detect_cylinder(mesh, pos))
-        .or_else(|| detect_sphere(mesh, pos))?;
+        .or_else(|| if balls { detect_sphere(mesh, pos) } else { None })?;
     let (material, color, alpha, rb_material) = match mesh.materials.get(mat0 as usize) {
         Some(m) => (
             m.name.clone(),
@@ -794,7 +798,7 @@ pub fn to_rbxmx(ex: &Export, model_name: &str) -> String {
         let _ = writeln!(o, "<Color3uint8 name=\"Color3uint8\">{}</Color3uint8>", 0xFFFF_C833u32);
         let _ = writeln!(o, "<token name=\"Material\">{}</token>", material_token("Neon"));
         let _ = writeln!(o, "<float name=\"Transparency\">0.5</float>");
-        let _ = writeln!(o, "<token name=\"shape\">0</token>");
+        let _ = writeln!(o, "<token name=\"shape\">1</token>");
         let _ = writeln!(o, "<Vector3 name=\"size\"><X>0.5</X><Y>0.5</Y><Z>0.5</Z></Vector3>");
         o.push_str("</Properties></Item>\n");
     }

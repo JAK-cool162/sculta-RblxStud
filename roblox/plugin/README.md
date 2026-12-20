@@ -10,7 +10,7 @@ plain Lua; every Roblox call lives in one small file, `src/host.luau`.
 | **DeZfight** | Finds faces in the same plane, facing the same way, that overlap (the flicker), and moves one by 0.02 studs. You choose who moves: the smaller part up, the larger part down, or the later part up. |
 | **NotClip** | Finds parts that go through each other. Fix pushes the smaller part out the shortest way (or deletes it). **Guard** puts a dragged part back if it would clip. |
 | **Cam Showcase** | Walk-through along waypoints at constant speed with a smooth, look-ahead camera; orbit a model; fly around its outside. Waypoints come from the camera (Add waypoint), or from parts named `cam_1`, `cam_2`, ... (Sculta scripts can make these, see below). Stop restores your camera. |
-| **Tree** | Grows an oak, pine or birch from a seed as Cylinder branches and Ball leaf clusters. Same seed, same tree. |
+| **Tree** | Grows an oak, pine or birch from a seed as Cylinder branches and tumbled sharp-edged Block leaf clusters (no spheres). Same seed, same tree. |
 
 ![oak, pine and birch from one seed each](tree_preview.png)
 
@@ -44,7 +44,7 @@ To rebuild it from the sources: `LUAX_DIR=/path/to/rattle-LuaX roblox/plugin/bui
   selection (or the whole place).
 - **Tree.** Branches are chains of short segments that wobble, reach for the light and sag under gravity (thin outer
   branches more). Children sprout from the crown zone: oaks and birches turn each new branch 137.5 degrees from the last
-  so the crown fills evenly, pines grow whorls of five. Length follows a crown profile (ball, cone, column),
+  so the crown fills evenly, pines grow whorls of five. Length follows a crown profile (round, cone, column),
   thickness follows the pipe model (a child is about 60% as thick as its parent, every branch tapers). It is
   stylised, not photoreal.
 
