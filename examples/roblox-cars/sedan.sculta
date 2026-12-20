@@ -20,8 +20,12 @@ _plan = extrude2d([(-2.26,-0.88),(2.24,-0.88),(2.40,-0.70),(2.40,0.70),(2.24,0.8
 _shell = _side | intersect(_front) | intersect(_plan)
 
 # ---- Cabin cavity (interior pieces are clipped to it so nothing pokes through)
-_cav = side([(0.66,0.76),(0.66,0.82),(-0.07,1.31),(-1.13,1.32),(-1.52,0.86),(-1.52,0.76)], 1.62)
-  | intersect(front([(-0.82,0.7),(0.82,0.7),(0.82,0.88),(0.66,1.33),(-0.66,1.33),(-0.82,0.88)], -3, 3))
+# The floor sits just above the underbody (0.36 m), like a real car; the rear wheel tubs bulge into the cabin
+# beside the back seat and always belong to the body
+_tubs = [cyl(0.45, 0.32, axis=y, segs=32, at=(-wb, side_y, wr)) for side_y in [0.66, -0.66]]
+_cav = side([(0.66,0.36),(0.66,0.82),(-0.07,1.31),(-1.13,1.32),(-1.52,0.86),(-1.52,0.36)], 1.62)
+  | intersect(front([(-0.82,0.3),(0.82,0.3),(0.82,0.88),(0.66,1.33),(-0.66,1.33),(-0.82,0.88)], -3, 3))
+  | cut(_tubs)
 _hollow = _shell | cut(_cav)
 
 # ---- Glass: windscreen, rear screen, four side windows (B-pillar between)
@@ -56,7 +60,7 @@ _fb_out = [(0.63,0.40),(0.63,0.92),(0.02,1.33),(-0.49,1.33),(-0.49,0.40)]
 _fb_in = [(0.624,0.406),(0.624,0.9168),(0.0182,1.324),(-0.484,1.324),(-0.484,0.406)]
 _rb_out = [(-0.49,0.40),(-0.49,1.33),(-1.12,1.33),(-1.50,0.92),(-1.50,0.40)]
 _rb_in = [(-0.496,0.406),(-0.496,1.324),(-1.1174,1.324),(-1.494,0.9176),(-1.494,0.406)]
-_cut_doors = [doorvol(_fb_out, 0.92), doorvol(_fb_out, -0.92), doorvol(_rb_out, 0.92), doorvol(_rb_out, -0.92)]
+_cut_doors = [doorvol(_fb_out, 0.92), doorvol(_fb_out, -0.92), doorvol(_rb_out, 0.92) | cut(_tubs), doorvol(_rb_out, -0.92) | cut(_tubs)]
 _v_FL = doorvol(_fb_in, 0.92)
 _v_FR = doorvol(_fb_in, -0.92)
 _v_RL = doorvol(_rb_in, 0.92)
@@ -84,7 +88,7 @@ plates = union([_fp, _rp | intersect(_shell)])
 rockers = _rock | mat("rocker", color=(0.45,0.46,0.48), metallic=0.5, roughness=0.45)
 side_trim = union(_strip) | cut(_cut_doors) | mat("chrome", color=(0.88,0.90,0.93), metallic=1.0, roughness=0.15)
 
-def door_panel(v) = _hollow | cut(_wells) | intersect(v) | cut(_win + _hdl + _strip)
+def door_panel(v) = _hollow | cut(_wells) | intersect(v) | cut(_win + _hdl + _strip + _tubs)
   | mat("paint", color=(0.55,0.76,0.90), roughness=0.35, metallic=0.1)
 def door_glass(v) = _hollow | intersect(_sw) | intersect(v) | cut([_ws, _rw])
   | mat("glass", color=(0.62,0.80,0.90), alpha=0.35, roughness=0.05)
@@ -108,14 +112,19 @@ door_RR_trim = door_chrome(_v_RR, _strip)
 mirrors = union(_mir) | mat("trim_black", color=(0.08,0.08,0.09), roughness=0.5)
 
 # ---- Interior
-_seat_l = [slab(-0.46, -0.06, 0.18, 0.62, 0.76, 0.92), tilt(slab(-0.54, -0.40, 0.20, 0.60, 0.90, 1.24), -10, -0.47, 1.07)]
-seats = union(_seat_l + [_s | scale(1, -1, 1) for _s in _seat_l] + [slab(-1.48, -1.02, -0.74, 0.74, 0.76, 0.92), slab(-1.52, -1.34, -0.74, 0.74, 0.90, 1.20)])
+# front seats: pedestal on the floor, cushion top at 0.58 m, reclined back; rear bench down to the floor
+_seat_l = [slab(-0.40, -0.14, 0.26, 0.54, 0.36, 0.47), slab(-0.48, -0.06, 0.18, 0.62, 0.46, 0.58),
+           tilt(slab(-0.56, -0.42, 0.20, 0.60, 0.56, 1.04), -10, -0.49, 0.80)]
+_seat_all = _seat_l + [_s | scale(1, -1, 1) for _s in _seat_l] + [slab(-1.48, -1.02, -0.74, 0.74, 0.36, 0.58), slab(-1.52, -1.36, -0.74, 0.74, 0.56, 1.04)]
+seats = union(_seat_all)
   | intersect(_cav)
   | mat("upholstery", color=(0.22,0.23,0.25), roughness=0.85)
-dash = side([(0.28,0.76),(0.70,0.76),(0.70,0.84),(0.46,0.99),(0.28,0.99)], 1.7) | intersect(_cav)
+dash = side([(0.28,0.62),(0.70,0.62),(0.70,0.84),(0.46,0.99),(0.28,0.99)], 1.7) | intersect(_cav)
   | mat("dash", color=(0.12,0.12,0.13), roughness=0.7)
-steering = torus(0.14, 0.018, segs=24, rings=8) | rot(0, -60, 0) | move(0.05, 0.40, 0.98)
-  | add(cyl(0.022, 0.25, axis=x, at=(0.155, 0.40, 0.965)))
+carpet = slab(-1.60, 0.70, -0.85, 0.85, 0.36, 0.375) | intersect(_cav) | cut(_seat_all)
+  | mat("carpet", color=(0.16,0.17,0.19), roughness=0.95)
+steering = torus(0.14, 0.018, segs=24, rings=8) | rot(0, -60, 0) | move(0.05, 0.40, 0.87)
+  | add(cyl(0.022, 0.25, axis=x, at=(0.155, 0.40, 0.855)))
   | mat("steering", color=(0.06,0.06,0.07), roughness=0.6)
 
 # ---- Wheels (tyre + rim), pivot at the hub
@@ -163,3 +172,4 @@ mirrors = mirrors | rot(0, 0, 90)
 seats = seats | rot(0, 0, 90)
 dash = dash | rot(0, 0, 90)
 steering = steering | rot(0, 0, 90)
+carpet = carpet | rot(0, 0, 90)

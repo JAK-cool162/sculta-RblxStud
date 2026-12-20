@@ -20,8 +20,8 @@ Three low-poly cars built with Sculta, ready for Roblox Studio as MeshParts, as 
 | Car | MeshParts | SecP | All-parts | Blocks | T2P |
 |---|---|---|---|---|---|
 | Supercar | 23 | 672 parts + 10 meshes | 2,142 parts + 6 meshes | 678 | 10,662 |
-| Sedan | 35 | 453 parts + 10 meshes | 1,695 parts + 7 meshes | 577 | 12,590 |
-| Classic | 28 | 500 parts + 8 meshes | 1,382 parts + 5 meshes | 482 | 11,152 |
+| Sedan | 36 | 548 parts + 10 meshes | 2,007 parts + 7 meshes | 610 | 12,984 |
+| Classic | 29 | 616 parts + 8 meshes | 1,646 parts + 5 meshes | 525 | 11,413 |
 
 The converters and the rigger live in [`tools/roblox`](../../tools/roblox/README.md), and you can use them on any `.glb`. [Rig: welds, wheels, driving and animation](../../tools/roblox/README.md#rig-welds-wheels-driving-and-animation) explains the rigs and their `Config` values.
 
@@ -43,8 +43,8 @@ Every door is its own set of parts, cut from the body with a real 12 mm panel ga
 | Car | File | Size (L × W × H) | Parts | Triangles |
 |---|---|---|---|---|
 | Wedge supercar (yellow, rear wing, scissor doors) | `supercar.glb` | 4.96 × 2.20 × 1.46 m | 23 | 7,152 |
-| Retro sedan (light blue, chrome trim, 4 doors) | `sedan.glb` | 4.93 × 2.02 × 1.38 m | 35 | 9,468 |
-| Boxy classic (red, twin square lamps, 4 doors) | `classic.glb` | 4.80 × 1.96 × 1.32 m | 28 | 8,302 |
+| Retro sedan (light blue, chrome trim, 4 doors) | `sedan.glb` | 4.93 × 2.02 × 1.38 m | 36 | 9,824 |
+| Boxy classic (red, twin square lamps, 4 doors) | `classic.glb` | 4.80 × 1.96 × 1.32 m | 29 | 8,590 |
 
 All three are original, unbranded designs.
 
@@ -53,7 +53,7 @@ All three are original, unbranded designs.
 - **Separate parts, named by job.** Examples: `body`, `glass`, `headlights`, `taillights`, `bumpers`, `seats`, `steering`, `door_FL` … `door_RR`, `wheel_FL` … `wheel_RR`. In Roblox each one becomes its own MeshPart, so you can recolour the paint, add lights or animate parts without editing the mesh.
 - **Wheels pivot on their hubs.** Each wheel's origin is the centre of its axle, so you can spin it or attach a `HingeConstraint` or `CylindricalConstraint` directly.
 - **Forward is −Z.** The nose points along a Roblox part's `LookVector`, the car's right is +X, and the tyres touch Y = 0.
-- **Real interiors.** The cabins are hollow, with seats, a dash and a steering wheel behind see-through glass (alpha 0.35; the supercar's glass is darker at 0.6).
+- **Real interiors.** The cabins are hollow, with seats, a dash and a steering wheel behind see-through glass (alpha 0.35; the supercar's glass is darker at 0.6). As in a real car, the floor sits just above the underbody (about 0.36 m), so the seats sit low: front seats on pedestals with the cushion at about 0.58 m, and a rear bench between rounded wheel tubs. The sedan and the classic have dark carpet.
 - **No z-fighting, not even hidden.** No two parts share a face plane anywhere. After export, [`tools/roblox/dezfight.py`](../../tools/roblox/dezfight.py) pulls every part except `body` inward by 1.5 mm along its surface normals. That separates every face that used to touch another part, such as a lamp in its recess, glass in its frame or a seat against the cabin wall. No part moves more than about 3.5 mm (0.01 stud), and every part stays watertight. `check_zfight.py` scans the finished files and fails if it finds any shared face plane between parts, visible or buried:
 
   ```bash

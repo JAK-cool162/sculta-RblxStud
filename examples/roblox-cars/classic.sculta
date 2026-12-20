@@ -19,8 +19,12 @@ _front = front([(-0.84,0.2),(0.84,0.2),(0.84,0.86),(0.74,1.40),(-0.74,1.40),(-0.
 _plan = extrude2d([(-2.16,-0.84),(2.16,-0.84),(2.20,-0.80),(2.20,0.80),(2.16,0.84),(-2.16,0.84),(-2.20,0.80),(-2.20,-0.80)], 0, 2)
 _shell = _side | intersect(_front) | intersect(_plan)
 
-_cav = side([(0.50,0.74),(0.50,0.82),(-0.02,1.26),(-1.08,1.26),(-1.38,0.86),(-1.38,0.74)], 1.56)
-  | intersect(front([(-0.78,0.7),(0.78,0.7),(0.78,0.88),(0.68,1.28),(-0.68,1.28),(-0.78,0.88)], -3, 3))
+# The floor sits just above the underbody (0.38 m), like a real car; the rear wheel tubs bulge into the cabin
+# beside the back seat and always belong to the body
+_tubs = [cyl(0.42, 0.32, axis=y, segs=32, at=(-wb, side_y, wr)) for side_y in [0.62, -0.62]]
+_cav = side([(0.50,0.38),(0.50,0.82),(-0.02,1.26),(-1.08,1.26),(-1.38,0.86),(-1.38,0.38)], 1.56)
+  | intersect(front([(-0.78,0.3),(0.78,0.3),(0.78,0.88),(0.68,1.28),(-0.68,1.28),(-0.78,0.88)], -3, 3))
+  | cut(_tubs)
 _hollow = _shell | cut(_cav)
 
 # ---- Glass
@@ -50,7 +54,7 @@ _fb_out = [(0.50,0.40),(0.50,0.89),(0.07,1.29),(-0.47,1.29),(-0.47,0.40)]
 _fb_in = [(0.494,0.406),(0.494,0.8874),(0.0676,1.284),(-0.464,1.284),(-0.464,0.406)]
 _rb_out = [(-0.47,0.40),(-0.47,1.29),(-1.06,1.29),(-1.38,0.89),(-1.38,0.40)]
 _rb_in = [(-0.476,0.406),(-0.476,1.284),(-1.0571,1.284),(-1.374,0.8879),(-1.374,0.406)]
-_cut_doors = [doorvol(_fb_out, 0.91), doorvol(_fb_out, -0.91), doorvol(_rb_out, 0.91), doorvol(_rb_out, -0.91)]
+_cut_doors = [doorvol(_fb_out, 0.91), doorvol(_fb_out, -0.91), doorvol(_rb_out, 0.91) | cut(_tubs), doorvol(_rb_out, -0.91) | cut(_tubs)]
 _v_FL = doorvol(_fb_in, 0.91)
 _v_FR = doorvol(_fb_in, -0.91)
 _v_RL = doorvol(_rb_in, 0.91)
@@ -82,7 +86,7 @@ bumpers = union([_fb, _rb]) | cut([_fp, _rp])
 plates = union([_fp, _rp]) | mat("plate", color=(0.97,0.97,0.97), roughness=0.6)
 mirrors = union(_mir) | mat("trim_black", color=(0.08,0.08,0.09), roughness=0.5)
 
-def door_panel(v) = _hollow | cut(_wells) | intersect(v) | cut(_win + _hdl)
+def door_panel(v) = _hollow | cut(_wells) | intersect(v) | cut(_win + _hdl + _tubs)
   | mat("paint_red", color=(0.78,0.30,0.28), roughness=0.4, metallic=0.05)
 def door_glass(v) = _hollow | intersect(_sw) | intersect(v) | cut([_ws, _rw])
   | mat("glass", color=(0.70,0.84,0.92), alpha=0.35, roughness=0.05)
@@ -101,14 +105,19 @@ door_RR_glass = door_glass(_v_RR)
 door_RR_handle = door_handle(_v_RR)
 
 # ---- Interior (light grey, like the classic blocky look)
-_seat_l = [slab(-0.48, -0.10, 0.14, 0.60, 0.74, 0.90), tilt(slab(-0.56, -0.42, 0.16, 0.58, 0.88, 1.20), -8, -0.49, 1.04)]
-seats = union(_seat_l + [_s | scale(1, -1, 1) for _s in _seat_l] + [slab(-1.34, -0.92, -0.72, 0.72, 0.74, 0.90), slab(-1.38, -1.22, -0.72, 0.72, 0.88, 1.16)])
+# front seats: pedestal on the floor, cushion top at 0.60 m, reclined back; rear bench down to the floor
+_seat_l = [slab(-0.42, -0.16, 0.22, 0.52, 0.38, 0.49), slab(-0.48, -0.10, 0.14, 0.60, 0.48, 0.60),
+           tilt(slab(-0.56, -0.42, 0.16, 0.58, 0.58, 1.04), -8, -0.49, 0.81)]
+_seat_all = _seat_l + [_s | scale(1, -1, 1) for _s in _seat_l] + [slab(-1.34, -0.92, -0.72, 0.72, 0.38, 0.60), slab(-1.38, -1.22, -0.72, 0.72, 0.58, 1.04)]
+seats = union(_seat_all)
   | intersect(_cav)
   | mat("upholstery_light", color=(0.86,0.86,0.88), roughness=0.85)
-dash = side([(0.22,0.74),(0.55,0.74),(0.55,0.84),(0.40,0.96),(0.22,0.96)], 1.7) | intersect(_cav)
+dash = side([(0.22,0.62),(0.55,0.62),(0.55,0.84),(0.40,0.96),(0.22,0.96)], 1.7) | intersect(_cav)
   | mat("dash", color=(0.20,0.20,0.22), roughness=0.7)
-steering = torus(0.14, 0.018, segs=24, rings=8) | rot(0, -60, 0) | move(0.02, 0.38, 0.97)
-  | add(cyl(0.022, 0.22, axis=x, at=(0.11, 0.38, 0.95)))
+carpet = slab(-1.46, 0.56, -0.82, 0.82, 0.38, 0.395) | intersect(_cav) | cut(_seat_all)
+  | mat("carpet", color=(0.16,0.17,0.19), roughness=0.95)
+steering = torus(0.14, 0.018, segs=24, rings=8) | rot(0, -60, 0) | move(0.02, 0.38, 0.87)
+  | add(cyl(0.022, 0.22, axis=x, at=(0.11, 0.38, 0.855)))
   | mat("steering", color=(0.10,0.10,0.11), roughness=0.6)
 
 # ---- Wheels: chunky tyre, silver five-hole rim
@@ -149,3 +158,4 @@ door_RR_handle = door_RR_handle | rot(0, 0, 90)
 seats = seats | rot(0, 0, 90)
 dash = dash | rot(0, 0, 90)
 steering = steering | rot(0, 0, 90)
+carpet = carpet | rot(0, 0, 90)
