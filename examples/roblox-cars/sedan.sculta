@@ -1,0 +1,117 @@
+# Retro four-door sedan, Roblox-ready.
+# Modelled with X forward, Y left, Z up, then turned 90 deg so the GLB nose faces -Z (Roblox LookVector).
+# Units: metres (4.68 m long).
+# Every visible detail is its own named part; wheels pivot on their hubs.
+
+def side(p, w) = extrude2d(p, -w / 2, w / 2) | rot(90, 0, 0)
+def front(p, x0, x1) = extrude2d(p, x0, x1) | rot(90, 0, 90)
+def slab(x0, x1, y0, y1, z0, z1) = box(x1 - x0, y1 - y0, z1 - z0, at=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+def tilt(m, a, x, z) = m | move(-x, 0, -z) | rot(0, a, 0) | move(x, 0, z)
+def pair(x0, x1, y0, y1, z0, z1) = [slab(x0, x1, y0, y1, z0, z1), slab(x0, x1, -y1, -y0, z0, z1)]
+
+wb = 1.34
+wr = 0.33
+wy = 0.745
+
+# ---- Shell: side silhouette x front silhouette (tumblehome) x plan (chamfered corners)
+_side = side([(-2.30,0.30),(2.28,0.30),(2.34,0.48),(2.32,0.78),(0.80,0.86),(-0.05,1.37),(-1.15,1.38),(-1.60,0.90),(-2.27,0.88),(-2.34,0.74),(-2.34,0.48)], 2)
+_front = front([(-0.82,0.2),(0.82,0.2),(0.88,0.36),(0.88,0.88),(0.72,1.45),(-0.72,1.45),(-0.88,0.88),(-0.88,0.36)], -3, 3)
+_plan = extrude2d([(-2.26,-0.88),(2.24,-0.88),(2.40,-0.70),(2.40,0.70),(2.24,0.88),(-2.26,0.88),(-2.40,0.70),(-2.40,-0.70)], 0, 2)
+_shell = _side | intersect(_front) | intersect(_plan)
+
+# ---- Cabin cavity (interior pieces are clipped to it so nothing pokes through)
+_cav = side([(0.66,0.76),(0.66,0.82),(-0.07,1.31),(-1.13,1.32),(-1.52,0.86),(-1.52,0.76)], 1.62)
+  | intersect(front([(-0.82,0.7),(0.82,0.7),(0.82,0.88),(0.66,1.33),(-0.66,1.33),(-0.82,0.88)], -3, 3))
+_hollow = _shell | cut(_cav)
+
+# ---- Glass: windscreen, rear screen, four side windows (B-pillar between)
+_ws = front([(-0.76,0.92),(0.76,0.92),(0.63,1.28),(-0.63,1.28)], 0.0, 1.2)
+_rw = front([(-0.76,0.93),(0.76,0.93),(0.63,1.28),(-0.63,1.28)], -2.2, -1.2)
+_sw = [side([(0.60,0.93),(0.00,1.28),(-0.44,1.28),(-0.44,0.93)], 3), side([(-0.54,0.93),(-0.54,1.28),(-1.08,1.28),(-1.42,0.93)], 3)]
+_win = [_ws, _rw] + _sw
+glass = _hollow | intersect(_win)
+  | mat("glass", color=(0.62,0.80,0.90), alpha=0.35, roughness=0.05, double_sided=true)
+
+# ---- Trim pieces (each is also cut out of the body so faces meet cleanly)
+_well = cyl(0.40, 0.6, axis=y, segs=40)
+_wells = [_well | move(x, y, wr) for (x, y) in [(wb, 0.80), (wb, -0.80), (-wb, 0.80), (-wb, -0.80)]]
+_hl = pair(2.22, 2.50, 0.37, 0.68, 0.56, 0.72)
+_ind = pair(2.10, 2.50, 0.69, 0.90, 0.56, 0.72)
+_gr = slab(2.26, 2.50, -0.34, 0.34, 0.53, 0.75)
+_tl = pair(-2.50, -2.24, 0.36, 0.84, 0.58, 0.76)
+_rv = pair(-2.50, -2.24, 0.24, 0.36, 0.58, 0.76)
+_fb = extrude2d([(2.26,-0.80),(2.36,-0.89),(2.44,-0.80),(2.46,0),(2.44,0.80),(2.36,0.89),(2.26,0.80)], 0.33, 0.50)
+_rb = extrude2d([(-2.26,-0.80),(-2.36,-0.89),(-2.44,-0.80),(-2.46,0),(-2.44,0.80),(-2.36,0.89),(-2.26,0.80)], 0.33, 0.50)
+_rock = pair(-2.22, 2.20, 0.86, 0.895, 0.30, 0.40) | cut(_wells)
+_strip = pair(-2.20, -1.70, 0.855, 0.905, 0.575, 0.625) + pair(-1.00, 1.00, 0.855, 0.905, 0.575, 0.625) + pair(1.70, 2.06, 0.855, 0.905, 0.575, 0.625)
+_mir = [union([slab(0.66, 0.74, 0.84, 0.93, 0.875, 0.91), slab(0.63, 0.74, 0.91, 1.01, 0.88, 0.97)])] + [union([slab(0.66, 0.74, -0.93, -0.84, 0.875, 0.91), slab(0.63, 0.74, -1.01, -0.91, 0.88, 0.97)])]
+_hdl = pair(0.12, 0.26, 0.872, 0.895, 0.80, 0.83) + pair(-0.98, -0.84, 0.872, 0.895, 0.80, 0.83)
+_fp = slab(2.40, 2.475, -0.18, 0.18, 0.35, 0.47)
+_rp = slab(-2.38, -2.30, -0.20, 0.20, 0.55, 0.72)
+_groove = pair(0.614, 0.626, 0.872, 0.95, 0.40, 0.88) + pair(-0.496, -0.484, 0.872, 0.95, 0.40, 0.88) + pair(-1.506, -1.494, 0.872, 0.95, 0.40, 0.88)
+
+body = _hollow | cut(_win) | cut(_wells)
+  | cut(_hl + _ind + [_gr] + _tl + _rv + [_fb, _rb, _rock] + _strip + _mir + _hdl + [_rp] + _groove)
+  | mat("paint", color=(0.55,0.76,0.90), roughness=0.35, metallic=0.1)
+
+headlights = _shell | intersect(_hl)
+  | mat("headlight", color=(0.96,0.96,0.92), emissive=(1.0,0.97,0.85), emissive_strength=1.5, roughness=0.1)
+indicators = _shell | intersect(_ind)
+  | mat("indicator", color=(1.0,0.62,0.10), emissive=(1.0,0.55,0.05), emissive_strength=0.6, roughness=0.2)
+taillights = _shell | intersect(_tl)
+  | mat("taillight", color=(0.80,0.05,0.05), emissive=(0.9,0.05,0.03), emissive_strength=0.8, roughness=0.2)
+reverse_lights = _shell | intersect(_rv)
+  | mat("reverse", color=(0.95,0.95,0.95), roughness=0.15)
+grille = slab(2.26, 2.29, -0.34, 0.34, 0.53, 0.75)
+  | add([slab(2.28, 2.31, -0.32, 0.32, z, z + 0.018) for z in [0.56, 0.595, 0.63, 0.665, 0.70]])
+  | mat("grille", color=(0.18,0.19,0.21), metallic=0.6, roughness=0.4)
+bumpers = union([_fb, _rb]) | cut(_fp)
+  | mat("bumper", color=(0.45,0.46,0.48), metallic=0.5, roughness=0.45)
+plates = union([_fp, _rp | intersect(_shell)])
+  | mat("plate", color=(0.97,0.97,0.97), roughness=0.6)
+rockers = _rock | mat("rocker", color=(0.45,0.46,0.48), metallic=0.5, roughness=0.45)
+side_trim = union(_strip) | mat("chrome", color=(0.88,0.90,0.93), metallic=1.0, roughness=0.15)
+door_handles = union(_hdl) | mat("chrome", color=(0.88,0.90,0.93), metallic=1.0, roughness=0.15)
+mirrors = union(_mir) | mat("trim_black", color=(0.08,0.08,0.09), roughness=0.5)
+
+# ---- Interior
+_seat_l = [slab(-0.46, -0.06, 0.18, 0.62, 0.76, 0.92), tilt(slab(-0.54, -0.40, 0.20, 0.60, 0.90, 1.24), -10, -0.47, 1.07)]
+seats = union(_seat_l + [_s | scale(1, -1, 1) for _s in _seat_l] + [slab(-1.48, -1.02, -0.74, 0.74, 0.76, 0.92), slab(-1.52, -1.34, -0.74, 0.74, 0.90, 1.20)])
+  | intersect(_cav)
+  | mat("upholstery", color=(0.22,0.23,0.25), roughness=0.85)
+dash = side([(0.28,0.76),(0.70,0.76),(0.70,0.84),(0.46,0.99),(0.28,0.99)], 1.7) | intersect(_cav)
+  | mat("dash", color=(0.12,0.12,0.13), roughness=0.7)
+steering = torus(0.14, 0.018, segs=24, rings=8) | rot(0, -60, 0) | move(0.05, 0.40, 0.98)
+  | add(cyl(0.022, 0.25, axis=x, at=(0.155, 0.40, 0.965)))
+  | mat("steering", color=(0.06,0.06,0.07), roughness=0.6)
+
+# ---- Wheels (tyre + rim), pivot at the hub
+_tyre = revolve([(0.20,-0.11),(0.30,-0.11),(0.33,-0.08),(0.33,0.08),(0.30,0.11),(0.20,0.11),(0.20,-0.11)], segs=32)
+  | mat("rubber", color=(0.09,0.09,0.10), roughness=0.9)
+_rim = revolve([(0,-0.10),(0.205,-0.10),(0.205,0.105),(0.19,0.105),(0.12,0.08),(0.05,0.095),(0,0.095)], segs=32)
+  | cut(cyl(0.04, 0.1, z0=0.05), at=[(0.13 * cos(2 * pi * i / 5), 0.13 * sin(2 * pi * i / 5), 0) for i in range(5)])
+  | mat("rim", color=(0.72,0.74,0.77), metallic=0.9, roughness=0.3)
+_wheel = _tyre | add(_rim) | rot(90, 0, 0)
+_wheel_l = _tyre | add(_rim) | rot(-90, 0, 0)
+wheel_FR = _wheel | move(wb, -wy, wr) | rot(0, 0, 90) | pivot("center")
+wheel_RR = _wheel | move(-wb, -wy, wr) | rot(0, 0, 90) | pivot("center")
+wheel_FL = _wheel_l | move(wb, wy, wr) | rot(0, 0, 90) | pivot("center")
+wheel_RL = _wheel_l | move(-wb, wy, wr) | rot(0, 0, 90) | pivot("center")
+
+# ---- Face Roblox forward: modelled nose-to-+X, turned so the nose points down -Z in the GLB
+glass = glass | rot(0, 0, 90)
+body = body | rot(0, 0, 90)
+headlights = headlights | rot(0, 0, 90)
+indicators = indicators | rot(0, 0, 90)
+taillights = taillights | rot(0, 0, 90)
+reverse_lights = reverse_lights | rot(0, 0, 90)
+grille = grille | rot(0, 0, 90)
+bumpers = bumpers | rot(0, 0, 90)
+plates = plates | rot(0, 0, 90)
+rockers = rockers | rot(0, 0, 90)
+side_trim = side_trim | rot(0, 0, 90)
+door_handles = door_handles | rot(0, 0, 90)
+mirrors = mirrors | rot(0, 0, 90)
+seats = seats | rot(0, 0, 90)
+dash = dash | rot(0, 0, 90)
+steering = steering | rot(0, 0, 90)
