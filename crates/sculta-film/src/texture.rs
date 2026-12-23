@@ -25,16 +25,24 @@ fn srgb(b: u8) -> f32 {
     LUT.get_or_init(|| std::array::from_fn(|i| to_linear(i as f32 / 255.0)))[b as usize]
 }
 
+fn decode_any(bytes: &[u8]) -> Result<Level, String> {
+    if bytes.starts_with(&[0x89, b'P', b'N', b'G']) {
+        decode_png(bytes)
+    } else if bytes.starts_with(&[0xFF, 0xD8]) {
+        decode_jpeg(bytes)
+    } else {
+        Err("the image is neither PNG nor JPEG".into())
+    }
+}
+
+/// Width, height and RGBA pixels of a PNG or JPEG.
+pub fn pixels(bytes: &[u8]) -> Result<(usize, usize, Vec<[u8; 4]>), String> {
+    decode_any(bytes).map(|l| (l.w, l.h, l.px))
+}
+
 impl Texture {
     pub fn decode(bytes: &[u8]) -> Result<Texture, String> {
-        let base = if bytes.starts_with(&[0x89, b'P', b'N', b'G']) {
-            decode_png(bytes)?
-        } else if bytes.starts_with(&[0xFF, 0xD8]) {
-            decode_jpeg(bytes)?
-        } else {
-            return Err("texture is neither PNG nor JPEG".into());
-        };
-        let mut levels = vec![base];
+        let mut levels = vec![decode_any(bytes)?];
         while let Some(next) = levels.last().filter(|l| l.w > 1 || l.h > 1).map(halve) {
             levels.push(next);
         }

@@ -1,6 +1,8 @@
 //! What a film shows: models, moving parts, camera, light and length. Read from a JSON shot file, or made up
 //! from defaults (one model, slow orbit) when there is none.
+use crate::audio::Sound;
 use crate::math::{v3, Affine, V3};
+use crate::pixels::Flat;
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 
@@ -9,10 +11,19 @@ pub struct Film {
     pub fps: f32,
     pub samples: u32,
     pub shots: Vec<Shot>,
+    /// Sounds over the whole film.
+    pub sounds: Vec<Sound>,
 }
 
 pub struct Shot {
+    /// Set for a 2D pixel-art shot, which has no models.
+    pub flat: Option<Flat>,
     pub models: Vec<Placed>,
+    /// Sounds that start with this shot and end with it at the latest.
+    pub sounds: Vec<Sound>,
+    /// Pixel-art look: size of one big pixel, and shades in each colour channel.
+    pub pixel: Option<usize>,
+    pub shades: u32,
     pub seconds: Option<f32>,
     pub light: Light,
     pub ground: Ground,
@@ -134,7 +145,7 @@ pub fn camera_at(keys: &[CameraKey], t: f32) -> CameraKey {
     CameraKey { t, pos: curve(|k| k.pos), look: curve(|k| k.look), fov: curve(|k| V3::splat(k.fov)).x }
 }
 
-fn number(v: &Value, what: &str) -> Result<f32, String> {
+pub fn number(v: &Value, what: &str) -> Result<f32, String> {
     v.as_f64().map(|n| n as f32).filter(|n| n.is_finite()).ok_or_else(|| format!("{what} must be a number"))
 }
 
@@ -145,6 +156,20 @@ fn vector(v: &Value, what: &str) -> Result<V3, String> {
     }
 }
 
+pub fn pair(v: &Value, what: &str) -> Result<[f32; 2], String> {
+    match v.as_array().map(Vec::as_slice) {
+        Some([x, y]) => Ok([number(x, what)?, number(y, what)?]),
+        _ => Err(format!("{what} must be [x, y]")),
+    }
+}
+
+/// "#rrggbb" or "#rrggbbaa".
+pub fn colour(v: &Value) -> Result<[u8; 4], String> {
+    let hex = v.as_str().and_then(|s| s.strip_prefix('#')).filter(|h| h.len() == 6 || h.len() == 8);
+    let n = hex.and_then(|h| u32::from_str_radix(h, 16).ok().map(|n| if h.len() == 6 { n << 8 | 0xFF } else { n }));
+    n.map(u32::to_be_bytes).ok_or_else(|| format!("{v} is not a colour like \"#ff8800\""))
+}
+
 fn vector_or(v: &Value, what: &str, or: V3) -> Result<V3, String> {
     if v.is_null() {
         Ok(or)
@@ -153,7 +178,7 @@ fn vector_or(v: &Value, what: &str, or: V3) -> Result<V3, String> {
     }
 }
 
-fn number_or(v: &Value, what: &str, or: f32) -> Result<f32, String> {
+pub fn number_or(v: &Value, what: &str, or: f32) -> Result<f32, String> {
     if v.is_null() {
         Ok(or)
     } else {
@@ -161,7 +186,7 @@ fn number_or(v: &Value, what: &str, or: f32) -> Result<f32, String> {
     }
 }
 
-fn rows<'a>(v: &'a Value, what: &str) -> Result<&'a [Value], String> {
+pub fn rows<'a>(v: &'a Value, what: &str) -> Result<&'a [Value], String> {
     match v {
         Value::Null => Ok(&[]),
         Value::Array(a) => Ok(a),
@@ -170,7 +195,7 @@ fn rows<'a>(v: &'a Value, what: &str) -> Result<&'a [Value], String> {
 }
 
 /// Misspelt settings would otherwise be ignored without a word.
-fn only(v: &Value, what: &str, known: &[&str]) -> Result<(), String> {
+pub fn only(v: &Value, what: &str, known: &[&str]) -> Result<(), String> {
     let map = v.as_object().ok_or_else(|| format!("{what} must be an object"))?;
     match map.keys().find(|k| !known.contains(&k.as_str())) {
         Some(k) => Err(format!("{what}: unknown setting \"{k}\" (known: {})", known.join(", "))),
@@ -201,7 +226,11 @@ pub fn ground(name: &str) -> Result<Ground, String> {
 impl Shot {
     pub fn of(models: Vec<Placed>, light: Light) -> Shot {
         Shot {
+            flat: None,
             models,
+            sounds: Vec::new(),
+            pixel: None,
+            shades: 8,
             seconds: None,
             light,
             ground: if light == Light::Studio { Ground::Studio } else { Ground::Asphalt },
@@ -218,12 +247,27 @@ impl Shot {
     pub fn last_key(&self) -> f32 {
         let tracks = self.tracks.iter().flat_map(|t| std::iter::once(&t.turn).chain(&t.shift));
         let moves = tracks.filter_map(|k| k.keys.last()).map(|k| k.0);
-        moves.chain(self.camera.last().map(|c| c.t)).fold(0.0, f32::max)
+        let flat = self.flat.as_ref().map(Flat::last_key);
+        moves.chain(self.camera.last().map(|c| c.t)).chain(flat).fold(0.0, f32::max)
     }
 
     fn read(v: &Value, dir: &Path) -> Result<Shot, String> {
+        let sounds = |v: &Value| rows(v, "sounds")?.iter().map(|s| Sound::read(s, dir)).collect::<Result<Vec<_>, _>>();
+        if !v["canvas"].is_null() {
+            let mut known = vec!["seconds", "sounds"];
+            known.extend(Flat::SETTINGS);
+            only(v, "2D shot", &known)?;
+            let mut shot = Shot::of(Vec::new(), Light::Day);
+            shot.flat = Some(Flat::read(v, dir)?);
+            shot.sounds = sounds(&v["sounds"])?;
+            if !v["seconds"].is_null() {
+                shot.seconds = Some(number(&v["seconds"], "seconds")?);
+            }
+            return Ok(shot);
+        }
         only(v, "shot", &[
             "models", "seconds", "light", "ground", "tracks", "camera", "lamps", "follow", "shutter", "exposure",
+            "sounds", "pixel", "shades",
         ])?;
         let mut models = Vec::new();
         for m in rows(&v["models"], "models")? {
@@ -238,7 +282,7 @@ impl Shot {
             });
         }
         if models.is_empty() {
-            return Err("a shot needs at least one model".into());
+            return Err("a shot needs at least one model (or a \"canvas\", for 2D pixel art)".into());
         }
         let mut shot = Shot::of(models, v["light"].as_str().map_or(Ok(Light::Day), light)?);
         if let Some(g) = v["ground"].as_str() {
@@ -249,6 +293,11 @@ impl Shot {
         }
         shot.shutter = number_or(&v["shutter"], "shutter", shot.shutter)?.clamp(0.0, 1.0);
         shot.exposure = number_or(&v["exposure"], "exposure", 1.0)?;
+        shot.sounds = sounds(&v["sounds"])?;
+        if !v["pixel"].is_null() {
+            shot.pixel = Some(number(&v["pixel"], "pixel")?.clamp(1.0, 256.0) as usize);
+        }
+        shot.shades = number_or(&v["shades"], "shades", 8.0)?.clamp(2.0, 256.0) as u32;
         shot.follow = v["follow"].as_str().map(str::to_owned);
         for t in rows(&v["tracks"], "tracks")? {
             only(t, "track", &["node", "hinge", "axis", "turn", "move", "ease"])?;
@@ -320,7 +369,7 @@ impl Film {
 
     pub fn parse(text: &str, dir: &Path) -> Result<Film, String> {
         let v: Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
-        only(&v, "film", &["size", "fps", "samples", "shots"])?;
+        only(&v, "film", &["size", "fps", "samples", "shots", "sounds"])?;
         let shots: Vec<Shot> =
             rows(&v["shots"], "shots")?.iter().map(|s| Shot::read(s, dir)).collect::<Result<_, _>>()?;
         if shots.is_empty() {
@@ -336,6 +385,7 @@ impl Film {
             fps: number_or(&v["fps"], "fps", 30.0)?,
             samples: number_or(&v["samples"], "samples", 16.0)? as u32,
             shots,
+            sounds: rows(&v["sounds"], "sounds")?.iter().map(|s| Sound::read(s, dir)).collect::<Result<_, _>>()?,
         })
     }
 }

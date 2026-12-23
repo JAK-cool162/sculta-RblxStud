@@ -166,6 +166,22 @@
      ],
      "fov": 38
     }
+   ],
+   "sounds": [
+    {
+     "play": "engine",
+     "volume": 0.8,
+     "pitch": 1.5,
+     "fade": [
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "play": "wind",
+     "volume": 0.5,
+     "pitch": 1.6
+    }
    ]
   },
   {
@@ -301,6 +317,18 @@
      ],
      "fov": 38
     }
+   ],
+   "sounds": [
+    {
+     "play": "door",
+     "at": 0.4,
+     "volume": 0.8
+    },
+    {
+     "play": "wind",
+     "volume": 0.35,
+     "pitch": 0.8
+    }
    ]
   },
   {
@@ -405,6 +433,20 @@
       0
      ],
      "fov": 42
+    }
+   ],
+   "sounds": [
+    {
+     "play": "door",
+     "at": 0.5,
+     "volume": 0.6,
+     "pitch": 1.2
+    },
+    {
+     "play": "door",
+     "at": 4.15,
+     "volume": 1.0,
+     "pitch": 0.9
     }
    ]
   },
@@ -608,6 +650,20 @@
       -14.2
      ],
      "fov": 46
+    }
+   ],
+   "sounds": [
+    {
+     "play": "engine",
+     "volume": 0.9,
+     "fade": [
+      2.5,
+      0.8
+     ]
+    },
+    {
+     "play": "wind",
+     "volume": 0.2
     }
    ]
   }

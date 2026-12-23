@@ -1,12 +1,13 @@
 # sculta-film
 
-Ray-traced pictures and MP4 animations of textured `.glb` models. It runs on the CPU: no GPU, no Blender. MP4 needs `ffmpeg`.
+Ray-traced pictures and MP4 animations of textured `.glb` models, 2D pixel-art videos, and sound. It runs on the CPU: no GPU, no Blender. MP4 and sound need `ffmpeg`.
 
 ```bash
 cargo build --release -p sculta-film
 sculta-film model.glb turntable.mp4                              # turns once, or plays its own animation
 sculta-film model.glb picture.png --light sunset --size 3840x2160 --samples 32
-sculta-film film.json film.mp4                                   # your own shots
+sculta-film film.json film.mp4                                   # your own shots, 3D and 2D
+sculta-film model.glb retro.mp4 --pixel 5 --sound music.mp3       # pixel-art look, with music
 ```
 
 A Sculta script becomes a film in two steps: `sculta eval --scene --out model.glb script.sculta`, then the above.
@@ -38,8 +39,12 @@ The car film (1280x720, 10 samples) takes 2 to 5 seconds a frame on 4 cores. `--
 | `--at SECONDS` | The moment a `.png` shows | 0 |
 | `--smooth DEGREES` | Round off edges flatter than this; 0 keeps the file's normals | 32 for Sculta's own exports, else 0 |
 | `--no-denoise` | Keep the raw samples | |
+| `--pixel N` | Pixel-art look for 3D models: each N x N block becomes one big pixel (much faster to render) | off |
+| `--shades N` | Shades in each colour channel with `--pixel` | 8 |
+| `--sound FILE` | Play an audio file over the video, repeating if it is shorter | |
+| `--sound-only` | Do not render: give the finished video OUT the film's sound again (takes a second) | |
 
-If the output has no extension, it is a folder and gets numbered PNG frames.
+If the output has no extension, it is a folder and gets numbered PNG frames (and `sound.wav`).
 
 ## Shot files
 
@@ -70,6 +75,45 @@ If the output has no extension, it is a folder and gets numbered PNG frames.
 - **`shutter`** (0 to 1, default 0.5) sets motion blur, and `exposure` brightens or darkens a shot.
 - Misspelt settings and tracks that match no part are errors, so nothing is skipped silently.
 
+A 3D shot can also have `"pixel": 5` and `"shades": 9` for the pixel-art look.
+
+## 2D pixel art
+
+A shot with a `canvas` is flat pixel art. The canvas is enlarged by the largest whole number that fits, so pixels stay square and sharp. [`examples/pixel/night-drive.json`](../../examples/pixel/night-drive.json) is a complete example.
+
+```json
+{"canvas": [160, 90], "seconds": 6, "background": ["#14121f", "#242e66"],
+ "palette": {"1": "#1c2150"},
+ "sprites": {
+   "coin": {"fps": 8, "frames": [[".yy.", "yywo", "yywo", ".oo."], [".yo.", ".yo.", ".yo.", ".yo."]]},
+   "hero": {"file": "hero.png", "size": [16, 16], "fps": 10}
+ },
+ "layers": [
+   {"sprite": "coin", "at": [20, 40], "drift": [-30, 0], "tile": "x"},
+   {"sprite": "hero", "at": [70, 50], "move": [[0, [0, 0]], [1, [0, -12]], [2, [0, 0]]]},
+   {"text": "LEVEL 1", "at": [60, 10], "scale": 2, "colour": "#66d9e8", "typing": 10, "to": 3}
+ ]}
+```
+
+- **`background`** is one colour, or a list of colours stacked as bands.
+- **`sprites`** are drawn with letters (`.` or a space is see-through) or cut from a PNG sheet of equal frames. Letters ready to use: `k` black, `w` white, `a` grey, `d` dark grey, `r` red, `o` orange, `y` yellow, `g` green, `e` dark green, `b` blue, `n` navy, `c` cyan, `p` purple, `m` pink, `s` skin, `t` brown. `palette` adds or changes letters; `#rrggbbaa` gives see-through colours.
+- **`layers`** are drawn in order, the last on top. `at` is the top left corner in canvas pixels. `drift` moves steadily (pixels a second), `move` goes through keys, and `tile` (`x`, `y`, `both`) repeats the sprite endlessly for scrolling scenery. There are also `flip`, `scale`, `from`/`to` (when it shows) and `frame` (hold one frame).
+- **`text`** has capital letters, digits and `. , ! ? : - + / '`. `typing` writes that many letters a second.
+
+## Sound
+
+`sounds` can go in a shot (times count from its start, and they end with it) or at the top of the film, for music over everything. Each needs one of:
+
+| | |
+|---|---|
+| `"file": "music.mp3"` | Any audio or video file ffmpeg can read |
+| `"play": "engine"` | A built-in effect: `engine`, `wind`, `rain`, `door`, `beep`, `coin`, `jump`, `boom` |
+| `"notes": "C4 E4 G4:2 - C4+E4"` | Chiptune: each note is half a beat, `:2` makes it twice as long, `-` is a rest, `+` plays notes together |
+
+Notes also take `wave` (`square`, `triangle`, `saw`, `sine`, `noise`) and `tempo` (beats a minute). All sounds take `at`, `seconds`, `volume`, `pan` (-1 left to 1 right), `fade` (`[in, out]` seconds), `pitch` and `loop`. If the mix gets too loud, all of it is turned down together instead of distorting.
+
+Missing audio files are reported before rendering starts. Built-in effects are generated, so they are free to use anywhere.
+
 ## Not supported
 
-Skinned (bone) characters and morph targets do not move, compressed meshes (Draco, meshopt) are refused, and there is no sound.
+Skinned (bone) characters and morph targets do not move, and compressed meshes (Draco, meshopt) are refused.

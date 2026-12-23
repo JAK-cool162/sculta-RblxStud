@@ -34,7 +34,7 @@ The converters and the rigger live in [`tools/roblox`](../../tools/roblox/README
 
 [film.mp4](film.mp4) shows the textured cars with real lighting: the sedan driving by day, the classic opening its doors at sunset, the supercar's scissor doors in a studio, and the classic's headlights at night. It is ray traced by [`sculta-film`](../../crates/sculta-film/README.md). The wheels turn exactly as far as the road they cover, and the doors swing on the hinges the Roblox rigs use.
 
-`python3 make_film.py` rebuilds it (`--draft` for a quick look). It writes the shots to `film.json`, which you can edit and render yourself:
+`python3 make_film.py` rebuilds it (`--draft` for a quick look). Its engine, door and wind sounds are generated; `--sound-only` redoes them without rendering again. It writes the shots to `film.json`, which you can edit and render yourself:
 
 ```bash
 cargo build --release -p sculta-film

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the textured, ray-traced car film (film.mp4).
 
-Usage: python3 make_film.py [out.mp4] [--draft] [--shots-only]
+Usage: python3 make_film.py [out.mp4] [--draft] [--sound-only] [--shots-only]
 
 Writes film.json (what moves, the cameras, the lamps) from the cars themselves: wheels turn as far as the road
 they cover, and doors swing on the hinges rig.py finds, the same ones the Roblox rigs use. Then sculta-film renders
@@ -72,22 +72,28 @@ def film():
         {"models": [car("sedan")], "seconds": 4, "light": "day", "ground": "road", "follow": "sedan:",
          "tracks": drive("sedan", 13, 4.2),
          "camera": [{"t": 0, "pos": [-3.4, 1.0, -5.4], "look": [0, 0.6, -0.4], "fov": 36},
-                    {"t": 4, "pos": [-5.6, 1.25, 0.6], "look": [0, 0.65, 0.1], "fov": 38}]},
+                    {"t": 4, "pos": [-5.6, 1.25, 0.6], "look": [0, 0.65, 0.1], "fov": 38}],
+         "sounds": [{"play": "engine", "volume": 0.8, "pitch": 1.5, "fade": [0.3, 0.3]},
+                    {"play": "wind", "volume": 0.5, "pitch": 1.6}]},
         # sunset: the classic, parked, opens its doors and we look inside
         {"models": [car("classic")], "seconds": 4.5, "light": "sunset", "ground": "road",
          "tracks": doors("classic", "swing", [0.4, 1.9]),
          "camera": [{"t": 0, "pos": [5.4, 1.5, -4.6], "look": [0, 0.6, 0], "fov": 38},
-                    {"t": 4.5, "pos": [4.7, 1.45, 2.3], "look": [0.1, 0.62, 0.0], "fov": 38}]},
+                    {"t": 4.5, "pos": [4.7, 1.45, 2.3], "look": [0.1, 0.62, 0.0], "fov": 38}],
+         "sounds": [{"play": "door", "at": 0.4, "volume": 0.8}, {"play": "wind", "volume": 0.35, "pitch": 0.8}]},
         # studio: the supercar's scissor doors
         {"models": [car("supercar")], "seconds": 4.5, "light": "studio", "ground": "studio",
          "tracks": doors("supercar", "scissor", [0.5, 2.0, 3.0, 4.3]),
          "camera": [{"t": 0, "pos": [-3.4, 1.15, -5.6], "look": [0, 0.75, 0], "fov": 42},
-                    {"t": 4.5, "pos": [-5.9, 1.5, -2.2], "look": [0, 0.8, 0], "fov": 42}]},
+                    {"t": 4.5, "pos": [-5.9, 1.5, -2.2], "look": [0, 0.8, 0], "fov": 42}],
+         "sounds": [{"play": "door", "at": 0.5, "volume": 0.6, "pitch": 1.2},
+                    {"play": "door", "at": 4.15, "volume": 1.0, "pitch": 0.9}]},
         # night: headlights sweep the road as the classic drives past
         {"models": [car("classic")], "seconds": 4, "light": "night", "ground": "road",
          "tracks": drive("classic", 5.5, 4.2, start=8), "lamps": headlights("classic"),
          "camera": [{"t": 0, "pos": [3.2, 0.9, -8.0], "look": [0.2, 0.6, 6], "fov": 36},
-                    {"t": 4, "pos": [3.9, 1.1, -18.6], "look": [0, 0.6, -14.2], "fov": 46}]},
+                    {"t": 4, "pos": [3.9, 1.1, -18.6], "look": [0, 0.6, -14.2], "fov": 46}],
+         "sounds": [{"play": "engine", "volume": 0.9, "fade": [2.5, 0.8]}, {"play": "wind", "volume": 0.2}]},
     ]}
 
 
@@ -95,6 +101,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out", nargs="?", default=os.path.join(HERE, "film.mp4"))
     ap.add_argument("--draft", action="store_true", help="small and grainy, for checking movement")
+    ap.add_argument("--sound-only", action="store_true", help="keep the picture of a finished film, redo its sound")
     ap.add_argument("--shots-only", action="store_true", help="write film.json and stop")
     a = ap.parse_args()
     shots = os.path.join(HERE, "film.json")
@@ -104,7 +111,8 @@ def main():
     if a.shots_only:
         return
     draft = ["--size", "480x270", "--samples", "4", "--fps", "8"] if a.draft else []
-    subprocess.run([FILM, shots, os.path.abspath(a.out), *draft], check=True)
+    sound = ["--sound-only"] if a.sound_only else []
+    subprocess.run([FILM, shots, os.path.abspath(a.out), *draft, *sound], check=True)
 
 
 if __name__ == "__main__":
