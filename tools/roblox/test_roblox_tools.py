@@ -19,6 +19,7 @@ import secp  # noqa: E402
 import t2p  # noqa: E402
 import preview  # noqa: E402
 import rig  # noqa: E402
+import texture  # noqa: E402
 
 RED = rc.Mat("red", (0.8, 0.1, 0.1))
 
@@ -397,6 +398,70 @@ class Rig(unittest.TestCase):
         root.children = [c for c in root.children if c.name != "wheel_RR"]
         with self.assertRaises(SystemExit):
             rig.build(root)
+
+
+class Texture(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.src, self.dst = (os.path.join(self.dir.name, n) for n in ("a.glb", "b.glb"))
+        mats = [rc.Mat("paint_red", (0.8, 0.1, 0.1)), rc.Mat("glass", (0.6, 0.8, 0.9), 0.35),
+                rc.Mat("headlight", (1, 1, 0.9), emissive=True), rc.Mat("rubber", (0.1, 0.1, 0.1))]
+        # cylinder() stands along Y; a wheel's axle runs along X
+        wheel = cylinder(0.3, 0.2, 32)[..., [1, 0, 2]][:, ::-1] + [1, 0.3, 0]
+        rc.write_glb(self.src, [("body", np.zeros(3), box(2, 1, 4, at=(0, 1, 0)), np.zeros(12, int)),
+                                ("glass", np.zeros(3), box(1, 1, 1, at=(0, 3, 0)), np.ones(12, int)),
+                                ("lamp", np.zeros(3), box(1, 1, 1, at=(0, 5, 0)), np.full(12, 2)),
+                                ("wheel_FL", np.array([1, 0.3, 0]), wheel, np.full(len(wheel), 3))], mats, stud_m=1.0)
+
+    def test_only_the_looks_change(self):
+        done = texture.convert(self.src, self.dst, 32)
+        self.assertEqual(done, {"paint_red": "flake", "rubber": "tread"})
+        (a, _), (b, _) = rc.load_glb(self.src), rc.load_glb(self.dst)
+        self.assertEqual([p.name for p in a], [p.name for p in b])
+        for p, q in zip(a, b):
+            np.testing.assert_allclose(p.tris, q.tris, atol=1e-6)
+            np.testing.assert_allclose(p.pivot, q.pivot, atol=1e-9)
+        j, _ = rc._glb_chunks(self.dst)
+        by_name = {m["name"]: m for m in j["materials"]}
+        self.assertNotIn("baseColorTexture", by_name["glass"]["pbrMetallicRoughness"])
+        self.assertNotIn("baseColorTexture", by_name["headlight"]["pbrMetallicRoughness"])
+        self.assertIn("normalTexture", by_name["rubber"])
+        self.assertEqual(texture.convert(self.dst, self.src, 32), {}, "a second pass has nothing left to do")
+
+    def test_texture_size_is_real_and_wraps_the_tyre(self):
+        texture.convert(self.src, self.dst, 32)
+        j, binbuf = rc._glb_chunks(self.dst)
+        read = {}
+        for n in j["nodes"]:
+            attrs = j["meshes"][n["mesh"]]["primitives"][0]["attributes"]
+            if "TEXCOORD_0" in attrs:
+                read[n["name"]] = [rc._accessor(j, binbuf, attrs[k]).reshape(-1, 3, w)
+                                   for k, w in (("POSITION", 3), ("TEXCOORD_0", 2))]
+        self.assertEqual(sorted(read), ["body", "wheel_FL"])
+        pos, uv = read["body"]
+        for a, b in ((0, 1), (1, 2)):  # paint repeats every 0.25 m on every face, whichever way it points
+            np.testing.assert_allclose(np.linalg.norm(uv[:, a] - uv[:, b], axis=1) * 0.25,
+                                       np.linalg.norm(pos[:, a] - pos[:, b], axis=1), rtol=1e-4)
+        pos, uv = read["wheel_FL"]
+        tread = np.ptp(pos[..., 0], axis=1) > 0.1
+        around = np.abs(np.diff(uv[tread][..., 1], axis=1)).max(axis=1)
+        turns = around.sum() / 2  # two triangles a side
+        self.assertAlmostEqual(turns, round(2 * np.pi * 0.3 / 0.22), places=3)  # whole repeats: no seam
+
+    def test_images_keep_the_colour_and_normals_point_out(self):
+        for _, pattern, _, depth, _ in texture.KINDS:
+            shade, height = pattern(64, 7)
+            img = texture.colour_image((0.35, 0.3, 0.25), shade)
+            lin = np.vectorize(rc.srgb_to_linear)(img.reshape(-1, 3) / 255).mean(0)
+            np.testing.assert_allclose(lin, [rc.srgb_to_linear(c) for c in (0.35, 0.3, 0.25)], rtol=0.06)
+            if height is not None and depth:
+                n = texture.normal_image(height, depth) / 255 * 2 - 1
+                self.assertGreater(n[..., 2].min(), 0)
+                np.testing.assert_allclose(np.linalg.norm(n, axis=-1), 1, atol=0.02)
+            if height is not None:  # tiles: the step over the edge is like any other step
+                step = np.abs(np.diff(height, axis=1)).max()
+                self.assertLessEqual(np.abs(height[:, 0] - height[:, -1]).max(), step + 1e-9, pattern.__name__)
 
 
 if __name__ == "__main__":

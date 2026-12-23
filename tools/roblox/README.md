@@ -10,6 +10,7 @@ Python scripts that turn any `.glb` into something Roblox Studio can use: native
 | `blockify.py` | The model rebuilt from **loose blocks**: cylinders become stepped stacks | A voxel or brick look |
 | `secp.py` | **Native Parts where Roblox has the shape** (Block, Ball, Cylinder, Wedge); the rest as a MeshPart `.glb` | The fewest parts that still look right |
 | `rig.py` | The same `.rbxmx` with welds, wheel and door joints, either **drivable** (hinges, VehicleSeat, drive script, door prompts) or **animatable** (Motor6Ds, AnimationController, door animations) | Making a car work in a game |
+| `texture.py` | The same `.glb` with image textures chosen from its material names, plus normal maps, smooth shading and glossy paint | Better-looking MeshParts, and films with [`sculta-film`](../../crates/sculta-film/README.md) |
 | `dezfight.py` | The same `.glb`, with every part except `body` pulled inward 1.5 mm | MeshPart imports with no faces shared between parts |
 | `check_zfight.py` | A report of coplanar overlapping faces between parts, for a `.glb` or `.rbxmx` | Checking any of the above |
 | `preview.py` | A `.glb` rebuilt from an `.rbxmx` (plus its meshes) | Viewing or rendering what Studio will build |
@@ -56,6 +57,20 @@ Every mesh part is split into its separate closed pieces. SecP tests each piece 
 | a faceted curve (faces pointing in many directions, such as a tyre, a torus or round holes), or over the limit | kept as mesh in `<out>_meshes.glb` |
 
 With `--max-panels 5000`, the car bodies become panels too, with pillars as single rotated Parts. Only the wheels and steering wheels stay mesh.
+
+## Texture: images for every material
+
+```bash
+python3 texture.py car.glb car.textured.glb     # --size 512 for finer images
+python3 texture.py car.glb --list               # what each material would get
+```
+
+- **Chosen by name.** `rubber` gets tyre tread, `upholstery` woven fabric with stitched channels, `carpet` pile, `dash` and `steering` grained plastic, `carbon` a twill weave, `rim` and `chrome` brushed metal, `paint` a fine flake under a clear coat. There are also `wood`, `brick`, `concrete`, `stone` and `grass` for other models.
+- **Real size.** Images repeat every few centimetres of real surface, whichever way it faces. On parts named `wheel...` the tread runs around the tyre a whole number of times, so there is no seam.
+- **Tinted.** Each image already contains the material's colour, so programs that ignore a separate colour still show it right.
+- **Nothing else changes.** Names, pivots and shapes stay the same, and so does the zero z-fighting. Glass, lamps and materials that already have a texture are left alone.
+
+The images are inside the `.glb`. The files pass Khronos' glTF validator with no errors. Only MeshParts can carry them: the native Parts from T2P, SecP and Blockify use Roblox's own materials instead. Clear coat is a glTF extension that Roblox does not read, so paint is glossier in films than in the game.
 
 ## Rig: welds, wheels, driving and animation
 
@@ -157,6 +172,7 @@ How the panel builders avoid overlaps:
   - primitive detection (rotated boxes, cylinders, balls, prisms; cones and hollow tubes rejected)
   - `.glb` and `.rbxmx` round trips
   - DeZfight
+  - textures: same geometry, true scale, seamless tyres and tiles, unchanged average colour
 - **File format:** every `.rbxmx` has been parsed with Rojo's `rbx_xml` library with unknown properties set to fail. Each property maps to the real Roblox one: `Size`, `CFrame`, `Color`, `Material`, `Shape`, `Transparency`, `Anchored`, `WorldPivotData`.
 - **WedgePart orientation** matches the standard Roblox triangle-drawing method.
 - **Rigs:** checked by `rig.py` on every write. Tests cover drive and animate rigs, a rotated car, swing and scissor doors opening the right way, door animations, a tampered joint, a tampered animation, and missing wheels. All three Luau scripts parse under StyLua's Luau grammar.

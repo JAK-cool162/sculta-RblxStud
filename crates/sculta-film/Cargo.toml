@@ -1,0 +1,20 @@
+[package]
+name = "sculta-film"
+description = "Ray-traced stills and MP4 animations of textured .glb models, on the CPU"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sculta-film"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1.0"
+png = "0.17"
+jpeg-decoder = { version = "0.3", default-features = false }
+rayon = "1.10"
+
+[lints]
+workspace = true

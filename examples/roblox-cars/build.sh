@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Rebuild every car and every Roblox output from the Sculta scripts.
 #   <car>.glb                 MeshPart model (Import 3D), DeZfight applied, no parts share a face
+#   <car>.textured.glb        the same model with image textures, smooth shading and glossy paint
 #   <car>.blocks.rbxmx        Blockify: loose-block / voxel version
 #   <car>.secp.rbxmx          SecP: native parts where Roblox has the shape, + <car>.secp_meshes.glb
 #   <car>.allparts.rbxmx      SecP with the body as rotated panels too, + <car>.allparts_meshes.glb
@@ -27,6 +28,7 @@ for car in supercar sedan classic; do
   python3 "$TOOLS/secp.py" "$tmp/$car.glb" "$car.allparts.rbxmx" --meshes "$car.allparts_meshes.glb" --max-panels 5000
   [[ $T2P == 1 ]] && python3 "$TOOLS/t2p.py" "$tmp/$car.glb" "$car.t2p.rbxmx"
   python3 "$TOOLS/dezfight.py" "$tmp/$car.glb" "$car.glb"
+  python3 "$TOOLS/texture.py" "$car.glb" "$car.textured.glb"
   python3 "$TOOLS/blockify.py" "$car.glb" "$car.blocks.rbxmx"
   # rigs (rig.py checks every joint it writes); the supercar has scissor doors
   doors=swing
@@ -36,7 +38,8 @@ for car in supercar sedan classic; do
   python3 "$TOOLS/rig.py" "$car.secp.rbxmx" "$car.anim.rbxmx" --mode animate --meshes "$car.secp_meshes.glb" --doors $doors
 done
 
-python3 "$TOOLS/check_zfight.py" --strict supercar.glb sedan.glb classic.glb
+python3 "$TOOLS/check_zfight.py" --strict supercar.glb sedan.glb classic.glb \
+  supercar.textured.glb sedan.textured.glb classic.textured.glb
 for car in supercar sedan classic; do
   python3 "$TOOLS/check_zfight.py" "$car.blocks.rbxmx"
   for kind in secp allparts; do

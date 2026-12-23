@@ -496,6 +496,19 @@ def count_parts(inst):
 
 # --------------------------------------------------------------------------- glb out
 
+def write_glb_chunks(path, j, binbuf):
+    """Write glTF JSON and its binary buffer as a .glb."""
+    binbuf = bytearray(binbuf)
+    while len(binbuf) % 4:
+        binbuf.append(0)
+    j["buffers"] = [{"byteLength": len(binbuf)}]
+    js = json.dumps(j, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    out = bytearray(b"glTF") + struct.pack("<II", 2, 28 + len(js) + len(binbuf))
+    out += struct.pack("<I", len(js)) + b"JSON" + js + struct.pack("<I", len(binbuf)) + b"BIN\x00" + binbuf
+    open(path, "wb").write(out)
+
+
 def write_glb(path, groups, mats, stud_m=STUD_M):
     """groups: list of (name, pivot_studs, tris_studs (N,3,3), mat_ids (N,)). Flat-shaded, metres."""
     binbuf = bytearray()
@@ -549,14 +562,7 @@ def write_glb(path, groups, mats, stud_m=STUD_M):
             node["translation"] = pivot_m.tolist()
         j["nodes"].append(node)
         j["scenes"][0]["nodes"].append(len(j["nodes"]) - 1)
-    while len(binbuf) % 4:
-        binbuf.append(0)
-    j["buffers"] = [{"byteLength": len(binbuf)}]
-    js = json.dumps(j, separators=(",", ":")).encode()
-    js += b" " * (-len(js) % 4)
-    out = bytearray(b"glTF") + struct.pack("<II", 2, 28 + len(js) + len(binbuf))
-    out += struct.pack("<I", len(js)) + b"JSON" + js + struct.pack("<I", len(binbuf)) + b"BIN\x00" + binbuf
-    open(path, "wb").write(out)
+    write_glb_chunks(path, j, binbuf)
 
 
 # --------------------------------------------------------------------------- parts -> triangles (previews/tests)
