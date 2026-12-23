@@ -1,0 +1,44 @@
+# Operator (navy): a classic six-part R6 body with gear. Faces +Y here, which is -Z (Roblox forward) in the .glb.
+# Every limb is its own part, and gear is named after the limb it moves with (right_arm_gun, torso_vest, ...).
+# One stud is 0.28 m, so the body is 5 studs (1.4 m) tall.
+
+s = 0.28
+def b(x0, x1, y0, y1, z0, z1) = box((x1 - x0) * s, (y1 - y0) * s, (z1 - z0) * s, at=((x0 + x1) / 2 * s, (y0 + y1) / 2 * s, (z0 + z1) / 2 * s))
+def limb(x0, x1, z0, z1) = b(x0, x1, -0.5, 0.5, z0, z1) | bevel(all, 0.012)
+
+# ---- Body
+torso = limb(-1, 1, 2, 4) | mat("fabric_navy", color=(0.20,0.29,0.46), roughness=0.85)
+head = cyl(0.6 * s, 1.2 * s, segs=32, at=(0, 0, 4.62 * s)) | bevel(top_rim, 0.03, segs=3) | bevel(bottom_rim, 0.03, segs=3) | mat("skin", color=(0.93,0.76,0.58), roughness=0.6)
+right_arm = limb(1.02, 2.0, 2, 4) | mat("fabric_navy", color=(0.20,0.29,0.46), roughness=0.85)
+left_arm = limb(-2.0, -1.02, 2, 4) | mat("fabric_navy", color=(0.20,0.29,0.46), roughness=0.85)
+right_leg = limb(0.03, 1, 0, 1.98) | mat("cloth_navy", color=(0.16,0.20,0.30), roughness=0.85)
+left_leg = limb(-1, -0.03, 0, 1.98) | mat("cloth_navy", color=(0.16,0.20,0.30), roughness=0.85)
+
+# ---- Gear (each piece wraps its limb without touching the same surface)
+torso_vest = b(-0.92, 0.92, -0.66, 0.66, 2.35, 3.85) | bevel(all, 0.012) | cut(b(-1.1, 1.1, -0.52, 0.52, 1.9, 4.1))
+  | mat("vest_plastic", color=(0.30,0.35,0.36), roughness=0.8)
+torso_pouches = union([b(-0.80, -0.30, 0.67, 0.92, 2.42, 2.98), b(-0.24, 0.26, 0.67, 0.92, 2.42, 2.98), b(0.32, 0.82, 0.67, 0.92, 2.42, 2.98), b(0.36, 0.72, 0.67, 0.82, 3.25, 3.68), b(-0.70, 0.70, -1.05, -0.67, 2.5, 3.7)])
+  | mat("pouch_plastic", color=(0.22,0.25,0.26), roughness=0.85)
+torso_belt = b(-1.05, 1.05, -0.55, 0.55, 2.04, 2.24) | cut(b(-1.012, 1.012, -0.512, 0.512, 1.9, 2.4)) | mat("strap_plastic", color=(0.10,0.10,0.11), roughness=0.7)
+right_arm_glove = b(0.99, 2.03, -0.53, 0.53, 1.97, 2.42) | bevel(all, 0.008) | cut(b(1.01, 2.01, -0.51, 0.51, 2.01, 2.6)) | mat("glove_plastic", color=(0.10,0.10,0.12), roughness=0.8)
+left_arm_glove = b(-2.03, -0.99, -0.53, 0.53, 1.97, 2.42) | bevel(all, 0.008) | cut(b(-2.01, -1.01, -0.51, 0.51, 2.01, 2.6)) | mat("glove_plastic", color=(0.10,0.10,0.12), roughness=0.8)
+def boot(x) = union([b(x - 0.505, x + 0.505, -0.53, 0.53, -0.03, 0.55), b(x - 0.49, x + 0.49, 0.5, 0.74, -0.03, 0.30)]) | cut(b(x - 0.475, x + 0.475, -0.49, 0.49, 0.01, 0.7)) | mat("boot_leather", color=(0.11,0.10,0.10), roughness=0.7)
+right_leg_boot = boot(0.518)
+left_leg_boot = boot(-0.518)
+right_leg_pad = b(0.17, 0.83, 0.52, 0.68, 0.85, 1.35) | bevel(all, 0.012) | mat("vest_plastic", color=(0.30,0.35,0.36), roughness=0.8)
+left_leg_pad = b(-0.83, -0.17, 0.52, 0.68, 0.85, 1.35) | bevel(all, 0.012) | mat("vest_plastic", color=(0.30,0.35,0.36), roughness=0.8)
+head_eyes = union([b(-0.30, -0.14, 0.50, 0.63, 4.58, 4.86), b(0.14, 0.30, 0.50, 0.63, 4.58, 4.86)]) | mat("eyes", color=(0.05,0.05,0.06), roughness=0.3)
+head_helmet = union([sphere(0.80 * s, segs=32, at=(0, -0.04 * s, 4.86 * s)) | cut(b(-2, 2, -2, 2, 3, 4.92)), cyl(0.80 * s, 0.24 * s, segs=32, at=(0, -0.04 * s, 4.86 * s)), b(-0.86, -0.62, -0.30, 0.22, 4.30, 4.95), b(0.62, 0.86, -0.30, 0.22, 4.30, 4.95), b(-0.18, 0.18, 0.62, 0.86, 5.05, 5.35)])
+  | cut(cyl(0.63 * s, 1.0 * s, segs=32, at=(0, 0, 4.76 * s)))
+  | mat("helmet_plastic", color=(0.17,0.22,0.33), roughness=0.6)
+head_goggles = b(-0.46, 0.46, 0.52, 0.76, 4.92, 5.0) | mat("strap_plastic", color=(0.08,0.08,0.09), roughness=0.5)
+
+# Carbine, held in the right hand: with the arm raised it points forward, so it hangs muzzle-down here
+def gx(x0, x1, y0, y1, z0, z1) = b(1.5 + x0, 1.5 + x1, y0, y1, z0, z1)
+right_arm_gun = union([gx(-0.13, 0.13, 0.62, 1.02, 0.95, 2.45), gx(-0.09, 0.09, 0.66, 0.94, 0.15, 1.0), gx(-0.10, 0.10, 0.62, 0.98, 2.4, 3.3), gx(-0.09, 0.09, 0.40, 0.66, 1.95, 2.2), gx(-0.10, 0.10, 0.02, 0.66, 1.25, 1.55), gx(-0.10, 0.10, 1.0, 1.24, 1.5, 2.1)])
+  | mat("gun_metal", color=(0.13,0.14,0.16), metallic=0.6, roughness=0.45)
+right_arm_barrel = cyl(0.055 * s, 0.75 * s, segs=12, at=(1.5 * s, 0.80 * s, -0.2 * s))
+  | mat("gun_metal", color=(0.13,0.14,0.16), metallic=0.6, roughness=0.45)
+# Muzzle flash: a star in front of the barrel, hidden except while firing
+right_arm_flash = union([b(1.38, 1.62, 0.68, 0.92, -1.75, -0.60), b(1.05, 1.95, 0.74, 0.86, -0.98, -0.80), b(1.44, 1.56, 0.35, 1.25, -0.98, -0.80)])
+  | mat("flash", color=(1.0,0.85,0.45), emissive=(1.0,0.72,0.28), emissive_strength=14)

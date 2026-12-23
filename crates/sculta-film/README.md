@@ -69,10 +69,11 @@ If the output has no extension, it is a folder and gets numbered PNG frames (and
 ```
 
 - **Units:** metres and seconds, Y up. `file` is relative to the shot file.
-- **`tracks`** move every part whose name (or a parent's name) starts with `node`. `sedan:` means the whole model called `sedan`, and `sedan:door_` only its doors. `turn` keys are `[time, degrees]` about the line through `hinge` along `axis`; `move` keys are `[time, [x, y, z]]`. Several tracks on one part apply in order, so list a wheel's spin before the car's movement. Motion starts and stops gently unless `"ease": "linear"`.
+- **`tracks`** move every part whose name (or a parent's name) starts with `node`. `sedan:` means the whole model called `sedan`, and `sedan:door_` only its doors. `turn` keys are `[time, degrees]` about the line through `hinge` along `axis`; `move` keys are `[time, [x, y, z]]`; `size` keys are `[time, scale]` about the hinge, and at 0 the part is gone, along with any lamp it carries. Several tracks on one part apply in order, so list a wheel's spin before the car's movement. Motion starts and stops gently unless `"ease": "linear"`.
 - **`camera`** follows a smooth curve through its keys. Without one, the camera circles the model (or holds still if the model has its own animation) at a distance where nothing leaves the frame. `follow` makes the camera ride along with a part.
 - **`lamps`** shine everywhere, or as a spotlight with `cone` (half angle in degrees). With `node` they move with that part.
 - **`shutter`** (0 to 1, default 0.5) sets motion blur, and `exposure` brightens or darkens a shot.
+- **`floor`** is the height of the ground. Without it, the ground touches the lowest part at the start, hidden parts included.
 - Misspelt settings and tracks that match no part are errors, so nothing is skipped silently.
 
 A 3D shot can also have `"pixel": 5` and `"shades": 9` for the pixel-art look.
@@ -107,7 +108,7 @@ A shot with a `canvas` is flat pixel art. The canvas is enlarged by the largest 
 | | |
 |---|---|
 | `"file": "music.mp3"` | Any audio or video file ffmpeg can read |
-| `"play": "engine"` | A built-in effect: `engine`, `wind`, `rain`, `door`, `beep`, `coin`, `jump`, `boom` |
+| `"play": "engine"` | A built-in effect: `engine`, `wind`, `rain`, `door`, `beep`, `coin`, `jump`, `boom`, `gun`, `hit`, `step`, `reload` |
 | `"notes": "C4 E4 G4:2 - C4+E4"` | Chiptune: each note is half a beat, `:2` makes it twice as long, `-` is a rest, `+` plays notes together |
 
 Notes also take `wave` (`square`, `triangle`, `saw`, `sine`, `noise`) and `tempo` (beats a minute). All sounds take `at`, `seconds`, `volume`, `pan` (-1 left to 1 right), `fade` (`[in, out]` seconds), `pitch` and `loop`. If the mix gets too loud, all of it is turned down together instead of distorting.

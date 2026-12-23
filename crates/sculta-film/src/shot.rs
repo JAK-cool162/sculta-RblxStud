@@ -35,6 +35,8 @@ pub struct Shot {
     /// Part of each frame the shutter is open (0 = no motion blur).
     pub shutter: f32,
     pub exposure: f32,
+    /// Height of the ground; by default it touches the lowest part at the start.
+    pub floor: Option<f32>,
 }
 
 pub struct Placed {
@@ -66,6 +68,8 @@ pub struct Track {
     pub axis: V3,
     pub turn: Keys,
     pub shift: [Keys; 3],
+    /// Scale about the hinge; at 0 the part is gone. No keys means full size.
+    pub size: Keys,
 }
 
 #[derive(Clone, Copy)]
@@ -118,7 +122,13 @@ impl Keys {
 impl Track {
     pub fn at(&self, t: f32) -> Affine {
         let shift = v3(self.shift[0].at(t), self.shift[1].at(t), self.shift[2].at(t));
-        Affine::shift(shift).after(&Affine::turn(self.hinge, self.axis, self.turn.at(t)))
+        let turned = Affine::shift(shift).after(&Affine::turn(self.hinge, self.axis, self.turn.at(t)));
+        if self.size.keys.is_empty() {
+            return turned;
+        }
+        let k = self.size.at(t).max(0.0);
+        let one = Affine::ID;
+        turned.after(&Affine { x: one.x * k, y: one.y * k, z: one.z * k, t: self.hinge * (1.0 - k) })
     }
 }
 
@@ -240,12 +250,13 @@ impl Shot {
             follow: None,
             shutter: 0.5,
             exposure: 1.0,
+            floor: None,
         }
     }
 
     /// Time of the last key of any track or of the camera.
     pub fn last_key(&self) -> f32 {
-        let tracks = self.tracks.iter().flat_map(|t| std::iter::once(&t.turn).chain(&t.shift));
+        let tracks = self.tracks.iter().flat_map(|t| [&t.turn, &t.size].into_iter().chain(&t.shift));
         let moves = tracks.filter_map(|k| k.keys.last()).map(|k| k.0);
         let flat = self.flat.as_ref().map(Flat::last_key);
         moves.chain(self.camera.last().map(|c| c.t)).chain(flat).fold(0.0, f32::max)
@@ -267,7 +278,7 @@ impl Shot {
         }
         only(v, "shot", &[
             "models", "seconds", "light", "ground", "tracks", "camera", "lamps", "follow", "shutter", "exposure",
-            "sounds", "pixel", "shades",
+            "sounds", "pixel", "shades", "floor",
         ])?;
         let mut models = Vec::new();
         for m in rows(&v["models"], "models")? {
@@ -293,6 +304,9 @@ impl Shot {
         }
         shot.shutter = number_or(&v["shutter"], "shutter", shot.shutter)?.clamp(0.0, 1.0);
         shot.exposure = number_or(&v["exposure"], "exposure", 1.0)?;
+        if !v["floor"].is_null() {
+            shot.floor = Some(number(&v["floor"], "floor")?);
+        }
         shot.sounds = sounds(&v["sounds"])?;
         if !v["pixel"].is_null() {
             shot.pixel = Some(number(&v["pixel"], "pixel")?.clamp(1.0, 256.0) as usize);
@@ -300,7 +314,7 @@ impl Shot {
         shot.shades = number_or(&v["shades"], "shades", 8.0)?.clamp(2.0, 256.0) as u32;
         shot.follow = v["follow"].as_str().map(str::to_owned);
         for t in rows(&v["tracks"], "tracks")? {
-            only(t, "track", &["node", "hinge", "axis", "turn", "move", "ease"])?;
+            only(t, "track", &["node", "hinge", "axis", "turn", "move", "size", "ease"])?;
             let linear = match t["ease"].as_str() {
                 None | Some("smooth") => false,
                 Some("linear") => true,
@@ -313,7 +327,11 @@ impl Shot {
                 axis: vector_or(&t["axis"], "axis", v3(0.0, 1.0, 0.0))?,
                 turn: keys(),
                 shift: [keys(), keys(), keys()],
+                size: keys(),
             };
+            for k in rows(&t["size"], "size")? {
+                track.size.keys.push((number(&k[0], "size time")?, number(&k[1], "size")?));
+            }
             if track.axis.len() < 1e-6 {
                 return Err("a track's axis must not be zero".into());
             }
@@ -326,7 +344,7 @@ impl Shot {
                     s.keys.push((at, to.axis(i)));
                 }
             }
-            for list in std::iter::once(&track.turn).chain(&track.shift) {
+            for list in [&track.turn, &track.size].into_iter().chain(&track.shift) {
                 if !list.keys.windows(2).all(|w| w[0].0 < w[1].0) {
                     return Err(format!("track {}: key times must increase", track.node));
                 }
@@ -413,6 +431,14 @@ mod tests {
         assert!((door.at(0.5).point(edge) - edge).len() < 1e-6, "holds the first key before it starts");
         assert!((door.at(9.0).point(edge) - v3(1.0, 0.0, -1.0)).len() < 1e-5, "holds the last key");
         assert!((door.turn.at(1.5) - 45.0).abs() < 1e-3 && door.turn.at(1.1) < 5.0, "eases");
+    }
+
+    #[test]
+    fn size_shrinks_a_part_about_its_hinge() {
+        let f = film(r#"{"node":"flash","hinge":[1,0,0],"size":[[1,1],[2,0]],"ease":"linear"}"#).expect("valid shot");
+        let flash = &f.shots[0].tracks[0];
+        assert!((flash.at(1.5).point(v3(3.0, 0.0, 0.0)) - v3(2.0, 0.0, 0.0)).len() < 1e-6);
+        assert!(flash.at(0.0).inverse().is_some() && flash.at(2.0).inverse().is_none(), "gone at size 0");
     }
 
     #[test]

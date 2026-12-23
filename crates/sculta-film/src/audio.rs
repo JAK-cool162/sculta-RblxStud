@@ -24,11 +24,16 @@ enum Effect {
     Coin,
     Jump,
     Boom,
+    Gun,
+    Hit,
+    Step,
+    Reload,
 }
 
-const EFFECTS: [(&str, Effect); 8] = [
+const EFFECTS: [(&str, Effect); 12] = [
     ("engine", Effect::Engine), ("door", Effect::Door), ("wind", Effect::Wind), ("rain", Effect::Rain),
     ("beep", Effect::Beep), ("coin", Effect::Coin), ("jump", Effect::Jump), ("boom", Effect::Boom),
+    ("gun", Effect::Gun), ("hit", Effect::Hit), ("step", Effect::Step), ("reload", Effect::Reload),
 ];
 
 #[derive(Clone, Copy)]
@@ -263,6 +268,10 @@ impl Effect {
             Effect::Coin => 0.5,
             Effect::Jump => 0.28,
             Effect::Boom => 1.6,
+            Effect::Gun => 0.7,
+            Effect::Hit => 0.3,
+            Effect::Step => 0.12,
+            Effect::Reload => 0.42,
         };
         let n = want.min((natural * RATE) as usize);
         let mut hiss = [Hiss(0x1234_5679), Hiss(0x9ABC_DEF1)];
@@ -319,6 +328,30 @@ impl Effect {
                     Effect::Jump => {
                         phase = (phase + (260.0 + 1900.0 * t) * pitch / RATE).fract();
                         both((if phase < 0.25 { 0.2 } else { -0.2 }) * (1.0 - t / 0.28))
+                    }
+                    Effect::Gun => {
+                        // crack, punch, and a tail that rolls off the walls
+                        let n = soft((0.55 * (-t * 30.0).exp() + 0.05).min(1.0));
+                        phase += 150.0 * pitch * (-t * 22.0).exp() / RATE;
+                        let punch = (phase * TAU).sin() * 0.5 * (-t * 24.0).exp();
+                        let tail = 0.9 * (-t * 38.0).exp() + 0.5 * (-t * 7.0).exp();
+                        n.map(|s| (s * 1.8 * tail + punch).tanh() * 0.8)
+                    }
+                    Effect::Hit => {
+                        // a dull smack with a little snap on top
+                        let n = soft(0.16);
+                        phase += 115.0 * pitch * (1.0 - t * 1.6) / RATE;
+                        let k = (-t * 26.0).exp();
+                        n.map(|s| ((phase * TAU).sin() * 0.7 + s * 1.6) * k)
+                    }
+                    Effect::Step => soft((0.09 * pitch).min(1.0)).map(|s| s * 2.0 * (-t * 45.0).exp()),
+                    Effect::Reload => {
+                        // magazine out, magazine in
+                        let click = |at: f32, hz: f32| {
+                            let t = t - at;
+                            if t < 0.0 { 0.0 } else { ((t * hz * TAU).sin() * 0.3 + raw[0] * 0.4) * (-t * 90.0).exp() }
+                        };
+                        both(click(0.0, 1400.0 * pitch) + click(0.3, 900.0 * pitch) * 1.3)
                     }
                     Effect::Boom => {
                         let n = soft(0.05 * (-t * 2.0).exp() + 0.006);

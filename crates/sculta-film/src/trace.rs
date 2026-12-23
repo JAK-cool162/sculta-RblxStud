@@ -57,6 +57,8 @@ struct LampNow<'a> {
     lamp: &'a Lamp,
     at: V3,
     dir: V3,
+    /// Shrinks with the part that carries it, so a lamp on a hidden part is off.
+    power: f32,
 }
 
 /// The scene at one instant.
@@ -204,7 +206,7 @@ impl<'a> Stage<'a> {
         let sky = Sky::new(shot.light);
         let mut stage = Stage { shot, models, parts, groups, rest, sky, floor: 0.0, span: 1.0 };
         let start = stage.moment(0.0).top.bounds();
-        stage.floor = start.lo.y;
+        stage.floor = shot.floor.unwrap_or(start.lo.y);
         stage.span = (start.hi - start.lo).len().max(1e-6);
         Ok(stage)
     }
@@ -262,7 +264,7 @@ impl<'a> Stage<'a> {
             .iter()
             .map(|lamp| {
                 let m = lamp.node.as_ref().map_or(Affine::ID, |n| self.carry(n, t));
-                LampNow { lamp, at: m.point(lamp.at), dir: m.dir(lamp.dir) }
+                LampNow { lamp, at: m.point(lamp.at), dir: m.dir(lamp.dir).unit(), power: lamp.power * m.x.len() }
             })
             .collect();
         let top = Bvh::build(&boxes);
@@ -473,14 +475,14 @@ impl Moment<'_> {
         if s.face.dot(l) > 0.0 {
             sum += reach(l) * sky.sun * (std::f32::consts::PI * self.open(start, l, f32::MAX));
         }
-        for lamp in &self.lamps {
+        for lamp in self.lamps.iter().filter(|l| l.power > 0.0) {
             let to = lamp.at - s.p;
             let dist = to.len().max(1e-4);
             let l = to * (1.0 / dist);
             if s.face.dot(l) <= 0.0 {
                 continue;
             }
-            let mut k = lamp.lamp.power / (dist * dist);
+            let mut k = lamp.power / (dist * dist);
             if let Some(cone) = lamp.lamp.cone {
                 let (inner, outer) = ((cone * 0.6).to_radians().cos(), cone.to_radians().cos());
                 k *= ((-l.dot(lamp.dir) - outer) / (inner - outer).max(1e-4)).clamp(0.0, 1.0).powi(2);
