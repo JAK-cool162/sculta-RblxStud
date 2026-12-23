@@ -9,6 +9,7 @@ Three low-poly cars built with Sculta, ready for Roblox Studio as MeshParts, as 
 | File | What it is | How to bring it in |
 |---|---|---|
 | `<car>.glb` | MeshPart model: about 20 named meshes, with no faces shared between parts | Import 3D |
+| `<car>.textured.glb` | The same MeshPart model with image textures (tyre tread, woven seats, carpet, brushed rims...) and glossy paint | Import 3D |
 | `<car>.secp.rbxmx` + `<car>.secp_meshes.glb` | Native Parts where Roblox has the shape (trim, lights, seats, glass); body, wheels and steering wheel as mesh | Insert from File, then Import 3D with "Insert Using Scene Position" |
 | `<car>.allparts.rbxmx` + `<car>.allparts_meshes.glb` | The body, pillars and trim as rotated Parts too; only wheels and steering wheel as mesh | Same as above |
 | `<car>.blocks.rbxmx` | Loose-block (voxel) version, 0.25-stud blocks | Insert from File |
@@ -26,6 +27,19 @@ Three low-poly cars built with Sculta, ready for Roblox Studio as MeshParts, as 
 The converters and the rigger live in [`tools/roblox`](../../tools/roblox/README.md), and you can use them on any `.glb`. [Rig: welds, wheels, driving and animation](../../tools/roblox/README.md#rig-welds-wheels-driving-and-animation) explains the rigs and their `Config` values.
 
 ![The sedan through each converter](converters.png)
+
+## The film
+
+[![Four shots from the film](film.png)](film.mp4)
+
+[film.mp4](film.mp4) shows the textured cars with real lighting: the sedan driving by day, the classic opening its doors at sunset, the supercar's scissor doors in a studio, and the classic's headlights at night. It is ray traced by [`sculta-film`](../../crates/sculta-film/README.md). The wheels turn exactly as far as the road they cover, and the doors swing on the hinges the Roblox rigs use.
+
+`python3 make_film.py` rebuilds it (`--draft` for a quick look). It writes the shots to `film.json`, which you can edit and render yourself:
+
+```bash
+cargo build --release -p sculta-film
+target/release/sculta-film examples/roblox-cars/film.json my-film.mp4
+```
 
 ## Doors that open
 
