@@ -30,8 +30,9 @@ Time until one of the five starves and the world starts again:
 | after practice (150 worlds) | 121 s, give or take 11 |
 | the same, muted (150 worlds) | 124 s, give or take 11 |
 | hand-written player that eats below 70 % (60 worlds) | 209 s |
-| after practice, on the real legs (20 worlds) | 63 s, about 4 falls a minute each |
+| after practice, on the real legs (20 worlds) | 63 s, 3.8 falls a minute each |
+| the same minds, legs that also practised on the island itself (40 worlds) | 103 s, 0.35 falls a minute each |
 
-All but the last use simple legs that never fall. The voices make no difference yet: some sounds go with some things (`lo` with coconuts, 2.6 times more than usual), but nobody gains from hearing them.
+All but the last two use simple legs that never fall. The voices make no difference yet: some sounds go with some things (`lo` with coconuts, 2.6 times more than usual), but nobody gains from hearing them.
 
 ![report](island_report.png)
