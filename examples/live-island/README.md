@@ -99,3 +99,14 @@ On the real legs: 66 of 99 first bites after watching are good. After the first 
 A coconut leaves a seed that can be planted and grows into a palm; sticks and stones can be put down (the dog cannot walk through them); two sticks and a stone in one place catch fire. Practice adds a small reward the first time in a life something new is done.
 
 They became farmers: 4.9 seeds planted and 10.8 own coconuts a minute. The world lasts 47 to 68 s (1,400 worlds; real legs 45 to 56 s), and 44 s when they are not allowed to plant. Putting things down is litter, not walls: without it they last 81 s in place of 67 (400 worlds). The reward for the first thing put down taught them that, so it is gone from here on. Fires: only by accident.
+
+### Cold nights and fire
+
+40 s of day, 20 s of night. At night energy goes down faster, except within 4.5 m of a fire. Stick and stone struck together light one, another stick keeps it going, and a fish caught close to a fire fills more.
+
+| 900 worlds, simple legs | first night practice | now | now, fires cannot burn | now, fires do not warm |
+|---|---|---|---|---|
+| fires a minute | 0.11 | 1.40 | - | 1.41 |
+| seconds until the world resets | 46.6 | 51.0 | 45.5 | 45.5 (all +-3) |
+
+Two practices failed because of the rules: stick and stone in hand became a spear before a fire could start, and lighting was the same action as putting down. Two edits of the weights by hand helped: `reuse.js` copies how they walk to a fruit they like to the place where they see a fire (warm 24% to 55% of the night next to a burning fire, without practice), and `split.js` makes striking an action of its own (0.23 to 1.03 fires a minute, without practice). Then a fire school (`FIRE=1`) for 1 in 6 lives. Still weak: hardly any cooked fish, few spears (0.1 a minute), and 45 s on the real legs.
