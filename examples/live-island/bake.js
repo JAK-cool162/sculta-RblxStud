@@ -12,7 +12,7 @@ function finish(name,m,{sharp=50,paint,bump}={}){m=weld(m);if(bump){const N=soft
  const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];P.forEach((x,i)=>{lo[i%3]=Math.min(lo[i%3],x);hi[i%3]=Math.max(hi[i%3],x)});const Q=Uint16Array.from(P,(x,i)=>Math.round((x-lo[i%3])/((hi[i%3]-lo[i%3])||1)*65535)),b=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength).toString("base64");if(P.length/3>65535)throw Error(name+" too big");out[name]={lo,hi,p:b(Q),n:b(Int8Array.from(N)),c:b(Uint8Array.from(C)),i:b(Uint16Array.from(I))};console.log(name,P.length/3,"corners",I.length/3,"faces")}
 const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*Math.max(0,Math.min(1,t))),RED=[.70,.38,.27],DARK=[.45,.22,.16],PALE=[.84,.55,.40],MOSS=[.32,.42,.12];
 const rock=(moss,s=1)=>(x,y,z,n)=>{const a=fbm(x*.55*s,y*.4*s,z*.55*s),b=fbm(x*1.9*s+9,y*2.6*s,z*1.9*s);let c=mix(RED,DARK,.35-a*.9);c=mix(c,PALE,b*1.1-.12);const g=(n[1]-.45)*1.6+fbm(x*1.2,y*1.2,z*1.2)*1.5+moss(x,y,z);return mix(c,mix(MOSS,[.2,.3,.08],b+.4),g)};
-for(const f of["volcano","rocks","plants","human","dog"]){const o=path.join(tmp,f+".glb");execFileSync(S,["eval","--scene","--out",o,path.join(__dirname,"models",f+".sculta")]);const R=read(o);for(const n in R){const m=R[n];
+for(const f of["volcano","rocks","plants","human","dog","tools"]){const o=path.join(tmp,f+".glb");execFileSync(S,["eval","--scene","--out",o,path.join(__dirname,"models",f+".sculta")]);const R=read(o);for(const n in R){const m=R[n];
  if(n=="volcano")finish(n,m,{sharp:75,bump:(x,y,z)=>fbm(x*.62,y*.42,z*.62)*.55+fbm(x*1.9,y*1.5,z*1.9)*.22,paint:rock((x,y,z)=>y<1.6?.15*(1.6-y)-.25:-.55)});
  else if(n=="stump")finish(n,m,{sharp:75,bump:(x,y,z)=>fbm(x*1.1,y*.9,z*1.1)*.3,paint:rock((x,y,z)=>y>2.9?.5:y<1.5?.3:-.3)});
  else if(n.startsWith("slab"))finish(n,m,{sharp:30,paint:rock(()=>-.55,1.6)});
@@ -21,6 +21,7 @@ for(const f of["volcano","rocks","plants","human","dog"]){const o=path.join(tmp,
  else if(n=="trunk")finish(n,m,{sharp:60,paint:(x,y,z,n,c)=>mix(c,[.36,.28,.2],Math.sin(y*19)*.5+fbm(x*6,y*6,z*6)*.5)});
  else if(["frond","fern","broad","flower"].includes(n))finish(n,m,{sharp:40,paint:(x,y,z,n,c)=>mix(c.map(v=>v*.72),c.map(v=>Math.min(1,v*1.28)),Math.hypot(x,z)*(n=="frond"?.4:1)+fbm(x*5,y*5,z*5)*.4)});
  else if(n.startsWith("dog")&&!["dognose","dogears"].includes(n))finish(n,m,{sharp:80,paint:(x,y,z,n2,c)=>{let q=mix([.60,.42,.25],[.44,.29,.16],fbm(x*9,y*9,z*9)+.4+(n=="dogbody"?y*5+.35:0));if(n=="dogpaw"||(n=="dogbody"&&y<-.16)||(n=="doghead"&&x>.56))q=mix(q,[.86,.76,.62],.7);return q}});
+ else if(n=="fish")finish(n,m,{sharp:60,paint:(x,y,z,n2,c)=>Math.abs(x-.05)<.014||Math.abs(x+.045)<.014?[.97,.95,.9]:x>.11?[.3,.2,.15]:[.96,.58,.18]});
  else if(n=="head")finish(n,m,{sharp:80,paint:(x,y,z,n,c)=>{const l=x>.08&&y>.638&&y<.662&&Math.abs(z)<.026;return l?[.66,.36,.31]:mix(c,[.8,.5,.4],x>.05&&y<.70&&y>.66&&Math.abs(z)>.03&&Math.abs(z)<.055?.35:0)}});
  else finish(n,m,{sharp:n=="bananas"?60:80})}}
 fs.writeFileSync(__dirname+"/models.json",JSON.stringify(out));fs.rmSync(tmp,{recursive:true});console.log((fs.statSync(__dirname+"/models.json").size/1e6).toFixed(2),"MB");
