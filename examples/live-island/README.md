@@ -93,3 +93,9 @@ On the real legs: 66 of 99 first bites after watching are good. After the first 
 ### Staying alive
 
 40 more minutes, 5 of 6 practice lives on the normal island. Same 1,400 worlds: 43 to 47 s, and 68% to 76% of the first bites after watching are good (45% when they cannot watch). 67% of those who die were never bitten: they starve. The same minds last 58 s without the dog and 80 s with five more bananas and coconuts, so food is what holds them back.
+
+### Free hands
+
+A coconut leaves a seed that can be planted and grows into a palm; sticks and stones can be put down (the dog cannot walk through them); two sticks and a stone in one place catch fire. Practice adds a small reward the first time in a life something new is done.
+
+They became farmers: 4.9 seeds planted and 10.8 own coconuts a minute. The world lasts 47 to 68 s (1,400 worlds; real legs 45 to 56 s), and 44 s when they are not allowed to plant. Putting things down is litter, not walls: without it they last 81 s in place of 67 (400 worlds). The reward for the first thing put down taught them that, so it is gone from here on. Fires: only by accident.
