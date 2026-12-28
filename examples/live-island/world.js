@@ -18,7 +18,7 @@ class World{
   for(const a of[-.7,0,.7]){let d=.5;while(d<3&&free(p.x+Math.cos(p.dir+a)*d,p.z+Math.sin(p.dir+a)*d,.25))d+=.5;I[n++]=(3-d)/2.5}
   I[n++]=1-p.energy;I[n++]=p.v;let b=null,m=SIGHT*SIGHT;for(const q of this.people)if(q!=p){const d=(q.x-p.x)**2+(q.z-p.z)**2;if(d<m){m=d;b=q}}if(b)put(b.x,b.z);else n+=3,I[n-1]=I[n-2]=I[n-3]=0;I[n++]=p.poorly>0?1:0;I[n++]=p.hit?1:0;
   // hearing: the last thing said nearby, by whom it was said does not matter: from where, how near, and which of the four sounds
-  let h=null;m=EARS*EARS;if(!this.mute)for(const q of this.people)if(q!=p&&q.said>=0&&this.t-q.saidT<1.5){const d=(q.x-p.x)**2+(q.z-p.z)**2;if(d<m){m=d;h=q}}if(h)put(h.x,h.z);else n+=3,I[n-1]=I[n-2]=I[n-3]=0;for(let i=0;i<4;i++)I[n++]=h&&h.said==i?1:0;
+  let h=null;m=EARS*EARS;if(this.mute!==true)for(const q of this.people)if(q!=p&&q.said>=0&&this.t-q.saidT<1.5){const d=(q.x-p.x)**2+(q.z-p.z)**2;if(d<m){m=d;h=q}}let v=h?h.said:-1;if(h&&this.mute=="words")v=Math.floor(h.saidT*7919+h.i*3)%4;if(h&&this.mute=="where"){const a=h.saidT*77.7+h.i;put(p.x+Math.cos(a)*Math.sqrt(m),p.z+Math.sin(a)*Math.sqrt(m))}else if(h)put(h.x,h.z);else n+=3,I[n-1]=I[n-2]=I[n-3]=0;for(let i=0;i<4;i++)I[n++]=v==i?1:0;
   // a heavy rock with food under it: noticed only from close by, and one alone cannot lift it
   h=null;m=FEEL*FEEL;for(const o of this.heavy)if(!o.wait){const d=(o.x-p.x)**2+(o.z-p.z)**2;if(d<m){m=d;h=o}}if(h)put(h.x,h.z);else n+=3,I[n-1]=I[n-2]=I[n-3]=0}
  // dt seconds with the current wishes. walk(p,dt) moves the body: simple legs here, the real ones in the live page. Returns who died

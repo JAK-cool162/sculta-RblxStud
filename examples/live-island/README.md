@@ -36,3 +36,17 @@ Time until one of the five starves and the world starts again:
 All but the last two use simple legs that never fall. The voices make no difference yet: some sounds go with some things (`lo` with coconuts, 2.6 times more than usual), but nobody gains from hearing them.
 
 ![report](island_report.png)
+
+### Heavy rocks and voices
+
+Two heavy rocks hide food. They are noticed only from close by and take two people. (Standing close is enough, the hands do not really grip.)
+
+| rocks lifted a minute, simple legs | |
+|---|---|
+| before any practice with rocks | 0.22 |
+| after practice, others sensed from anywhere | 1.09, muted 1.02 |
+| after practice, others seen within 8 m, heard within 16 m | 1.67, muted 1.44 (2,800 worlds) |
+| the same, words swapped at random | 1.63 against 1.65 |
+| the same, heard from a wrong side | 1.62 against 1.65 |
+
+So hearing somebody helps a little, but neither the word nor the direction is used: not a language. `node mute_test.js 1000 40000000 words` repeats the check.
