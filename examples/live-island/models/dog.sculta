@@ -1,0 +1,20 @@
+# A lean stray dog, 58 cm at the shoulder, 24 kg. Every part hangs from its own joint at (0,0,0); forward is +x
+def e(cx,z,ry,rz) = [(-(z+rz*cos(2*pi*i/18)), ry*sin(2*pi*i/18)) for i in range(18)]
+# trunk as a loft along x: joint = middle of the back line between shoulder (+0.27) and hip (-0.27)
+_body = loft([(-0.36,e(0,-0.02,0.050,0.055)),(-0.30,e(0,-0.03,0.085,0.090)),(-0.18,e(0,-0.035,0.088,0.088)),(-0.04,e(0,-0.055,0.095,0.100)),(0.10,e(0,-0.085,0.110,0.132)),(0.22,e(0,-0.085,0.108,0.142)),(0.30,e(0,-0.055,0.090,0.118)),(0.36,e(0,-0.030,0.060,0.080))]) | rot(0,90,0)
+dogbody = _body | mat("fur", color=(0.62,0.42,0.22))
+_neck = tube([(0.30,0,0.00),(0.38,0,0.09),(0.46,0,0.18)], r=0.068)
+_skull = sphere(1,segs=22) | scale(0.085,0.068,0.066) | move(0.49,0,0.225)
+_muz = loft([(0,[(0.044*cos(2*pi*i/14),0.040*sin(2*pi*i/14)) for i in range(14)]),(0.07,[(0.035*cos(2*pi*i/14),0.031*sin(2*pi*i/14)) for i in range(14)]),(0.125,[(0.026*cos(2*pi*i/14),0.024*sin(2*pi*i/14)) for i in range(14)])]) | rot(0,98,0) | move(0.535,0,0.208)
+_brow = [sphere(0.020,segs=10) | scale(1.2,1,0.7) | move(0.545,s*0.032,0.262) for s in [-1,1]]
+doghead = union([_neck,_skull,_muz] + _brow) | remesh(voxel_size=0.0075) | decimate(0.4) | mat("fur", color=(0.62,0.42,0.22))
+dogears = union([loft([(0,[(-0.026,-0.006),(0.026,-0.010),(0.026,0.006),(-0.026,0.010)]),(0.055,[(-0.020,-0.005),(0.018,-0.007),(0.018,0.003),(-0.020,0.007)]),(0.095,[(-0.004,-0.002),(0.004,-0.002),(0.004,0.002),(-0.004,0.002)])]) | rot(s*-24,-14,0) | move(0.462,s*0.045,0.268) for s in [-1,1]]) | mat("dark", color=(0.22,0.14,0.08))
+dognose = union([sphere(0.0155,segs=12) | move(0.662,0,0.202)] + [sphere(0.0105,segs=10) | move(0.560,s*0.040,0.245) for s in [-1,1]]) | mat("black", color=(0.04,0.03,0.03))
+dogtail = tube([(-0.34,0,0.0),(-0.42,0,0.06),(-0.48,0,0.15),(-0.50,0,0.25)], r=0.018) | mat("fur", color=(0.62,0.42,0.22))
+def ez(z,cx,rx,ry) = (z,[(cx+rx*cos(2*pi*i/12), ry*sin(2*pi*i/12)) for i in range(12)])
+# upper legs 0.20, lower legs 0.20, paws
+dogupfront = loft([ez(-0.20,0,0.026,0.024),ez(-0.10,0,0.034,0.030),ez(0,0.004,0.052,0.040),ez(0.06,0.004,0.040,0.030)]) | mat("fur", color=(0.62,0.42,0.22))
+doglowfront = loft([ez(-0.20,0,0.017,0.017),ez(-0.10,0,0.019,0.018),ez(0,0,0.026,0.024),ez(0.02,0,0.018,0.018)]) | mat("fur", color=(0.62,0.42,0.22))
+dogupback = loft([ez(-0.20,0,0.030,0.025),ez(-0.10,0.004,0.050,0.036),ez(0,0,0.074,0.046),ez(0.06,0,0.050,0.034)]) | mat("fur", color=(0.62,0.42,0.22))
+doglowback = loft([ez(-0.20,0,0.017,0.017),ez(-0.10,-0.004,0.019,0.018),ez(0,0,0.030,0.025),ez(0.02,0,0.018,0.018)]) | mat("fur", color=(0.62,0.42,0.22))
+dogpaw = sphere(1,segs=14) | scale(0.040,0.026,0.020) | move(0.016,0,-0.012) | mat("fur", color=(0.62,0.42,0.22))
