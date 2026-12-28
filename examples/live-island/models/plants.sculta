@@ -14,3 +14,7 @@ flower = union([leaf(0.42+0.12*rand(i,5), 0.13) | rot(0, -68+45*rand(i,6), i*360
 def banana(a) = tube([(0.075*cos(t*0.3)-0.075,0,-0.085*sin(t*0.3)*1.2) for t in range(7)], r=0.018) | move(0.035,0,0) | rot(0,-18,a)
 bananas = union([banana(i*51) for i in range(7)] + [cyl(0.02,0.09,segs=8) | move(0.02,0,0.03)]) | mat("banana", color=(0.93,0.78,0.16))
 berries = union([icosphere(0.035,subdiv=1) | move(0.11*cos(i*2.4)*(0.4+0.6*rand(i,8)),0.11*sin(i*2.4)*(0.4+0.6*rand(i,9)),0.10+0.16*rand(i,10)) for i in range(16)]) | mat("berry", color=(0.45,0.10,0.55))
+# The two new fruits: same shape, only the colour differs. Which one is good changes from world to world
+def fruit(i) = union([icosphere(0.085,subdiv=3) | scale(1,1,0.92), icosphere(0.03,subdiv=1) | move(0,0,0.075)]) | move(0.095*cos(i*2.094),0.095*sin(i*2.094),0.08)
+redfruit = union([fruit(i) for i in range(3)]) | mat("redfruit", color=(0.85,0.07,0.06))
+bluefruit = union([fruit(i) for i in range(3)]) | mat("bluefruit", color=(0.08,0.20,0.85))

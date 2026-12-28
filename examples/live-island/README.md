@@ -74,3 +74,18 @@ A stick and a stone in hand, and standing still for 1.2 s, make a spear. It catc
 | seconds until the world resets | 70 | 69 | 72 (60 on the real legs) |
 
 In the second practice some lives began with a spear, or with its parts, in hand, and every mind grew from 16 to 24 neurons (new ones start without a say, so it begins exactly as good). Tests always start with empty hands.
+
+### Fishing, then copying
+
+With five fish in place of three and 30 more minutes, they catch 0.46 fish a minute (0.12 before, same worlds). Survival did not clearly change (71 and 68 s, +-5).
+
+Two new fruits: in every world a coin decides which one feeds and which one makes ill, so it cannot be inborn. An own taste, or a taste seen within 8 m, changes how much a fruit is liked. How strongly is set by two genes; the one for watching started at 0. That link was built by hand, its strength and how to act on it were learned. A first practice on the island alone failed. The second one spent part of the time in a tasting school (no dog, nobody starves, many fruits), and the gene for watching went from 0.07 to 0.87.
+
+| island, simple legs, 1,400 worlds | can watch | cannot watch |
+|---|---|---|
+| very first bite good, somebody nearby tasted before | 68% | 46% |
+| very first bite good, nobody nearby tasted | 50% | 50% |
+| all bites good | 65% | 57% |
+| seconds until the world resets | 43 | 41 |
+
+On the real legs: 66 of 99 first bites after watching are good. After the first practice the world lasted 48 s, so school cost some survival. One who is told the answer (`teacher_test.js`) does not help the other four more than anybody else does: 58% and 57% of their first bites are good, 47% when they cannot watch.
