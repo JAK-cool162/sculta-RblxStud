@@ -1,0 +1,2 @@
+// One move becomes two, by hand: striking a fire starts as a copy of putting down, and putting down is made rarer. node split.js in out [how much rarer]
+const fs=require("fs"),{SIZE,HID,SEES,ACTS}=require("./world.js"),{grow}=require("./train_minds.js"),[,,a,b,k]=process.argv,J=JSON.parse(fs.readFileSync(a)),W=grow(J.W,J.hid);for(let m=0;m<5;m++){const at=i=>m*SIZE+(SEES+1)*HID+(HID+1)*i,p=at(ACTS-2),s=at(ACTS-1);for(let h=0;h<=HID;h++)W[s+h]=W[p+h];W[p]-=+(k||3)}J.W=[...W].map(x=>+x.toFixed(3));J.hid=HID;fs.writeFileSync(b,JSON.stringify(J));
