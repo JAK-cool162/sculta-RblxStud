@@ -89,3 +89,7 @@ Two new fruits: in every world a coin decides which one feeds and which one make
 | seconds until the world resets | 43 | 41 |
 
 On the real legs: 66 of 99 first bites after watching are good. After the first practice the world lasted 48 s, so school cost some survival. One who is told the answer (`teacher_test.js`) does not help the other four more than anybody else does: 58% and 57% of their first bites are good, 47% when they cannot watch.
+
+### Staying alive
+
+40 more minutes, 5 of 6 practice lives on the normal island. Same 1,400 worlds: 43 to 47 s, and 68% to 76% of the first bites after watching are good (45% when they cannot watch). 67% of those who die were never bitten: they starve. The same minds last 58 s without the dog and 80 s with five more bananas and coconuts, so food is what holds them back.
