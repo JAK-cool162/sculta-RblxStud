@@ -50,3 +50,15 @@ Two heavy rocks hide food. They are noticed only from close by and take two peop
 | the same, heard from a wrong side | 1.62 against 1.65 |
 
 So hearing somebody helps a little, but neither the word nor the direction is used: not a language. `node mute_test.js 1000 40000000 words` repeats the check.
+
+### The dog
+
+Its rules are written by hand: go for somebody alone, bite (costs 0.3 of a full belly), keep away from two together, run from a stone. Its running is learned, on top of a trot that is given.
+
+| simple legs, all five together | before practice | after |
+|---|---|---|
+| bites a minute | 3.32 | 1.51 |
+| stones thrown a minute | 0.49 | 1.22 |
+| seconds until the world resets | 61 | 70 (58 on the real legs) |
+
+Voices, 3,000 worlds each: words swapped at random, no clear change (69.9 s against 68.5, give or take 2.0). Heard from a wrong side: 1.87 bites a minute against 1.51, and 3.1 s less (give or take 2.0). They use where a shout comes from, not what is said.
