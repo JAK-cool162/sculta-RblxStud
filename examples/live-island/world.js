@@ -6,7 +6,7 @@ const RX=18.5,RZ=11.5,ROCK=[[-7.6,-3.4,1.5],[-5.4,-3.4,2.2],[-3,-3.4,2.7],[-.6,-
 const inside=(x,z)=>1-Math.hypot(x/RX,z/RZ)+.035*Math.sin(x*.55+1)+.03*Math.sin(z*.9-x*.2);
 const height=(x,z)=>{const i=inside(x,z);return i<0?Math.max(-2.2,i*7):.95*smooth(i/.42)+.05*Math.sin(x*.9)*Math.sin(z*1.1)*smooth(i/.3)+.25*smooth((i-.45)/.4)};
 const free=(x,z,r=.3)=>inside(x,z)>.035&&!BLOCK.some(b=>(x-b[0])**2+(z-b[1])**2<(b[2]+r)**2);
-const KIND=["banana","coconut","berries","stone","stick"],GIVES=[.42,.5,-.3,0,0],FISH=.5,FISHES=3,MAKE=1.2,USES=5,BITE=.3,THROW=4.5,COUNT=[4,3,5,5,5],HEAVY=2,FEEL=4.5,TWO=1.7,NAMES=["Kip","Lumi","Tavo","Mox","Bea"],DAY=70;   // without food they last 70 seconds
+const KIND=["banana","coconut","berries","stone","stick"],GIVES=[.42,.5,-.3,0,0],FISH=.5,FISHES=5,MAKE=1.2,USES=5,BITE=.3,THROW=4.5,COUNT=[4,3,5,5,5],HEAVY=2,FEEL=4.5,TWO=1.7,NAMES=["Kip","Lumi","Tavo","Mox","Bea"],DAY=70;   // without food they last 70 seconds
 const KEEPS=6,SOUND=["ka","lo","mi","ren"],SIGHT=8,EARS=16,SEES=4*3+3+1+1+3+1+1+3+4+3+4+8+KEEPS,ACTS=3+4+KEEPS,HID=24,SIZE=(SEES+1)*HID+(HID+1)*ACTS;
 class World{
  constructor(r=Math.random){this.r=r;this.lives=0;this.reset()}
