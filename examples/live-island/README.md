@@ -62,3 +62,15 @@ Its rules are written by hand: go for somebody alone, bite (costs 0.3 of a full 
 | seconds until the world resets | 61 | 70 (58 on the real legs) |
 
 Voices, 3,000 worlds each: words swapped at random, no clear change (69.9 s against 68.5, give or take 2.0). Heard from a wrong side: 1.87 bites a minute against 1.51, and 3.1 s less (give or take 2.0). They use where a shout comes from, not what is said.
+
+### Crafting
+
+A stick and a stone in hand, and standing still for 1.2 s, make a spear. It catches five fish in the shallow water, and the dog keeps away from it. A hand-written player lives 73 s without and 171 s with crafting.
+
+| simple legs, all five together | before | first practice | second practice |
+|---|---|---|---|
+| spears a minute | 0.15 | 0.44 | 1.17 |
+| fish a minute | 0.01 | 0.01 | 0.06 |
+| seconds until the world resets | 70 | 69 | 72 (60 on the real legs) |
+
+In the second practice some lives began with a spear, or with its parts, in hand, and every mind grew from 16 to 24 neurons (new ones start without a say, so it begins exactly as good). Tests always start with empty hands.
