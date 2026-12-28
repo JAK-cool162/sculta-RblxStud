@@ -1,0 +1,66 @@
+# Blocky hero, 5 units tall. Every part hangs from its own joint at (0,0,0). Forward is +x, left is +y, up is +z
+def rbox(x,y,z,w=0.07) = box(x,y,z) | bevel(all, w, segs=2)
+torsoA = rbox(1,2,2) | mat("tee", color=(0.045,0.045,0.055))
+torsoB = rbox(1,2,2) | mat("suit", color=(0.27,0.27,0.32))
+torsoC = rbox(1,2,2) | mat("hoodie", color=(0.62,0.80,0.95))
+torsoD = rbox(1,2,2) | mat("foe", color=(0.10,0.09,0.13))
+# prints on the chest sit 2 cm in front of it
+def dot(y,z,r) = cyl(r,0.05,axis=x,segs=28,at=(0.5,y,z))
+_h1 = cyl(0.135,0.05,axis=x,segs=28,at=(0.5,0.10,0.45))
+_h2 = cyl(0.135,0.05,axis=x,segs=28,at=(0.5,-0.10,0.45))
+_h3 = extrude2d([(-0.222,-0.045),(0,-0.30),(0.222,-0.045),(0,0.09)],0,0.05) | rot(90,0,90) | move(0.475,0,0.45)
+heart = union([_h1,_h2,_h3]) | move(0,0.24,0) | mat("heart", color=(0.95,0.09,0.13))
+bar = union([box(0.05,0.09,0.46,at=(0.5,-0.42,0.43)),box(0.05,0.22,0.08,at=(0.5,-0.42,0.64)),box(0.05,0.22,0.08,at=(0.5,-0.42,0.22))]) | mat("white", color=(0.95,0.95,0.95))
+# a little cube in three shades under the heart
+def quad(a,b,c,d) = extrude2d([a,b,c,d],0,0.05) | rot(90,0,90) | move(0.475,0,-0.38)
+cubeT = quad((0,0.36),(-0.30,0.19),(0,0.02),(0.30,0.19)) | mat("cubeT", color=(1.0,0.45,0.40))
+cubeL = quad((-0.30,0.16),(-0.30,-0.17),(-0.015,-0.34),(-0.015,-0.01)) | mat("cubeL", color=(0.85,0.12,0.15))
+cubeR = quad((0.30,0.16),(0.015,-0.01),(0.015,-0.34),(0.30,-0.17)) | mat("cubeR", color=(0.55,0.05,0.10))
+# second outfit: a ring of moons around a bigger one
+moons = union([dot(0.62*sin(2*pi*i/7),0.62*cos(2*pi*i/7)-0.08,0.155) for i in range(7)] + [dot(0,-0.08,0.25)]) | mat("moon", color=(0.93,0.93,0.97))
+# third outfit: stripe, pocket, strings and hood
+bandC = box(1.03,2.03,0.20,at=(0,0,-0.30)) | bevel(all,0.02) | mat("gold", color=(0.98,0.66,0.12))
+bandC2 = box(1.03,2.03,0.07,at=(0,0,-0.50)) | mat("white", color=(0.95,0.95,0.95))
+hood = torus(0.62,0.17,segs=28,rings=10) | scale(0.86,1.12,0.9) | rot(0,-10,0) | move(-0.04,0,1.06) | mat("hoodC", color=(0.72,0.87,0.98))
+cords = union([tube([(0.53,s*0.24,0.98),(0.55,s*0.25,0.70),(0.545,s*0.23,0.42)],r=0.032) for s in [-1,1]]) | mat("white", color=(0.95,0.95,0.95))
+crossD = union([box(0.05,0.16,1.35) | rot(a,0,0) | move(0.5,0,0) for a in [-45,45]]) | mat("foered", color=(0.90,0.10,0.16))
+collar = torus(0.50,0.13,segs=28,rings=10) | scale(1,1,0.9) | move(0,0,1.02) | mat("scarf", color=(0.88,0.10,0.16))
+# head: a round can, its middle at (0,0,0)
+def can(r,h,b) = revolve([(0,-h),(r-b,-h),(r-b*0.45,-h+b*0.13),(r-b*0.13,-h+b*0.45),(r,-h+b),(r,h-b),(r-b*0.13,h-b*0.45),(r-b*0.45,h-b*0.13),(r-b,h),(0,h)],segs=48)
+head = can(0.62,0.60,0.20) | mat("skin", color=(1,1,1))
+# face drawn on the can: a = angle to the left, z = height
+def fc(a,z,r=0.625) = (r*cos(a),r*sin(a),z)
+def eye(a,z,rx,rz) = sphere(1,segs=20) | scale(0.030,rx,rz) | rot(0,0,a*180/pi) | move(0.612*cos(a),0.612*sin(a),z)
+eyes = union([eye(s*0.30,0.03,0.070,0.115) for s in [-1,1]]) | mat("ink", color=(0.02,0.02,0.025))
+eyesShut = union([tube([fc(s*0.30+0.13*u,0.01+0.075*(1-u*u)) for u in [-1,-0.6,-0.2,0.2,0.6,1]],r=0.028) for s in [-1,1]]) | mat("ink", color=(0.02,0.02,0.025))
+wink = union([eye(0.30,0.03,0.070,0.115), tube([fc(-0.30+0.14*u,0.02-0.05*u*u) for u in [-1,-0.5,0,0.5,1]],r=0.028)]) | mat("ink", color=(0.02,0.02,0.025))
+smile = tube([fc(0.40*u,-0.16-0.17*(1-u*u)) for u in [-1,-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8,1]],r=0.032) | mat("ink", color=(0.02,0.02,0.025))
+smirk = tube([fc(0.36*u,-0.24-0.10*(1-u*u)+0.08*u) for u in [-1,-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8,1]],r=0.034) | mat("ink", color=(0.02,0.02,0.025))
+brows = union([tube([fc(s*(0.13+0.34*u),0.17+0.12*u) for u in [0,0.25,0.5,0.75,1]],r=0.034) for s in [-1,1]]) | mat("ink", color=(0.02,0.02,0.025))
+grin = union([sphere(1,segs=22) | scale(0.030,0.040,0.10) | rot(0,0,0.40*u*180/pi) | move(0.606*cos(0.40*u),0.606*sin(0.40*u),-0.22-0.04*(1-u*u)) for u in [-0.8,-0.62,-0.44,-0.26,-0.08,0.08,0.26,0.44,0.62,0.8]]) | mat("ink", color=(0.02,0.02,0.025))
+teeth = union([box(0.03,0.055,0.09) | rot(0,0,0.40*u*180/pi) | move(0.632*cos(0.40*u),0.632*sin(0.40*u),-0.215-0.035*(1-u*u)) for u in [-0.66,-0.47,-0.28,-0.095,0.095,0.28,0.47,0.66]]) | mat("white", color=(0.95,0.95,0.95))
+visor = box(0.10,1.02,0.20) | bevel(all,0.03) | move(0.585,0,0.10) | mat("foeglow", color=(1.0,0.12,0.18))
+maskD = can(0.635,0.61,0.20) | mat("foemask", color=(0.13,0.12,0.17))
+# hat, tilted by the pose
+hatbrim = revolve([(0.45,-0.03),(0.80,-0.06),(0.98,0.02),(1.00,0.06),(0.97,0.08),(0.80,0.00),(0.45,0.05),(0.45,-0.03)],segs=48) | mat("hat", color=(0.085,0.085,0.105))
+hattop = revolve([(0,0),(0.60,0),(0.575,0.35),(0.60,0.70),(0.66,0.92),(0.64,0.97),(0.40,0.93),(0,0.90)],segs=48) | mat("hat", color=(0.085,0.085,0.105))
+band = revolve([(0.56,0.04),(0.632,0.04),(0.622,0.24),(0.56,0.24),(0.56,0.04)],segs=48) | mat("band", color=(1,1,1))
+# hair: every lock is a three-sided spike bent along its own curve
+def lock(p,q,r,w,n) = sweep([(w,0),(-w*0.55,w*0.75),(-w*0.55,-w*0.75)], bezier([p,q,r],segs=7), scale_end=0.04)
+def hang(a,d,z0,z1,out,w) = lock((0.42*cos(a),0.42*sin(a),z0),(out*cos(a),out*sin(a),z0+0.02),((out-0.10)*cos(a+d),(out-0.10)*sin(a+d),z1),w,0)
+_fringe = [hang(-1.25+0.278*i, 0.16*(rand(i,1)-0.35), 0.40, 0.30-0.40*pow(abs(-1.25+0.278*i),1.6)-0.13*rand(i,2), 0.84, 0.15) for i in range(10)]
+_back = [hang(1.45+0.30*i, 0.12*(rand(i,3)-0.5), 0.30, -0.42-0.30*rand(i,4), 0.90, 0.19) for i in range(12)]
+_mid = [hang(1.30+0.42*i, 0.2*(rand(i,5)-0.5), 0.38, -0.02-0.30*rand(i,6), 1.02, 0.17) for i in range(9)]
+def tuft(a,x1,z1,x2,z2,w) = lock((0.45*cos(a),0.45*sin(a),0.36),(x1*cos(a),x1*sin(a),z1),(x2*cos(a+0.2),x2*sin(a+0.2),z2),w,0)
+_tuft = [tuft(1.75,1.35,0.42,1.22,1.18,0.24), tuft(2.35,1.45,0.34,1.45,0.98,0.23), tuft(-1.85,1.30,0.40,1.25,1.02,0.22), tuft(-2.5,1.42,0.30,1.50,0.80,0.21), tuft(3.1,1.30,0.30,1.55,0.60,0.22), tuft(1.15,1.18,0.42,1.30,0.80,0.17), tuft(-1.2,1.15,0.40,1.25,0.70,0.15)]
+hair = _fringe + _back + _mid + _tuft | mat("hair", color=(0.62,0.13,0.10))
+# limbs, white where the outfit gives the colour. Arm: shoulder at 0, middle half a unit further down. Leg: hip at 0
+sleeve = box(1.05,1.05,1.12) | bevel(all,0.07,segs=2) | move(0,0,-0.02) | mat("sleeve", color=(1,1,1))
+hand = box(1,1,2) | bevel(all,0.08,segs=2) | move(0,0,-0.5) | mat("hand", color=(1,1,1))
+cuff = box(1.07,1.07,0.17) | bevel(all,0.03) | move(0,0,-0.72) | mat("cuff", color=(0.98,0.66,0.12))
+leg = box(0.99,0.99,1.5) | bevel(all,0.06,segs=2) | move(0,0,-0.75) | mat("pants", color=(1,1,1))
+shoe = box(1.08,1.04,0.66) | bevel(all,0.09,segs=2) | move(0.02,0,-1.66) | mat("shoe", color=(0.86,0.05,0.09))
+sole = box(1.16,1.12,0.17) | bevel(all,0.05,segs=2) | move(0.03,0,-1.95) | mat("white", color=(0.95,0.95,0.95))
+_laces = [box(0.05,0.52,0.075,at=(0.575,0,-1.46-0.135*i)) for i in range(3)]
+_side = [box(0.62,0.04,0.085) | rot(0,-20,0) | move(0.02,s*0.53,-1.62) for s in [-1,1]]
+trim = union(_laces + _side + [box(0.08,0.86,0.20,at=(0.555,0,-1.79))]) | mat("white", color=(0.95,0.95,0.95))

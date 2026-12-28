@@ -1,0 +1,32 @@
+# Two beasts. Heads look along +x with the neck joint at (0,0,0); a body is a chain of the same segment laid along a curve by the film
+def ell(x,y,z,a,b,c,s=24) = sphere(1,segs=s) | scale(a,b,c) | move(x,y,z)
+def spike(x,y,z,r,h,ay,az) = cone(r,0.01,h,segs=8) | move(0,0,h/2) | rot(0,ay,0) | rot(0,0,az) | move(x,y,z)
+# --- the mud worm: a fat blunt head that is nearly all mouth
+_wt = [ell(0.2,0,0.55,2.1,1.75,1.25), ell(1.7,0,0.62,1.35,1.45,0.95), ell(-1.2,0,0.1,1.6,1.7,1.5)]
+_wl = [ell(1.0+0.35*rand(i,1)*2-0.6*(i%4),(rand(i,2)-0.5)*2.4,1.25+0.45*rand(i,3)-0.12*(i%4),0.42+0.25*rand(i,4),0.42,0.30,12) for i in range(16)]
+wormTop = union(_wt + _wl) | cut(ell(1.9,0,-0.42,2.5,1.28,1.0)) | remesh(voxel_size=0.11) | mat("worm", color=(0.42,0.29,0.21))
+wormJaw = union([ell(0.9,0,-0.25,2.0,1.45,0.62), ell(2.1,0,-0.18,0.95,1.15,0.45)] + [ell(0.2+0.45*i,(-1)*1.15,-0.45,0.34,0.32,0.34,10) for i in range(6)] + [ell(0.2+0.45*i,1*1.15,-0.45,0.34,0.32,0.34,10) for i in range(6)] ) | cut(ell(1.6,0,0.35,2.1,1.12,0.62)) | remesh(voxel_size=0.10) | mat("wormJaw", color=(0.38,0.26,0.19))
+wormTeethTop = union([cone(0.13,0.01,0.55+0.25*rand(i,7),segs=8) | rot(180,0,0) | move(1.05+1.75*cos((-1.25+2.5*i/12)),1.30*sin((-1.25+2.5*i/12)),0.02+0.12*cos((-1.25+2.5*i/12))) for i in range(13)]) | mat("tooth", color=(0.97,0.95,0.86))
+wormTeethLow = union([cone(0.12,0.01,0.50+0.2*rand(i,8),segs=8) | move(1.05+1.72*cos((-1.25+2.5*i/12)),1.16*sin((-1.25+2.5*i/12)),0.26) for i in range(13)]) | mat("tooth", color=(0.97,0.95,0.86))
+wormThroat = ell(0.55,0,0.12,1.55,1.22,0.80) | mat("throat", color=(0.30,0.12,0.52))
+wormTongue = tube(bezier([(0.4,0,-0.15),(1.6,0,0.10),(2.5,0,0.45),(3.3,0,0.0)],segs=16),r=0.34) | scale(1,1.5,0.6) | mat("tongueP", color=(0.72,0.25,0.80))
+wormEyes = union([ell(1.5-0.55*i,(-1)*(1.22+0.12*i),1.12+0.05*i,0.17,0.12,0.17,14) for i in range(3)] + [ell(1.5-0.55*i,1*(1.22+0.12*i),1.12+0.05*i,0.17,0.12,0.17,14) for i in range(3)]) | mat("eyeY", color=(1.0,0.80,0.10))
+_sg = [ell((rand(i,11)-0.5)*1.0,1.02*cos(i*0.62),0.98*sin(i*0.62),0.36+0.14*rand(i,12),0.26,0.26,10) for i in range(10)]
+wormSeg = union([ell(0,0,0,0.95,1.05,1.0)] + _sg) | remesh(voxel_size=0.10) | mat("worm", color=(0.42,0.29,0.21))
+wormLeg = union([tube([(0,0,0),(0.1,0.65,-0.2),(0.25,0.85,-0.95)],r=0.17), spike(0.25,0.85,-0.85,0.14,0.55,160,0), spike(0.25,0.95,-0.85,0.10,0.45,150,70)]) | mat("wormLeg", color=(0.33,0.22,0.17))
+# --- the white dragon
+dragTop = union([ell(-0.1,0,0.35,1.15,0.85,0.72), ell(1.35,0,0.36,1.35,0.55,0.38), ell(2.45,0,0.44,0.45,0.46,0.36), ell(2.65,0.24,0.66,0.22,0.17,0.17,12), ell(2.65,-0.24,0.66,0.22,0.17,0.17,12), ell(0.55,0.52,0.72,0.50,0.22,0.24,14), ell(0.55,-0.52,0.72,0.50,0.22,0.24,14)]) | cut(ell(1.6,0,-0.10,1.75,0.42,0.26)) | remesh(voxel_size=0.07) | mat("drag", color=(0.93,0.94,0.96))
+dragJaw = union([ell(0.9,0,-0.12,1.55,0.52,0.24), ell(2.1,0,-0.10,0.42,0.38,0.20), ell(-0.2,0,-0.05,0.7,0.70,0.42)]) | cut(ell(1.3,0,0.14,1.55,0.36,0.22)) | remesh(voxel_size=0.07) | mat("drag", color=(0.93,0.94,0.96))
+dragMouth = union([ell(1.0,0,0.10,1.45,0.40,0.16), ell(0.2,0,0.05,0.75,0.55,0.40)]) | mat("mouthT", color=(0.02,0.20,0.24))
+dragTongue = tube(bezier([(0.3,0,0.02),(1.6,0,0.12),(2.4,0,0.55),(3.3,0,0.05)],segs=18),r=0.17) | scale(1,1.7,0.6) | mat("tongueT", color=(0.05,0.80,0.68))
+dragTeethTop = union([cone(0.075,0.01,0.34+0.16*(i%2),segs=7) | rot(180,0,0) | move(0.55+0.36*i,(-1)*(0.47-0.028*i),0.02) for i in range(6)] + [cone(0.075,0.01,0.34+0.16*(i%2),segs=7) | rot(180,0,0) | move(0.55+0.36*i,1*(0.47-0.028*i),0.02) for i in range(6)] + [cone(0.10,0.01,0.55,segs=7) | rot(180,0,0) | move(2.62,s*0.20,0.02) for s in [-1,1]]) | mat("tooth", color=(0.99,0.98,0.93))
+dragTeethLow = union([cone(0.07,0.01,0.30+0.12*(i%2),segs=7) | move(0.70+0.33*i,(-1)*(0.42-0.025*i),0.20) for i in range(5)] + [cone(0.07,0.01,0.30+0.12*(i%2),segs=7) | move(0.70+0.33*i,1*(0.42-0.025*i),0.20) for i in range(5)] + [cone(0.09,0.01,0.46,segs=7) | move(2.28,s*0.18,0.22) for s in [-1,1]]) | mat("tooth", color=(0.99,0.98,0.93))
+dragEyes = union([ell(0.86,s*0.62,0.66,0.20,0.10,0.15,16) for s in [-1,1]]) | mat("eyeG", color=(1.0,0.78,0.08))
+dragPupil = union([ell(0.92,s*0.70,0.66,0.045,0.05,0.13,10) for s in [-1,1]]) | mat("ink", color=(0.02,0.02,0.03))
+dragHorns = union([sweep([(0.13*cos(2*pi*i/7),0.13*sin(2*pi*i/7)) for i in range(7)], bezier([(-0.1,s*0.35,0.85),(-0.7,s*0.55,1.65),(-1.9,s*0.75,1.75)],segs=12), scale_end=0.06) for s in [-1,1]] + [sweep([(0.08*cos(2*pi*i/6),0.08*sin(2*pi*i/6)) for i in range(6)], bezier([(-0.9,s*0.35,1.55),(-1.1,s*0.75,2.05),(-1.5,s*0.85,2.35)],segs=8), scale_end=0.08) for s in [-1,1]]) | mat("horn", color=(0.55,0.60,0.70))
+dragWhisk = union([sweep([(0.05,0),(-0.03,0.045),(-0.03,-0.045)], bezier([(2.5,s*0.40,0.45),(2.9,s*1.5,1.0),(1.4,s*2.3,0.3),(0.2,s*2.0,-0.9)],segs=22), scale_end=0.15) for s in [-1,1]]) | mat("whisk", color=(0.80,0.85,0.92))
+def fur(x,y,z,l,a,b) = sweep([(0.20,0),(-0.11,0.16),(-0.11,-0.16)], bezier([(x,y,z),(x-l*0.45,y+a*0.5,z+b*0.5),(x-l,y+a*0.7,z+b*0.6)],segs=6), scale_end=0.05)
+dragMane = union([fur(-0.25-0.12*(i%3),0.78*cos(0.35+i*0.40),0.35+0.75*sin(0.35+i*0.40),1.35+0.7*rand(i,21),1.1*cos(0.35+i*0.40),1.1*sin(0.35+i*0.40)) for i in range(16)]) | mat("mane", color=(0.80,0.87,0.95))
+dragSeg = union([ell(0,0,0,0.80,0.72,0.72)] + [ell(-0.05,0.40*(i-1),-0.55+0.10*abs(i-1),0.52,0.26,0.20,12) for i in range(3)]) | remesh(voxel_size=0.07) | mat("drag", color=(0.93,0.94,0.96))
+dragFin = union([fur(0.25-0.3*i,0,0.60,1.0,0,1.0-0.1*i) for i in range(2)] + [fur(0,s*0.5,0.42,0.9,s*0.7,0.5) for s in [-1,1]]) | mat("mane", color=(0.80,0.87,0.95))
+dragLeg = union([tube([(0,0.35,0),(-0.35,0.95,-0.30),(0.25,1.25,-0.85)],r=0.19)] + [spike(0.25+0.05*i,1.12+0.13*i,-0.85,0.085,0.55,105+12*i,-25+25*i) for i in range(3)]) | mat("drag", color=(0.93,0.94,0.96))
