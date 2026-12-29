@@ -34,4 +34,4 @@ _k2 = [put(_cr,a,0.30,0.70,64,0.72,0.34,-40) for a in [142,160]]
 hair = union([_cap]+_t1+_t2+_m1+_m2+_m3+_m4+_s1+_s2+_f1+_f2+_k1+_k2) | mat("hair", color=(0.085,0.085,0.092))
 # arrow of the move tool: a square rod with a pointed end, along x
 arrow = union([box(2.2,0.10,0.10,at=(1.1,0,0)), cone(0.22,0.0,0.9,segs=4) | rot(0,90,0) | move(2.55,0,0)]) | mat("arrow", color=(1,1,1))
-floor = box(1400,1400,0.05,at=(0,0,-0.025)) | mat("floor", color=(1,1,1))
+floor = box(1400,1400,60,at=(0,0,-30)) | mat("floor", color=(1,1,1))
