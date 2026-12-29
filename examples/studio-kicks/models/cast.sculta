@@ -1,0 +1,37 @@
+# Everything here is built from nothing: x = its right, y = forward, z = up. 1 step = 1 stud
+def rbox(x,y,z,w=0.06) = box(x,y,z) | bevel(all, w, segs=3)
+torso = rbox(2,1,2) | mat("torso", color=(1,1,1))
+limb = rbox(1,1,2) | mat("limb", color=(1,1,1))
+# head: a round can with soft rims
+def can(r,h,b) = revolve([(0,-h),(r-b,-h),(r-b*0.62,-h+b*0.08),(r-b*0.29,-h+b*0.29),(r-b*0.08,-h+b*0.62),(r,-h+b),(r,h-b),(r-b*0.08,h-b*0.62),(r-b*0.29,h-b*0.29),(r-b*0.62,h-b*0.08),(r-b,h),(0,h)],segs=56)
+head = can(0.62,0.60,0.30) | mat("head", color=(1,1,1))
+# feather ears: a bent leaf, thin, with a quill
+def leaf(n=18) = [(0.27*pow(sin(pi*pow(i/n,0.80)),0.85)*(1-0.12*i/n)+0.10*pow(i/n,2),1.35*i/n) for i in range(n+1)] + [(-0.25*pow(sin(pi*pow(1-i/n,0.80)),0.85)+0.10*pow(1-i/n,2),1.35*(1-i/n)) for i in range(1,n)]
+feather = extrude2d(leaf(),0,0.035) | rot(90,0,0) | move(0,0.0175,0) | mat("feather", color=(1,1,1))
+# one moth wing, lying in the x-z plane, root at the top left corner (0,0)
+wing = extrude2d([(0.0,0.02),(0.30,0.08),(0.64,-0.10),(0.98,-0.50),(1.26,-1.05),(1.48,-1.60),(1.64,-2.10),(1.66,-2.42),(1.50,-2.62),(1.20,-2.58),(0.88,-2.44),(0.58,-2.36),(0.36,-2.10),(0.20,-1.60),(0.08,-1.0),(0.0,-0.5)],0,0.06) | rot(90,0,0) | move(0,0.03,0) | mat("wing", color=(1,1,1))
+# hair: a lumpy cap plus layers of flat curved blades. Each blade is a thin claw: root at 0, tip at the end, hanging down -z
+def r(i,k) = fract(sin(i*12.9898+k*78.233)*43758.5453)
+def fract(x) = x-floor(x)
+def claw(c,n=7) = [(c*pow(i/n,2)-0.5*pow(1-i/n,0.6)*(0.75+0.5*sin(pi*i/n)),-i/n) for i in range(n)] + [(c,-1.0)] + [(c*pow(1-i/n,2)+0.5*pow(i/n,0.6)*(0.75+0.5*sin(pi*(1-i/n))),-(1-i/n)) for i in range(1,n+1)]
+_cl = extrude2d(claw(0.55),0,0.10) | rot(90,0,0)
+_cr = extrude2d(claw(-0.55),0,0.10) | rot(90,0,0)
+# a = way round (0 right, 90 forward), h = height of the root, q = distance from the middle, up = how far it lifts off, l,w = size
+def put(b,a,h,q,up,l,w,tw=0) = b | scale(w,1.2,l) | rot(0,0,tw*0) | rot(0,tw,0) | rot(-up,0,0) | rot(0,0,a+90) | move(q*cos(a*pi/180),q*sin(a*pi/180),h)
+_cap = sphere(0.72,segs=18) | scale(1.04,1.04,0.84) | cut(box(1.9,1.0,1.4,at=(0,0.86,-0.42))) | move(0,-0.05,0.20)
+_t1 = [put(_cl,i*40+30*r(i,1),0.78,0.16+0.12*r(i,2),62+16*r(i,3),0.80+0.2*r(i,4),0.52,30*r(i,5)-15) for i in range(9)]
+_t2 = [put(_cr,i*33+20+20*r(i,6),0.66,0.44,48+16*r(i,7),0.72+0.3*r(i,8),0.50,40*r(i,9)-20) for i in range(11)]
+_m1 = [put(_cl,152+i*21+14*r(i,10),0.42,0.58,12+22*r(i,11),0.62+0.50*r(i,12),0.50,80*r(i,13)-40) for i in range(12)]
+_m2 = [put(_cr,146+i*20+14*r(i,14),0.16,0.62,8+24*r(i,15),0.60+0.52*r(i,16),0.48,80*r(i,17)-40) for i in range(13)]
+_m3 = [put(_cl,150+i*20+14*r(i,18),-0.12,0.62,4+28*r(i,19),0.60+0.55*r(i,20),0.46,90*r(i,21)-45) for i in range(13)]
+_m4 = [put(_cr,160+i*20+14*r(i,22),-0.40,0.56,0+26*r(i,23),0.72+0.45*r(i,24),0.42,60*r(i,25)-30) for i in range(11)]
+_s1 = [put(_cl,a,0.40,0.64,17+a*0.3,1.75,0.46,16) for a in [36,20,4]]
+_s2 = [put(_cr,a,0.40,0.64,17+(180-a)*0.3,1.75,0.46,-16) for a in [144,160,176]]
+_f1 = [put(_cl,a,0.56,0.60,20,0.58+0.34*r(a,3),0.40,24) for a in [56,72,88]]
+_f2 = [put(_cr,a,0.56,0.60,22,0.50+0.36*r(a,4),0.40,-26) for a in [100,114,128,140]]
+_k1 = [put(_cl,a,0.30,0.70,64,0.72,0.34,40) for a in [40,20]]
+_k2 = [put(_cr,a,0.30,0.70,64,0.72,0.34,-40) for a in [142,160]]
+hair = union([_cap]+_t1+_t2+_m1+_m2+_m3+_m4+_s1+_s2+_f1+_f2+_k1+_k2) | mat("hair", color=(0.085,0.085,0.092))
+# arrow of the move tool: a square rod with a pointed end, along x
+arrow = union([box(2.2,0.10,0.10,at=(1.1,0,0)), cone(0.22,0.0,0.9,segs=4) | rot(0,90,0) | move(2.55,0,0)]) | mat("arrow", color=(1,1,1))
+floor = box(1400,1400,0.05,at=(0,0,-0.025)) | mat("floor", color=(1,1,1))
