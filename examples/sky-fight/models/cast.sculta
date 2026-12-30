@@ -1,0 +1,12 @@
+# Everything here is built from nothing: x = its right, y = forward, z = up. 1 step = 1 stud
+def rbox(x,y,z,w=0.045) = box(x,y,z) | bevel(all, w, segs=2)
+torso = rbox(2,1,2) | mat("torso", color=(1,1,1))
+limb = rbox(1,1,2) | mat("limb", color=(1,1,1))
+def can(r,h,b) = revolve([(0,-h),(r-b,-h),(r-b*0.62,-h+b*0.08),(r-b*0.29,-h+b*0.29),(r-b*0.08,-h+b*0.62),(r,-h+b),(r,h-b),(r-b*0.08,h-b*0.62),(r-b*0.29,h-b*0.29),(r-b*0.62,h-b*0.08),(r-b,h),(0,h)],segs=28)
+head = can(0.62,0.60,0.30) | mat("head", color=(1,1,1))
+# the big ball: 32 slices, 16 rows, so its flat faces show
+ball = revolve([(max(0,sin(pi*i/16)), 0-cos(pi*i/16)) for i in range(17)],segs=32) | mat("ball", color=(1,1,1))
+# sky ring and portal
+ring = torus(1,0.035) | mat("ring", color=(1,1,1))
+disc = cyl(1,0.01) | mat("disc", color=(1,1,1))
+floor = box(2,2,0.002,at=(0,0,-0.001)) | mat("floor", color=(1,1,1))
