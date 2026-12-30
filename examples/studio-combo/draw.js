@@ -10,7 +10,7 @@ uniform vec3 sunD;uniform float drift;
 vec3 sky(vec3 d){float y=max(d.y,0.);vec2 u=d.xz/(y+.24)*.95+vec2(drift,0.);float s=max(dot(normalize(d),sunD),0.),away=smoothstep(.35,-.9,dot(normalize(d.xz),normalize(sunD.xz)));
  vec2 q=vec2(fb(u*1.3+3.1),fb(u*1.3+vec2(7.7,1.9)));float n=fb(u*1.15+q*1.1),m=fb(u*2.6+q*1.6+11.),f=fb(u*vec2(6.,7.)+q*2.+5.);
  float thick=smoothstep(.30,.72,n*.62+m*.38),t=thick*.8+f*.2;
- vec3 c=mix(vec3(.86,.875,.89),vec3(.60,.625,.65),smoothstep(.30,.95,t));c+=(.5-m)*.20+(.5-f)*.07;
+ vec3 c=mix(vec3(.86,.875,.89),vec3(.63,.655,.68),smoothstep(.30,.95,t));c+=(.5-m)*.20+(.5-f)*.07;
  float hole=smoothstep(.565,.70,fb(u*.85+q*.8+vec2(21.,4.))+.19*away*smoothstep(.12,.55,y)-.045);vec3 bl=mix(vec3(.24,.47,.62),vec3(.06,.24,.45),smoothstep(.1,.75,y));c=mix(c,bl,hole*.93);
  c+=vec3(.30,.29,.28)*pow(s,5.)+vec3(.35)*pow(s,40.);c*=mix(1.,.90,away);
  vec3 hz=mix(vec3(.80,.86,.88),vec3(.55,.68,.72),away*.6);c=mix(c,hz,smoothstep(.16,.0,y)*.72);c=mix(c,vec3(.45,.60,.63),smoothstep(.022,.0,y)*.55);return min(c,vec3(1.));}`;
@@ -29,9 +29,9 @@ void main(){vec3 n=normalize(N),v=normalize(eye-P),b=lin(C*tint);float al=1.;
  float nl=dot(n,sun),k=nl>0.?shade(nl):0.;
  if(mode==4){// dark wet-looking floor: a wide soft sun streak, thin printed lines close by, a greenish haze far away
   vec3 r=reflect(-v,vec3(0,1,0));float d=length(P.xz-eye.xz);vec2 e=normalize(r.xz),su=normalize(sun.xz);float q=dot(e,su),el=r.y;
-  float st=pow(max(q,0.),15.)*smoothstep(-.02,.26,el)*(1.-.75*smoothstep(.42,.85,el)),wide=pow(max(q*.5+.5,0.),3.);float rough=.86+.28*fb(P.xz*.35);
-  vec3 g=mix(vec3(.020,.048,.075),vec3(.150,.165,.172),wide);g+=vec3(.44,.46,.46)*st*rough*mix(.10,1.,k);g*=mix(.42,1.,mix(1.,k,.55+.45*wide));
-  float far=smoothstep(8.,150.,d);g=mix(g,mix(vec3(.085,.16,.185),vec3(.215,.275,.285),wide),far*.72);
+  float st=pow(max(q,0.),15.)*smoothstep(-.02,.26,el)*(1.-.75*smoothstep(.42,.85,el)),wide=pow(max(q*.5+.5,0.),2.2);float rough=.86+.28*fb(P.xz*.35);
+  vec3 g=mix(vec3(.036,.066,.086),vec3(.190,.210,.216),wide);g+=vec3(.44,.46,.46)*st*rough*mix(.10,1.,k);g*=mix(.42,1.,mix(1.,k,.55+.45*wide));
+  float far=smoothstep(4.,110.,d);g=mix(g,mix(vec3(.115,.195,.215),vec3(.225,.285,.295),wide),far*.80);
   vec2 t=(O.xz+vec2(6.,3.))/24.;float ln=texture(T,t).r;ln*=smoothstep(75.,10.,d);g+=ln*(.050+.08*st+.03*wide);g+=(ns(P.xz*5.)-.5)*.012;
   o=vec4(min(g,vec3(1.)),1.);return;}
  if(mode==6){o=vec4(b.r>.0?C*tint:tint,1.);return;}vec3 amb=ambC*(.80+.20*n.y);vec3 c=b*amb+b*sunC*max(nl,0.)*k;vec3 h=normalize(sun+v);c+=sunC*.02*pow(max(dot(n,h),0.),18.)*k+vec3(.012,.014,.016)*pow(1.-max(dot(n,v),0.),3.);

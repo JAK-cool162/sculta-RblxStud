@@ -7,4 +7,9 @@ def can(r,h,b) = revolve([(0,-h),(r-b,-h),(r-b*0.62,-h+b*0.08),(r-b*0.29,-h+b*0.
 head = can(0.62,0.60,0.30) | mat("head", color=(1,1,1))
 # the lamp in the fist: a flat square sitting just outside the end of the arm
 lamp = box(0.56,0.56,0.03) | mat("lamp", color=(1,1,1))
-floor = box(9000,9000,0.2,at=(0,0,-0.1)) | mat("floor", color=(1,1,1))
+# the floor in rings, so that no single tile is huge (huge ones shimmer)
+def ring(a,b) = box(a,a,0.2,at=(0,0,-0.1)) | cut(box(b,b,1))
+floor = box(60,60,0.2,at=(0,0,-0.1)) | mat("floor", color=(1,1,1))
+floor_b = ring(300,60) | mat("floor_b", color=(1,1,1))
+floor_c = ring(1600,300) | mat("floor_c", color=(1,1,1))
+floor_d = ring(9000,1600) | mat("floor_d", color=(1,1,1))
