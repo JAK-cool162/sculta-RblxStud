@@ -1,0 +1,5 @@
+models.json
+poses.json
+frames/
+*.mp4
+*.wav
