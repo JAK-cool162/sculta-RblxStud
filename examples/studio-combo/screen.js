@@ -1,0 +1,17 @@
+// The editor around the picture, drawn with lines and boxes in a 1024x576 space. The words in it are mine
+(function(root){
+const W=(x,...a)=>Letters.write(x,...a),t=(x,s,px,y,h=4.6,o={})=>W(x,s,px,y,h,{col:"#b9bcc6",bold:.13,gap:.22,...o});
+const TREE=[[0,"Workspace","#5aa7e6"],[1,"Camera","#9aa0ad"],[1,"Terrain","#4fb572"],[1,"Floor","#9aa0ad"],[1,"Combo rig","#e0b94a"],[2,"Moves","#8d79d6"],[3,"idle","#c8cbd4"],[3,"jab","#c8cbd4"],[3,"hook","#c8cbd4"],[3,"sweep","#c8cbd4"],[3,"spin","#c8cbd4"],[3,"uppercut","#c8cbd4"],[2,"Head","#9aa0ad"],[2,"Torso","#9aa0ad"],[2,"Left Arm","#9aa0ad"],[2,"Right Arm","#9aa0ad"],[2,"Left Leg","#9aa0ad"],[2,"Right Leg","#9aa0ad"],[0,"Lighting","#e6d35a"],[0,"Sounds","#e07f5a"]];
+const ROWS=["Torso","Right Arm","Right Leg","Head","Left Arm","Left Leg"],KEYS=[0,2,4,6,8,10,11,13,14,15,17,18,19,21,22,24,30,32,36,39,41,45,47,49,52];
+function draw(x,i,n){x.save();x.fillStyle="#000";x.fillRect(0,0,1024,69);x.fillRect(0,510,1024,66);x.fillStyle="#17181d";x.fillRect(867,69,157,441);x.fillStyle="#0c0d10";x.fillRect(867,69,2,441);x.fillStyle="#24262d";x.fillRect(873,74,147,10);t(x,"Search",877,81,4.4,{col:"#7f838f"});
+ TREE.forEach(([d,s,c],k)=>{const y=93+k*9.6,a=876+d*7;if(s=="Combo rig"){x.fillStyle="#24406b";x.fillRect(870,y-6,154,9.4)}x.fillStyle="#8b8f9a";x.beginPath();x.moveTo(a,y-3.6);x.lineTo(a+3,y-1.8);x.lineTo(a,y);x.fill();x.fillStyle=c;x.beginPath();x.roundRect(a+5,y-4.4,5,5,1.2);x.fill();t(x,s,a+13,y)});
+ x.fillStyle="#24262d";x.fillRect(869,300,155,10);t(x,"Properties",946,307,4.4,{at:"mid"});["Name","Speed","Loop","Easing"].forEach((s,k)=>{const y=321+k*10.5;x.fillStyle=k%2?"#1b1c22":"#1f2027";x.fillRect(870,y-7,154,10.5);t(x,s,877,y);t(x,["Combo rig","Normal","on","Linear"][k],944,y,4.6,{col:"#dfe1e8"})});
+ // move timeline
+ const X=524,Y=405,w=310,h=105;x.fillStyle="rgba(22,23,29,.94)";x.beginPath();x.roundRect(X,Y,w,h+6,[4,4,0,0]);x.fill();x.strokeStyle="#5b5e69";x.lineWidth=.8;x.stroke();x.fillStyle="#111218";x.fillRect(X+1,Y+1,w-2,13);t(x,"combo timeline",X+12,Y+10,4.8);x.strokeStyle="#9a9daa";x.lineWidth=.9;x.beginPath();x.moveTo(X+299,Y+5.4);x.lineTo(X+303,Y+9.4);x.moveTo(X+303,Y+5.4);x.lineTo(X+299,Y+9.4);x.stroke();["File","Edit","Item","Keys","Camera","Options"].forEach((s,k)=>t(x,s,X+9+k*27,Y+20.5,4.2,{col:"#9da1ad"}));
+ const g=x.createLinearGradient(X,0,X+w,0);g.addColorStop(0,"#2c2f47");g.addColorStop(1,"#23262f");x.fillStyle=g;x.fillRect(X+1,Y+24,w-2,h-24);x.fillStyle="rgba(0,0,0,.25)";x.fillRect(X+1,Y+24,78,h-24);const kx=v=>X+88+v*3.55;x.strokeStyle="#6a6fa6";x.lineWidth=.7;x.beginPath();x.moveTo(X+80,Y+36);x.lineTo(X+w-2,Y+36);for(let v=0;v<=60;v+=1){x.moveTo(kx(v),Y+36);x.lineTo(kx(v),Y+(v%5?34:31))}x.stroke();
+ ROWS.forEach((s,k)=>{const y=Y+46+k*11;t(x,s,X+14,y+1.8,4.4,{col:"#a7aabb"});x.fillStyle="#e4e6ee";x.fillRect(X+70,y-1.8,3.6,3.6);x.strokeStyle="rgba(230,232,245,.9)";for(let j=0;j<KEYS.length;j++){if((j*7+k*3)%11==0)continue;x.lineWidth=.8;x.beginPath();x.arc(kx(KEYS[j]),y,2.7,0,7);x.stroke();x.fillStyle="#fff";x.beginPath();x.arc(kx(KEYS[j]),y,1,0,7);x.fill()}});
+ x.fillStyle="#000";x.fillRect(X-2,510,w+4,8);
+ // mouse
+ x.fillStyle="#fff";x.strokeStyle="#111";x.lineWidth=.7;x.beginPath();[[0,0],[0,9.4],[2.2,7.4],[3.8,10.8],[5.3,10.1],[3.9,6.8],[6.8,6.7]].forEach((p,k)=>x[k?"lineTo":"moveTo"](473+p[0],470+p[1]));x.closePath();x.fill();x.stroke();x.restore()}
+root.Screen={draw};
+})(window);
