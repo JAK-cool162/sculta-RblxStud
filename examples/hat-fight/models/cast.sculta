@@ -1,0 +1,43 @@
+# Built from nothing: x = its right, y = forward, z = up. 1 step = 1 stud
+def rbox(x,y,z,w=0.07) = box(x,y,z) | bevel(all, w, segs=3)
+torso = rbox(2,1,2) | mat("torso", color=(1,1,1))
+limb = rbox(1,1,2) | mat("limb", color=(1,1,1))
+def can(r,h,b) = revolve([(0,-h),(r-b,-h),(r-b*0.62,-h+b*0.08),(r-b*0.29,-h+b*0.29),(r-b*0.08,-h+b*0.62),(r,-h+b),(r,h-b),(r-b*0.08,h-b*0.62),(r-b*0.29,h-b*0.29),(r-b*0.62,h-b*0.08),(r-b,h),(0,h)],segs=56)
+head = can(0.62,0.60,0.30) | mat("head", color=(1,1,1))
+# top hat: brim with a small curl, a crown that widens, a dent on top
+hat = union([revolve([(0,0),(0.98,0.05),(1.03,0.12),(0.98,0.15),(0.60,0.09),(0,0.09)],segs=48), revolve([(0,0.05),(0.58,0.05),(0.56,0.30),(0.66,0.88),(0.62,0.95),(0.50,0.90),(0,0.86)],segs=48)]) | mat("hat", color=(0.016,0.015,0.019))
+band = revolve([(0.55,0.10),(0.595,0.10),(0.585,0.30),(0.55,0.30)],segs=48) | mat("band", color=(0.05,0.008,0.008))
+# hair: a cap and flat blades that poke out under the brim
+def r(i,k) = fract(sin(i*12.9898+k*78.233)*43758.5453)
+def fract(x) = x-floor(x)
+def claw(c,n=6) = [(c*pow(i/n,2)-0.5*pow(1-i/n,0.6),-i/n) for i in range(n)] + [(c,-1.0)] + [(c*pow(1-i/n,2)+0.5*pow(i/n,0.6),-(1-i/n)) for i in range(1,n+1)]
+_cl = extrude2d(claw(0.5),0,0.10) | rot(90,0,0)
+_cr = extrude2d(claw(-0.5),0,0.10) | rot(90,0,0)
+def put(b,a,h,q,up,l,w) = b | scale(w,1.2,l) | rot(-up,0,0) | rot(0,0,a+90) | move(q*cos(a*pi/180),q*sin(a*pi/180),h)
+_cap = can(0.70,0.42,0.25) | cut(box(1.3,0.8,1.0,at=(0,0.72,-0.35))) | move(0,-0.02,0.30)
+_h1 = [put(_cl,170+i*20,0.42,0.62,12+22*r(i,1),0.75+0.3*r(i,2),0.42) for i in range(11)]
+_h2 = [put(_cr,160+i*22,0.10,0.62,6+20*r(i,3),0.50+0.3*r(i,4),0.40) for i in range(11)]
+_h3 = [put(_cl,30+i*26,0.52,0.60,26+18*r(i,5),0.42+0.22*r(i,6),0.34) for i in range(6)]
+hair = union([_cap]+_h1+_h2+_h3) | mat("hair", color=(0.075,0.014,0.009))
+# collar ring and the baseball bat
+collar = revolve([(0.62,0),(0.80,0.02),(0.86,0.30),(0.80,0.33),(0.66,0.20)],segs=40) | mat("collar", color=(0.02,0.018,0.022))
+bat = revolve([(0,-1.95),(0.14,-1.94),(0.21,-1.86),(0.225,-1.60),(0.215,-0.9),(0.16,-0.1),(0.095,0.6),(0.085,1.55),(0.10,1.66),(0.165,1.72),(0.175,1.82),(0.12,1.92),(0,1.94)],segs=28) | mat("bat", color=(1,1,1))
+sticker = extrude2d([(0.20*cos(i*pi/14),0.42*sin(i*pi/14)) for i in range(28)],0,0.02) | rot(90,0,0) | mat("sticker", color=(1,1,1))
+# pistol: grip at the origin, barrel along +y
+pistol = union([box(0.16,0.95,0.24,at=(0,0.42,0.16)), box(0.15,0.26,0.55,at=(0,0.02,-0.16)) | bevel(all,0.03,segs=1), box(0.05,0.22,0.05,at=(0,0.24,-0.06)), box(0.09,0.20,0.09,at=(0,0.95,0.18))]) | mat("pistol", color=(0.16,0.18,0.21))
+# rifle
+rifle = union([box(0.20,1.30,0.30,at=(0,0.50,0.14)) | bevel(all,0.03,segs=1), box(0.09,1.00,0.09,at=(0,1.55,0.18)), box(0.15,0.42,0.15,at=(0,1.25,0.18)), box(0.16,0.75,0.20,at=(0,-0.48,0.08)), box(0.18,0.14,0.42,at=(0,-0.86,0.02)), box(0.14,0.24,0.50,at=(0,0.02,-0.20)), box(0.13,0.28,0.62,at=(0,0.56,-0.26)) | rot(0,0,0), box(0.10,0.50,0.12,at=(0,0.42,0.37))]) | mat("rifle", color=(0.022,0.026,0.034))
+# straight sword, blade along +z
+sword = union([extrude2d([(-0.13,0.3),(0.13,0.3),(0.12,2.6),(0,3.1),(-0.12,2.6)],0,0.06) | rot(90,0,0) | move(0,0.03,0)]) | mat("sword", color=(0.035,0.045,0.065))
+swordgold = union([box(0.75,0.12,0.10,at=(0,0,0.27)), cone(0.09,0.02,0.25,segs=8) | rot(0,90,0) | move(0.40,0,0.29), cone(0.09,0.02,0.25,segs=8) | rot(0,-90,0) | move(-0.40,0,0.29), cylinder(0.06,0.55) | move(0,0,-0.02), sphere(0.10,segs=10) | move(0,0,-0.32)]) | mat("gold", color=(0.62,0.42,0.06))
+# katana: a bent blade, small round guard, red grip
+def bend(t) = 0.42*t*t
+_kp = [(bend(i/12)-0.075,0.25+3.9*i/12) for i in range(12)] + [(bend(1),4.32)] + [(bend(1-i/12)+0.075,0.25+3.9*(1-i/12)) for i in range(1,13)]
+katana = extrude2d(_kp,0,0.045) | rot(90,0,0) | move(0,0.022,0) | mat("katana", color=(0.05,0.075,0.10))
+edge = extrude2d([(bend(i/12)+0.02,0.25+3.9*i/12) for i in range(13)] + [(bend(1-i/12)+0.078,0.25+3.9*(1-i/12)) for i in range(13)],0,0.05) | rot(90,0,0) | move(0,0.025,0) | mat("edge", color=(0.55,0.62,0.68))
+guard = union([cylinder(0.20,0.06) | move(0,0,0.20), cylinder(0.09,0.08) | move(0,0,-0.68)]) | mat("guard", color=(0.50,0.52,0.05))
+grip = cylinder(0.075,0.85) | move(0,0,-0.24) | mat("grip", color=(0.16,0.008,0.014))
+beam = box(1,1,1) | mat("beam", color=(1,1,1))
+panel = box(1,0.02,1) | mat("panel", color=(1,1,1))
+ringband = revolve([(0.92,-0.10),(1,-0.10),(1,0.10),(0.92,0.10)],segs=40) | mat("ring", color=(1,1,1))
+floor = box(1400,1400,60,at=(0,0,-30)) | mat("floor", color=(1,1,1))

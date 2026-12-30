@@ -1,0 +1,27 @@
+// Puts the cast on the floor for one frame. DATA (poses.json): F lens, f[i] = {R camera, p eye, who:{name:[C centres, R turns of torso head armR armL legR legL]}, fx...}
+(function(root){
+const mm=(a,b)=>{const o=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)o.push(a[r*3]*b[c]+a[r*3+1]*b[3+c]+a[r*3+2]*b[6+c]);return o},mv=(a,v)=>[0,1,2].map(r=>a[r*3]*v[0]+a[r*3+1]*v[1]+a[r*3+2]*v[2]),add=(a,b)=>a.map((v,i)=>v+b[i]);
+const rx=a=>[1,0,0, 0,Math.cos(a),-Math.sin(a), 0,Math.sin(a),Math.cos(a)],ry=a=>[Math.cos(a),0,Math.sin(a), 0,1,0, -Math.sin(a),0,Math.cos(a)],rz=a=>[Math.cos(a),-Math.sin(a),0, Math.sin(a),Math.cos(a),0, 0,0,1],I=[1,0,0,0,1,0,0,0,1];
+const M=(R,p,s=[1,1,1])=>new Float32Array([R[0]*s[0],R[3]*s[0],R[6]*s[0],0,R[1]*s[1],R[4]*s[1],R[7]*s[1],0,R[2]*s[2],R[5]*s[2],R[8]*s[2],0,...p,1]),h=(...c)=>c.map(v=>v/255),SUN=[.341,.629,-.699];
+const CLOTH={hero:{torso:[h(122,72,55),h(74,44,41)],arm:[h(231,227,196),h(158,161,142)],leg:[h(50,66,96),h(28,39,58)],head:[h(228,218,188),h(160,158,143)]},dummy:{torso:[h(118,126,158),h(74,84,116)],arm:[h(178,192,228),h(97,114,154)],leg:[h(178,192,228),h(97,114,154)],head:[h(186,198,230),h(105,120,158)]}},BAT=[h(192,158,142),h(126,102,97)];
+function body(L,name,[C,R]){const hero=name=="hero",K=CLOTH[hero?"hero":"dummy"],put=(part,i,m)=>L.push({part,M:M(R[i],C[i]),tint:K[m][0],dark:K[m][1],shine:.12});put("torso",0,"torso");for(const i of[2,3])put("limb",i,"arm");for(const i of[4,5])put("limb",i,"leg");
+ const H=R[1],hp=C[1],on=(part,o,s,x={})=>L.push({part,M:M(H,add(hp,mv(H,o)),s),shine:.10,...x});L.push({part:"head",M:M(H,hp),mode:3,tex:hero?"heroFace":"dummyFace",tint:K.head[0],dark:K.head[1],shine:.10});
+ if(hero){on("hair",[0,.05,0],[1,1,1]);on("hat",[0,.40,0],[1.02,1,1.02],{shine:.5});on("band",[0,.40,0],[1.02,1,1.02]);on("collar",[0,-.66,0],[1.05,1,1.05],{shine:.35});
+  const B=mm(R[0],rz(-42*Math.PI/180)),p=add(C[0],mv(R[0],[0,.1,.72]));L.push({part:"bat",M:M(B,p),mode:7,tint:BAT[0],dark:BAT[1],shine:.10});L.push({part:"sticker",M:M(mm(B,ry(Math.PI)),add(p,mv(B,[0,-1.02,.205]))),mode:6,tex:"sticker"})}}
+const G=(L,parts,Mx,shine=.5)=>{for(const part of parts)L.push({part,M:Mx,shine})};
+function scene(d){const L=[{part:"floor",M:M(I,[0,0,0]),mode:4,noShadow:1}];for(const n in d.who)body(L,n,d.who[n]);
+ for(const w of d.tool||[])G(L,w.k=="katana"?["katana","edge","guard","grip"]:w.k=="sword"?["sword","swordgold"]:[w.k],M(w.R,w.p,[w.s||1,w.s||1,w.s||1]),w.k=="katana"?.8:.5);
+ if(d.wall)L.push({part:"panel",M:M(d.wall.R,d.wall.p,[d.wall.w,d.wall.h,1]),mode:5,tex:d.wall.k,flat:1});
+ const all=Object.values(d.who).map(w=>w[0][0]),c=all.length?[0,1,2].map(k=>all.reduce((s,v)=>s+v[k],0)/all.length):[0,2,0],far=Math.max(7,...all.map(v=>Math.hypot(v[0]-c[0],v[2]-c[2])+6));return{cam:{R:d.R,p:d.p,F:DATA.F,cx:512,cy:290},list:L,at:c,r:Math.min(26,far),sun:SUN}}
+// flat light on top of the picture: fire coloured shots, white cuts
+const line=(x,a,b,c,d,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+function top(x,d){x.lineCap="butt";for(const[a,b,c,e,w]of d.shot||[]){x.save();x.globalCompositeOperation="lighter";x.filter=`blur(${W/1024*5}px)`;line(x,a,b,c,e,w*2.6,"rgba(255,60,40,.55)");x.restore();line(x,a,b,c,e,w*1.35,"rgba(255,120,60,.9)");line(x,a,b,c,e,w*.8,"#ffc21c")}
+ for(const[a,b,c,e,w]of d.cut||[]){x.save();x.filter=`blur(${W/1024*3}px)`;line(x,a,b,c,e,w*1.25,"rgba(220,245,255,.5)");x.restore();line(x,a,b,c,e,w,"#fff")}}
+const poly=(x,P,col)=>{x.fillStyle=col;x.beginPath();for(const p of P)p.forEach((q,i)=>x[i?"lineTo":"moveTo"](q[0],q[1]));x.fill("evenodd")};
+// black and white part: bg colour, shapes of the other colour, and the two people as cut-outs. where a white shape lies under them they turn black
+function duel(x,d,n){x.fillStyle=d.bw?"#fdfdfd":"#000";x.fillRect(0,0,1024,576);const ink=d.bw?"#000":"#fdfdfd";for(const P of d.shapes||[])poly(x,P,ink);if(d.who&&Object.keys(d.who).length){const c=D.mask(scene(d),n,d.cutink??(d.bw?0:1));x.drawImage(c,0,0,1024,576)}}
+Draw.prototype.mask=function(S,n,white){S.list=S.list.filter(l=>l.mode!=4);for(const l of S.list){l.flat=1;l.tint=[1,1,1];l.mode=0}const k=this.sk;this.sk=this.blank;const c=this.frame(S,n);this.sk=k;const m=this.mc||(this.mc=document.createElement("canvas"));m.width=this.w;m.height=this.h;const x=m.getContext("2d",{willReadFrequently:true});x.drawImage(c,0,0);const I=x.getImageData(0,0,m.width,m.height),a=I.data,v=white?253:0;for(let i=0;i<a.length;i+=4){a[i+3]=a[i];a[i]=a[i+1]=a[i+2]=v}x.putImageData(I,0,0);return m};
+let D,cv,W,H;const film={start(w,h){W=w;H=h;D=new Draw(w,h,MODELS);D.paint("heroFace",Paint.face("hero"));D.paint("dummyFace",Paint.face("dummy"));for(const k of["sticker","scare","boom"])D.paint(k,Paint[k]());D.blank=D.make("#version 300 es\nin vec2 p;out vec2 q;void main(){q=p;gl_Position=vec4(p,.99999,1.);}","#version 300 es\nprecision highp float;out vec4 o;uniform vec3 R,U,F;void main(){o=vec4(0.,0.,0.,1.);}");cv=document.createElement("canvas");cv.width=w;cv.height=h},
+ frame(i,n=6,q=.95){const d=DATA.f[i],x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.filter="none";if(d.duel){x.setTransform(W/1024,0,0,H/576,0,0);duel(x,d,n)}else{x.drawImage(D.frame(scene(d),n),0,0);x.setTransform(W/1024,0,0,H/576,0,0);top(x,d)}if(d.fade){x.fillStyle=`rgba(0,0,0,${d.fade})`;x.fillRect(0,0,1024,576)}return cv.toDataURL("image/jpeg",q)}};
+root.Film=film;
+})(window);
