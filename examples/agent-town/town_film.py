@@ -374,7 +374,7 @@ def extra(shot, W, H):
     return []
 
 
-finish.EXTRA = extra
+finish.EXTRA, finish.CRF = extra, 23
 for f in (hook, video, games, work, shop, end):
     setattr(base, f.__name__, f)
 

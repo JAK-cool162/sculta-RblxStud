@@ -14,6 +14,7 @@ KEY = {"ai", "magic", "brain", "goal", "predictions", "recommendations", "decisi
        "neural", "network", "layers", "connections", "training", "errors", "predict", "next", "text", "right", "confident", "wrong", "hallucination", "check"}
 TITLE = ("A ONE-MINUTE GUIDE", "WHAT IS AI?", 0.125)  # small line, big line, size of the big line
 CAPTION = dict(y=0.655, upper=False, red=set(), green=set())  # height on screen, capitals, words in other colours
+CRF = 18  # picture quality: higher is a smaller file
 EXTRA = None  # another film's own overlays: (shot, W, H) -> [(from, to, picture)]
 SOURCES = ["Sources", "NIST glossary: artificial intelligence", "Dartmouth / Stanford: 1955 proposal, 1956 workshop", "MIT News: Explained: Neural networks", "OpenAI: Why language models hallucinate"]
 
@@ -72,7 +73,8 @@ def panel(head, sub, W, H):
 
 
 def hook_title(W, H):
-    im = pill((W, H), (W * 0.32, H * 0.052, W * 0.68, H * 0.087), 24, (14, 12, 36, 205))
+    half = max(W * 0.18, font(round(W * 0.027)).getlength(TITLE[0]) / 2 + W * 0.04)
+    im = pill((W, H), (W / 2 - half, H * 0.052, W / 2 + half, H * 0.087), 24, (14, 12, 36, 205))
     d = ImageDraw.Draw(im)
     d.text((W / 2, H * 0.0695), TITLE[0], font=font(round(W * 0.027)), fill=ORANGE, anchor="mm")
     for i, line in enumerate(TITLE[1].split("\n")):
@@ -160,7 +162,7 @@ def finish(shots, work, size, fps, panels, out):
         w.setnchannels(a.shape[1]), w.setsampwidth(2), w.setframerate(rate)
         w.writeframes(a.tobytes())
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", sound,
-                            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000",
+                            "-c:v", "libx264", "-preset", "medium", "-crf", str(CRF), "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000",
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
     for s in shots:
         frames = sorted(glob.glob(os.path.join(work, "shot_" + s["name"], "*.png")))
