@@ -21,6 +21,7 @@ from models import node_at, LAYERS
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.environ.get("WORK", os.path.join(HERE, "work"))
 FILM = os.environ.get("SCULTA_FILM", os.path.join(HERE, "..", "..", "target", "release", "sculta-film"))
+OUT = os.path.join(HERE, "what-is-ai.mp4")
 FPS, SIZE, RATE = 24, (576, 1024), 24000  # the frames are enlarged to 1080x1920, then lettered
 
 # shot, who, text on screen, how it is said (if different)
@@ -587,7 +588,7 @@ def main():
                 subprocess.run([FILM, write(s), os.path.join(WORK, "shot_" + s["name"]), *draft], check=True)
     if what == "finish":
         import finish
-        finish.finish(shots, WORK, (1080, 1920), FPS, PANEL, os.path.join(HERE, "what-is-ai.mp4"))
+        finish.finish(shots, WORK, (1080, 1920), FPS, PANEL, OUT)
 
 
 if __name__ == "__main__":

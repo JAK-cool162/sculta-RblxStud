@@ -12,6 +12,8 @@ FONTS = os.environ.get("FONTS", "/usr/share/fonts/opentype/inter")
 ORANGE, WHITE = (255, 190, 60), (255, 255, 255)
 KEY = {"ai", "magic", "brain", "goal", "predictions", "recommendations", "decisions", "1955", "dartmouth", "patterns", "examples", "mistakes", "better",
        "neural", "network", "layers", "connections", "training", "errors", "predict", "next", "text", "right", "confident", "wrong", "hallucination", "check"}
+TITLE = ("A ONE-MINUTE GUIDE", "WHAT IS AI?", 0.125)  # small line, big line, size of the big line
+EXTRA = None  # another film's own overlays: (shot, W, H) -> [(from, to, picture)]
 SOURCES = ["Sources", "NIST glossary: artificial intelligence", "Dartmouth / Stanford: 1955 proposal, 1956 workshop", "MIT News: Explained: Neural networks", "OpenAI: Why language models hallucinate"]
 
 
@@ -67,8 +69,9 @@ def panel(head, sub, W, H):
 def hook_title(W, H):
     im = pill((W, H), (W * 0.32, H * 0.052, W * 0.68, H * 0.087), 24, (14, 12, 36, 205))
     d = ImageDraw.Draw(im)
-    d.text((W / 2, H * 0.0695), "A ONE-MINUTE GUIDE", font=font(round(W * 0.027)), fill=ORANGE, anchor="mm")
-    d.text((W / 2, H * 0.138), "WHAT IS AI?", font=font(round(W * 0.125), "Black"), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=(18, 14, 40))
+    d.text((W / 2, H * 0.0695), TITLE[0], font=font(round(W * 0.027)), fill=ORANGE, anchor="mm")
+    for i, line in enumerate(TITLE[1].split("\n")):
+        d.text((W / 2, H * (0.138 + 0.056 * i)), line, font=font(round(W * TITLE[2]), "Black"), fill=WHITE, anchor="mm", stroke_width=6, stroke_fill=(18, 14, 40))
     return im
 
 
@@ -99,6 +102,8 @@ def overlays(shot, panels, W, H):
         im = Image.new("RGBA", (W, H))
         ImageDraw.Draw(im).text((W * 0.72, H * 0.612), "made-up example scores", font=font(round(W * 0.030), "Medium"), fill=(255, 255, 255, 235), anchor="mm")
         out.append((2.2, T, im))
+    if EXTRA:
+        out += EXTRA(shot, W, H)
     if shot["name"] == "end":
         out.append((T - 3.9, T, sources(W, H)))
     for _, _, text, at, length, _ in shot["lines"]:
