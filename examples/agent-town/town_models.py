@@ -64,7 +64,7 @@ def town():
 def gates():
     """Arches over the road, lettered on both sides."""
     m = models.Model("gates")
-    for part, text, size, colour, ink in (("town", "AGENT TOWN", 0.62, VIOLET, WHITE), ("video", "VIDEO STUDIO", 0.54, CORAL, WHITE), ("games", "GAME ARCADE", 0.57, TEAL, WHITE), ("shop", "SNACK SHOP", 0.62, GOLD, DARK), ("bank", "BANK", 0.86, (0.16, 0.60, 0.36), WHITE)):
+    for part, text, size, colour, ink in (("town", "AGENT TOWN", 0.62, VIOLET, WHITE), ("video", "VIDEO STUDIO", 0.54, CORAL, WHITE), ("games", "GAME ARCADE", 0.57, TEAL, WHITE), ("shop", "SNACK SHOP", 0.62, GOLD, DARK), ("work", "AI JOBS", 0.80, (0.20, 0.48, 0.92), WHITE), ("bank", "BANK", 0.86, (0.16, 0.60, 0.36), WHITE)):
         for s in (-1, 1):
             m.box(f"{part}_leg{s + 1}", (0.42, 0.42, 3.6), (s * 3.1, 0, 1.8), tuple(k * 0.7 for k in colour), bevel=0.05)
         m.box(part + "_sign", (7.0, 0.5, 1.45), (0, 0, 4.1), colour, bevel=0.10, rough=0.4)
@@ -88,6 +88,14 @@ def gates():
     m.box("cabinet_shelf", (1.0, 0.45, 0.12), (0, -0.55, 1.02), DARK, bevel=0.02)
     m.ball("cabinet_stick", 0.10, (-0.22, -0.58, 1.26), RED)
     m.add("cabinet_rod", "cyl(0.03, 0.2, at=(-0.22,-0.58,1.14))", WHITE)
+    m.box("desk", (1.5, 0.7, 0.08), (0, 0, 0.78), (0.78, 0.56, 0.36), bevel=0.02)
+    for k, x in enumerate((-0.66, 0.66)):
+        m.box(f"desk_leg{k}", (0.08, 0.6, 0.76), (x, 0, 0.38), DARK)
+    m.box("desk_screen", (1.15, 0.07, 0.72), (0, 0.10, 1.30), DARK, bevel=0.03)
+    m.box("desk_glass", (1.05, 0.02, 0.62), (0, 0.055, 1.30), (0.30, 0.62, 0.98), glow=0.5)
+    for k in range(4):
+        m.box(f"desk_row{k}", (0.80 - 0.13 * (k % 3), 0.02, 0.05), (-0.06 - 0.065 * (k % 3), 0.035, 1.50 - 0.13 * k), WHITE, glow=0.8)
+    m.box("desk_neck", (0.10, 0.08, 0.2), (0, 0.12, 0.88), DARK)
     m.box("fridge", (1.3, 0.9, 2.2), (0, 0, 1.1), RED, bevel=0.08)
     m.box("fridge_glass", (1.0, 0.06, 1.5), (0, -0.45, 1.25), (0.10, 0.14, 0.24), rough=0.1)
     for i in range(12):
@@ -161,18 +169,33 @@ def slop():
     m.build()
 
 
-def money():
-    m = models.Model("money")
-    for i in range(30):
-        m.add(f"coin{i}", "cyl(0.085, 0.022, segs=28, axis=y) | bevel(outer_rim, 0.005)", GOLD, metal=0.6, rough=0.25)
-    for i in range(40):
-        m.box(f"bit{i}", (0.07, 0.012, 0.11), (0, 0, 0), [CORAL, TEAL, GOLD, VIOLET, GREEN][i % 5], smooth=False)
+def fx():
+    """Particles, all built at the origin: glowing dust, stars, coins, play buttons, pixels, hearts, ticks."""
+    m = models.Model("fx")
+    bright = [(1.0, 0.80, 0.35), (0.35, 0.95, 1.0), (1.0, 0.50, 0.70), (0.70, 0.55, 1.0), (0.50, 1.0, 0.62)]
+    for i in range(70):
+        m.add(f"dust{i}_", "icosphere(0.022, subdiv=1)", bright[i % 5] if i % 2 else bright[0], glow=3.5)
+    star = ",".join(f"({r * math.cos(a):.4f},{r * math.sin(a):.4f})" for k in range(8) for r, a in [((0.085, 0.022)[k % 2], math.pi * k / 4)])
+    for i in range(60):
+        m.add(f"star{i}_", f"extrude2d([{star}], -0.008, 0.008) | rot(90,0,0)", bright[i % 5], glow=2.6, smooth=False)
+    for i in range(50):
+        m.add(f"coin{i}_", "cyl(0.10, 0.026, segs=28, axis=y) | bevel(outer_rim, 0.006)", GOLD, metal=0.5, rough=0.25, glow=0.12)
+        m.add(f"coin{i}_in", "cyl(0.065, 0.034, segs=24, axis=y)", (1.0, 0.86, 0.42), metal=0.5, rough=0.25, glow=0.12)
+    for i in range(24):
+        m.box(f"play{i}_", (0.26, 0.04, 0.18), (0, 0, 0), [RED, CORAL, VIOLET][i % 3], bevel=0.015)
+        m.add(f"play{i}_tri", "extrude2d([(-0.035,-0.05),(0.055,0),(-0.035,0.05)], -0.03, 0.03) | rot(90,0,0)", WHITE, glow=0.5, smooth=False)
+    for i in range(44):
+        m.box(f"pix{i}_", (0.085, 0.085, 0.085), (0, 0, 0), bright[i % 5], glow=0.9, smooth=False)
+    for i in range(20):
+        m.tube(f"tick{i}_", [(-0.075, 0, 0.0), (-0.02, 0, -0.06), (0.10, 0, 0.085)], 0.020, (0.35, 1.0, 0.55), glow=1.2)
+    for i in range(170):
+        m.add(f"fire{i}_", "icosphere(0.045, subdiv=1)", bright[(i // 34) % 5], glow=5)
     m.build()
 
 
 def build():
     models.HERE = HERE
-    for f in (town, gates, folk, wagon, slop, money):
+    for f in (town, gates, folk, wagon, slop, fx):
         f()
 
 

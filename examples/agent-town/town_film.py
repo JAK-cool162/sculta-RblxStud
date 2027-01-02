@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Make agent-town.mp4. Same commands as ../what-is-ai/film.py, whose cast and tools it uses.
+"""Make ai-money.mp4, "How can AI make you money?". Same commands as ../what-is-ai/film.py, whose cast and tools it uses.
 
-The wagon stays at the origin facing +z and the town slides past it, with the slop wave rolling behind.
+A calm ride through AI Agent Town. The wagon stays at the origin facing +z; the town glides past and eases to a halt at each stop.
 """
 import math
 import os
@@ -9,6 +9,7 @@ import random
 import sys
 
 import numpy as np
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "what-is-ai"))
@@ -17,46 +18,113 @@ import film as base  # noqa: E402
 import finish  # noqa: E402
 from film import Scene, keys, pop, when  # noqa: E402
 
-base.OUT = os.path.join(HERE, "agent-town.mp4")
-base.VOICE["nar"] = ("am_fenrir", 1.16)
+base.OUT = os.path.join(HERE, "ai-money.mp4")
+base.VOICE.update(mia=("af_bella", 1.0), bit=("am_puck", 0.97))
 base.SCRIPT = [
-    ("chase", "nar", "You're in AI Agent Town! And that's a giant wave of AI slop!", None),
-    ("chase", "nar", "Can you make honest money here before it gets you?", None),
-    ("agents", "nar", "Everyone here is an AI agent. Give one a goal, and it does the steps itself.", None),
-    ("agents", "nar", "Stanford built a town like this! They gave one agent a party idea, and the others spread the invites.", None),
-    ("video", "nar", "First gate: videos! Agents can write, voice and edit them.", None),
-    ("video", "nar", "But copy-paste spam? YouTube won't pay for mass-produced videos. It's gaining on you!", None),
-    ("games", "nar", "Duck! Game arcade! Agents can help code a real game.", None),
-    ("games", "nar", "Steam allows AI, but you must tell players. And nobody has to buy game slop!", None),
-    ("shop", "nar", "Snack shop! An AI really ran one. Try one: it lost money.", None),
-    ("shop", "nar", "Try two, with better tools and rules: the losing weeks mostly stopped!", None),
-    ("ramp", "nar", "The road ends here! And somebody left a ramp!", None),
-    ("fly", "nar", "You're airborne! So what beats the slop?", None),
-    ("fly", "nar", "Your own idea! Agents do the boring work. You check everything.", None),
-    ("bank", "nar", "You made it to the bank! How much will you earn?", None),
-    ("bank", "nar", "Maybe a lot. Maybe zero. Anyone who promises you easy money is selling slop!", None),
+    ("hook", "mia", "Bit, how can AI make you money?", None),
+    ("hook", "bit", "Hop in! This is Agent Town. Give an AI agent a goal, and it works through the steps.", None),
+    ("video", "bit", "Stop one: videos! AI can help you write, voice and edit.", None),
+    ("video", "bit", "YouTube shares ad money once you have 1,000 subscribers and enough views. But mass-produced copies don't get paid.", "YouTube shares ad money once you have a thousand subscribers and enough views. But mass-produced copies don't get paid."),
+    ("games", "bit", "Stop two: games! AI can help you code, draw and test.", None),
+    ("games", "bit", "Putting a game on Steam costs 100 dollars. You sell it, but you must tell players where you used AI.", "Putting a game on Steam costs one hundred dollars. You sell it, but you must tell players where you used AI."),
+    ("work", "bit", "Stop three: jobs! Use AI to do work for other people.", None),
+    ("work", "bit", "Upwork says its freelancers doing AI work earn 34% more per hour.", "Upwork says its freelancers doing AI work earn thirty-four percent more per hour."),
+    ("shop", "bit", "Stop four: a shop! Anthropic let an AI run a real one.", None),
+    ("shop", "bit", "First, it lost money. With better tools and rules, the losing weeks mostly stopped.", None),
+    ("end", "mia", "So I just press a button and get rich?", None),
+    ("end", "bit", "Nope! Nobody can promise that. AI does the boring work. You bring the idea, and you check everything.", None),
+    ("end", "mia", "Then let's make something people want!", None),
 ]
-base.LEAD = {"chase": 0.1}
-base.TAIL = {"ramp": 0.35, "fly": 0.3, "bank": 2.6}
+base.LEAD = {"hook": 0.5, "video": 0.9, "games": 0.9, "work": 0.9, "shop": 0.9, "end": 0.6}
+base.TAIL = {"hook": 0.7, "video": 0.8, "games": 0.8, "work": 1.0, "shop": 1.0, "end": 3.6}
 base.PANEL = {}
-PANELS = {"agents": ("AI AGENT", "Goal in, steps done by itself"), "video": ("IDEA 1", "Videos"), "games": ("IDEA 2", "Games"), "shop": ("IDEA 3", "Run a shop")}
-finish.CAPTION.update(y=0.70, upper=True, red={"slop", "spam", "gaining", "duck", "ends", "lost", "zero", "gets", "giant", "selling", "nobody"}, green={"money", "pay", "earn", "bank"})
-finish.KEY = {"agent", "town", "honest", "goal", "itself", "stanford", "party", "invites", "videos", "edit", "youtube", "mass-produced", "game", "arcade", "code", "steam", "tell", "snack", "shop", "tools", "rules", "stopped", "ramp", "airborne", "own", "idea", "check", "lot", "easy"}
-SOURCES = ["Sources", "Stanford and Google: Generative Agents (2023)", "YouTube Help: channel monetization policies", "Steamworks: Content Survey", "Anthropic: Project Vend, phases 1 and 2"]
-SPEED, LENGTH = 9.0, 144.0  # metres a second; one copy of the town
-AWAY = (0, -60, 0)
-GATES = ["town", "video", "games", "shop", "bank", "ramp", "pit", "reel", "cabinet", "fridge"]
+PANELS = {"video": ("1. VIDEOS", "Earn from ads", "New channels, from Feb 2027: 1,000 subscribers, plus 8,000\nwatch hours in a year or enough Shorts views"),
+          "games": ("2. GAMES", "Earn from sales", "Steam fee: $100 per game, paid back after $1,000 in sales"),
+          "work": ("3. JOBS", "Earn from clients", "Upwork's own 2026 figures. Simple AI tasks are paying less"),
+          "shop": ("4. A SHOP", "Earn from products", "Anthropic's Project Vend, with people helping")}
+finish.TITLE = ("WELCOME TO AGENT TOWN", "HOW CAN AI MAKE\nYOU MONEY?", 0.098)
+finish.CAPTION.update(y=0.735, upper=True, red={"copies", "don't", "lost", "nope", "nobody"}, green={"money", "paid", "earn", "sell", "34%", "rich"})
+finish.KEY = {"ai", "agent", "town", "goal", "steps", "videos", "games", "jobs", "shop", "youtube", "1,000", "subscribers", "steam", "100", "dollars", "tell", "upwork", "more", "real", "tools", "rules", "stopped", "idea", "check", "want", "stop", "one", "two", "three", "four"}
+SOURCES = ["Sources", "YouTube Help: Partner Program and its 2027 update", "Steamworks: Steam Direct fee, Content Survey", "Upwork: Future Workforce Index 2026", "Anthropic: Project Vend, phases 1 and 2"]
+LENGTH, AWAY = 144.0, (0, -60, 0)
+THINGS = ["town", "video", "games", "shop", "work", "bank", "ramp", "pit", "reel", "cabinet", "fridge", "desk"]
 
 
-def extra(shot, W, H):
-    """This film's own source list (the last shot is not called "end")."""
-    finish.SOURCES = SOURCES
-    if shot["name"] in PANELS:
-        return [(0.2 if shot["name"] == "agents" else 1.5, shot["seconds"], finish.panel(*PANELS[shot["name"]], W, H))]
-    return [(shot["seconds"] - 3.0, shot["seconds"], finish.sources(W, H))] if shot["name"] == "bank" else []
+# ---------------------------------------------------------------- particles
+class Particles:
+    """Pools of little parts. Each one is used again as soon as its last life is over."""
+    SIZES = dict(dust=70, star=60, coin=50, play=24, pix=44, tick=20, fire=170)
 
+    def __init__(self, scene, seed):
+        self.s, self.rnd = scene, random.Random(seed)
+        self.lives = {k: [[] for _ in range(n)] for k, n in self.SIZES.items()}
 
-finish.EXTRA = extra
+    def add(self, kind, t, life, path, size=1.0, grow=0.15, fade=0.4):
+        """`path(u)`: place at u = 0..1 of its life. It swells in over `grow` and shrinks away over `fade` of that."""
+        if t >= self.s.seconds:
+            return
+        for lane in self.lives[kind]:
+            if not lane or lane[-1][0] + lane[-1][1] + 0.02 < t:
+                return lane.append((t, life, path, size, grow, fade))
+
+    def fountain(self, kind, at, t0, t1, rate, up=2.6, out=0.8, life=1.5, size=1.0, pull=3.6):
+        r, t = self.rnd, t0
+        while t < t1:
+            a, k, v = r.uniform(0, 2 * math.pi), r.uniform(0.3, 1) * out, up * r.uniform(0.8, 1.15)
+            self.add(kind, t, life, lambda u, a=a, k=k, v=v: (at[0] + k * u * life * math.cos(a), at[1] + v * u * life - pull / 2 * (u * life) ** 2, at[2] + k * u * life * math.sin(a)), size * r.uniform(0.75, 1.2))
+            t += r.uniform(0.6, 1.4) / rate
+
+    def swirl(self, kind, at, t0, t1, rate, radius=0.9, height=2.6, life=2.4, size=1.0, turns=1.3):
+        r, t, k = self.rnd, t0, 0
+        while t < t1:
+            a, w = k * 2.4, radius * r.uniform(0.85, 1.15)
+            self.add(kind, t, life, lambda u, a=a, w=w: (at[0] + w * (1 - 0.45 * u) * math.cos(a + 2 * math.pi * turns * u), at[1] + height * u, at[2] + w * (1 - 0.45 * u) * math.sin(a + 2 * math.pi * turns * u)), size * r.uniform(0.7, 1.2), 0.2, 0.35)
+            t += 1 / rate
+            k += 1
+
+    def burst(self, kind, at, t, n, speed=2.0, life=1.1, size=1.0, pull=1.2, flat=False):
+        r = self.rnd
+        for i in range(n):
+            a, e = 2 * math.pi * (i + r.random() * 0.6) / n, 0.1 if flat else math.asin(r.uniform(-1, 1))
+            v = speed * r.uniform(0.75, 1.1) if not flat else speed
+            d = (math.cos(a) * math.cos(e), math.sin(e), math.sin(a) * math.cos(e))
+            self.add(kind, t + r.random() * 0.04, life * r.uniform(0.8, 1.1), lambda u, d=d, v=v: tuple(at[i] + d[i] * v * (1 - (1 - u) ** 2.4) * 0.6 - (pull * u * u * 0.6 if i == 1 else 0) for i in range(3)), size * r.uniform(0.7, 1.15), 0.03, 0.6)
+
+    def stream(self, kind, a, b, t0, t1, rate, arch=1.2, life=1.3, size=1.0, spread=0.15):
+        """From a to b along an arc."""
+        r, t = self.rnd, t0
+        while t < t1:
+            j, h = [r.uniform(-spread, spread) for _ in range(3)], arch * r.uniform(0.8, 1.2)
+            self.add(kind, t, life, lambda u, j=j, h=h: tuple(a[i] + (b[i] - a[i]) * u + j[i] * math.sin(math.pi * u) + (h * 4 * u * (1 - u) if i == 1 else 0) for i in range(3)), size, 0.12, 0.12)
+            t += 1 / rate
+
+    def air(self, rate=9, kind="dust", size=1.0):
+        """Glowing dust that drifts all around."""
+        r, t = self.rnd, -3.0
+        while t < self.s.seconds:
+            x, y, z, w = r.uniform(-2.6, 2.6), r.uniform(0.2, 3.4), r.uniform(-4.5, 3.0), r.uniform(0, 6.28)
+            f = lambda u, x=x, y=y, z=z, w=w: (x + 0.35 * math.sin(w + 4 * u), y + 0.6 * u, z + 0.3 * math.cos(w + 3 * u))  # noqa: E731
+            if t >= 0:
+                self.add(kind, t, 3.2, f, size * r.uniform(0.6, 1.3), 0.3, 0.4)
+            elif t + 3.2 > 0.4:  # already under way when the shot opens
+                k = -t / 3.2
+                self.add(kind, 0, 3.2 * (1 - k), lambda u, f=f, k=k: f(k + (1 - k) * u), size * r.uniform(0.6, 1.3), 0.01, 0.4)
+            t += 1 / rate
+
+    def write(self):
+        for kind, lanes in self.lives.items():
+            for i, lane in enumerate(lanes):
+                if not lane:
+                    self.s.put(f"fx:{kind}{i}_", size=[[0, 0]])
+                    continue
+                move, size = [], [(0, 0)]
+                for t, life, path, full, grow, fade in lane:
+                    steps = max(6, int(life * 7))
+                    move += [(t + life * k / steps, path(k / steps)) for k in range(steps + 1)]
+                    size += [(t, 0), (t + life * grow, full), (t + life * (1 - fade), full), (t + life, 0)]
+                turn = self.rnd.uniform(90, 260) * self.rnd.choice((-1, 1))
+                k = dict(axis=[0, 1, 0], turn=[[0, 0], [self.s.seconds, turn * self.s.seconds]]) if kind in ("coin", "pix", "star") else {}
+                self.s.put(f"fx:{kind}{i}_", size=keys(size), move=move, ease="linear", **k)
 
 
 # ---------------------------------------------------------------- the ride
@@ -64,322 +132,249 @@ def local(s, name):
     s.models.append({"file": os.path.join(HERE, name + ".glb"), "name": name})
 
 
-def ride(shot, seed, gates=(), wave=(9.0, 9.0), start=0.0, speed=SPEED, fly=None, stop=None):
-    """Wagon, riders, town and wave. `gates`: (part, time the wagon passes it, sideways). `wave`: its distance behind, first and last.
-    `fly(t)`: height of the wagon. `stop`: when it has braked to a halt."""
-    s, T, rnd = Scene(shot), shot["seconds"], random.Random(seed)
-    s.light = "day"
-    fly = fly or (lambda t: 0)
-    local(s, "far")
+def cruise(shot, seed, light, gate=None, prop=None, agents=(), speed=4.2, halt=4.0, start=0.0, gate_at=-9.0):
+    """Wagon, riders and town. The town eases to a stop at `halt`; `gate` ends up behind the wagon and `prop` beside it."""
+    s, T = Scene(shot), shot["seconds"]
+    s.light, slow = light, 2.4
+    s.exposure = {"day": 1.0, "sunset": 1.45, "night": 1.25}[light]
+    if halt is None:
+        halt, slow = T + 9, 1.0
 
-    def gone(t):  # metres travelled
-        if stop is None or t < stop - 1:
+    def gone(t):
+        if t <= halt - slow:
             return speed * t
-        u = min(t, stop) - (stop - 1)
-        return speed * (stop - 1 + u - u * u / 2)
-    grid = np.arange(0, T + 0.2, 0.1)
+        u = min(t, halt) - (halt - slow)
+        return speed * (halt - slow + u - u * u / (2 * slow))
+    grid, total = np.arange(0, T + 0.2, 0.1), gone(T + 1)
+    s.gone, s.halt, s.grid = gone, halt, grid
+    local(s, "far")
     for k in range(2):
         s.models.append({"file": os.path.join(HERE, "town.glb"), "name": f"town{k}"})
         s.put(f"town{k}:", move=[(t, (0, 0, k * LENGTH - start - gone(t))) for t in grid], ease="linear")
     local(s, "gates")
-    used = {g[0] for g in gates}
-    for g in GATES:
-        if g not in used:
-            s.put("gates:" + g, move=[(0, AWAY)])
-    for g, t0, x in gates:
-        s.put("gates:" + g, move=[(t, (x, 0, gone(t0) - gone(t))) for t in grid], ease="linear")
-    # the wagon and its riders
+    spots = {gate: (1.0 if prop else 0, gate_at), prop: (1.72, -1.15)}
+    for g in THINGS:
+        x, z = spots.get(g, (0, None))
+        s.put("gates:" + g, move=[(0, AWAY)] if z is None else [(t, (x, 0, z + total - gone(t))) for t in grid], ease="linear")
+    if agents:
+        local(s, "folk")
+        for i in range(6):
+            if i >= len(agents):
+                s.put(f"folk:a{i}_", move=[(0, AWAY)])
+                continue
+            x, z, turn = agents[i]
+            s.put(f"folk:a{i}_hand2", hinge=[0.3, 0.7, 0], axis=[0, 0, 1], turn=[[t, 22 * math.sin(5 * t + i)] for t in np.round(grid, 2).tolist()])
+            s.put(f"folk:a{i}_", axis=[0, 1, 0], turn=[[0, turn]], size=[[0, 0.95]], move=[(t, (x, 0.05 * abs(math.sin(3.2 * t + i)), z + total - gone(t))) for t in grid], ease="linear")
     local(s, "wagon")
+    for n in ("spark", "streak"):
+        s.put("wagon:" + n, move=[(0, AWAY)])
     for i in range(4):
-        z = 0.55 if i < 2 else -0.55
-        s.put(f"wagon:wheel{i}", hinge=[0, 0.20, z], axis=[1, 0, 0], turn=keys([(t, 62 * gone(t)) for t in grid]), ease="linear")
-    for i in range(16):  # sparks fly out behind the back wheels
-        side, off, move, size = (-1) ** i, rnd.random() * 0.25, [], []
-        t = off
-        while t < T:
-            x, up = side * (0.5 + rnd.random() * 0.35), rnd.uniform(0.05, 0.45)
-            on = fly(t) < 0.05 and (stop is None or t < stop - 0.1)
-            a, b = (side * 0.5, 0.05, -0.6), (x, up, -0.6 - rnd.uniform(0.9, 1.8))
-            move += [(t, a if on else AWAY), (t + 0.20, b if on else AWAY), (t + 0.21, AWAY), (t + 0.245, AWAY)]
-            t += 0.25
-        s.put(f"wagon:spark{i}", move=move, ease="linear")
-    for i in range(14):  # wind
-        t, move = rnd.random() * 0.6, [(0, AWAY)]
-        while t < T:
-            x, y = rnd.choice((-1, 1)) * rnd.uniform(1.3, 2.7), rnd.uniform(0.5, 3.0)
-            if stop is None or t < stop - 1:
-                move += [(t, AWAY), (t + 0.001, (x, y, 14)), (t + 0.45, (x, y, -12)), (t + 0.451, AWAY)]
-            t += rnd.uniform(0.55, 1.1)
-        s.put(f"wagon:streak{i}", move=move, ease="linear")
-    m = s.actor("mia", (0, 0.0, 0), 0, seed=seed)
-    b = s.actor("bit", (0, 0.0, 0), 0, seed=seed + 30)
-    for side in "LR":  # legs forward: Mia sits
+        s.put(f"wagon:wheel{i}", hinge=[0, 0.20, 0.55 if i < 2 else -0.55], axis=[1, 0, 0], turn=keys([(t, math.degrees(gone(t) / 0.2)) for t in grid]), ease="linear")
+    m, b = s.actor("mia", (0, 0.02, -0.42), 0, 1.08, seed=seed), s.actor("bit", (0, 0.40, 0.44), 0, 0.84, seed=seed + 30)
+    for side in "LR":
         m.track("leg" + side, hinge=[0, 0.34, 0], axis=[-1, 0, 0], turn=[[0, 82]])
-    m.at, m.size = (0, 0.02, -0.42), 1.08
-    b.at, b.size = (0, 0.40, 0.44), 0.84
-    s.fly, s.grid, s.gone, s.stop = fly, grid, gone, stop
-    for t_y in [max(fly(t) for t in grid[:-2]) if fly(T / 2) > 3 else 0]:  # a soft light on the faces
-        s.lamp([0.9, 2.6 + t_y, 3.4], [1.0, 0.93, 0.84], 26)
-    # the wave
-    local(s, "slop")
-    for d, (y, z) in enumerate([(0.9, 0.0), (2.5, -1.0), (4.2, -1.9)]):
-        s.put(f"slop:roll{d}_", hinge=[0, y, z], axis=[1, 0, 0], turn=[[0, 40 * d], [T, 40 * d + (250 - 40 * d) * T]], ease="linear")
-    s.put("slop:face", move=[(t, (0, 0.25 * math.sin(7 * t), 0.1 * math.sin(5 * t))) for t in grid])
-    s.put("slop:face", hinge=[0, 3, 1.2], axis=[0, 0, 1], turn=keys([(t, 7 * math.sin(4 * t)) for t in grid]))
-    for i in range(18):  # junk tumbles over the top and down the front
-        t, move = -rnd.random() * 1.3, []
-        while t < T:
-            x = rnd.uniform(-3.6, 3.6)
-            for k in range(7):
-                u = k / 6
-                move.append((t + 1.25 * u, (x * (1 + 0.3 * u), 4.2 + 5.5 * u - 9.5 * u * u, -1.5 + 4.6 * u)))
-            move += [(t + 1.26, (0, -9, 0)), (t + 1.29, (0, -9, 0))]
-            t += 1.3
-        s.put(f"slop:junk{i}", axis=[1, 0.4, 0.2], turn=[[0, 0], [T, rnd.uniform(200, 420) * T]], ease="linear")
-        early = [p for p in move if p[0] <= 0]
-        s.put(f"slop:junk{i}", move=([(0, early[-1][1])] if early else []) + [p for p in move if p[0] > 0], ease="linear")
-    far = wave if callable(wave) else lambda t: wave[0] + (wave[1] - wave[0]) * t / T
-    s.put("slop:", move=[(t, (0, 0, -far(t) + 0.25 * math.sin(3 * t))) for t in grid])
-    s.sfx("boom", 0.0, 0.16, pitch=0.5)
-    for t in np.arange(0.9, T - 0.3, 1.4):
-        s.sfx("boom", t, 0.12, pitch=0.45)
-    return s, m, b
+    local(s, "fx")
+    p = Particles(s, seed)
+    p.air()
+    t = 0.0
+    while t < min(halt - 0.4, T):  # a trail of stardust behind the wheels
+        for side in (-1, 1):
+            x, h = side * p.rnd.uniform(0.40, 0.60), p.rnd.uniform(0.2, 0.7)
+            p.add("star", t, 0.9, lambda u, x=x, h=h: (x * (1 + 0.5 * u), 0.08 + h * u, -0.7 - 2.2 * u), 0.75, 0.1, 0.7)
+        t += 0.09
+    s.lamp([0.9, 2.8, 3.6], [1.0, 0.92, 0.82], 26 if light != "night" else 34)
+    return s, m, b, p
 
 
-def done(s, lean=None):
-    """Carry the riders and the wagon together over bumps and jumps, after their own acting."""
-    rnd, actors, s.actors = random.Random(5), s.actors, []
+def done(s, p):
+    """Settle the riders and the wagon together, with a soft rocking while they roll."""
+    actors, s.actors = s.actors, []
     for a in actors:
         a.finish()
-    bump = [(t, (0, s.fly(t) + (0.022 * rnd.random() if s.fly(t) < 0.05 and (s.stop is None or t < s.stop) else 0), 0)) for t in s.grid]
+    going = lambda t: min(1, max(0, (s.halt - t) / 1.5))  # noqa: E731
+    sway = [(t, (0, 0.010 * (1 + math.sin(9 * t)) * going(t), 0)) for t in s.grid]
+    tip = keys([(t, 1.1 * math.sin(4.3 * t) * going(t) + (2.2 * math.sin(7 * (t - s.halt + 0.9)) * math.exp(-3 * (t - s.halt + 0.9)) if t > s.halt - 0.9 else 0)) for t in s.grid])
     for n in ("mia:", "bit:", "wagon:tub", "wagon:wheel"):
-        s.put(n, hinge=[0, 0.2, 0], axis=[1, 0, 0], turn=keys(lean or [(0, 0)]), move=bump)
+        s.put(n, hinge=[0, 0.2, 0], axis=[1, 0, 0], turn=tip, move=sway)
+    p.write()
     return s
 
 
-def shaky(s, path, amount=0.02, seed=1):
-    """Camera along [(t, pos, look, fov, cut?)], with a handheld shake. A cut jumps to its key between two frames."""
-    rnd, part, parts = random.Random(seed), [], []
-    for p in path:
-        if len(p) > 4:
-            parts.append(part)
-            part = []
-        part.append(p)
-    parts.append(part)
-    for n, part in enumerate(parts):
-        end = parts[n + 1][0][0] - 0.02 if n + 1 < len(parts) else s.seconds
-        ts = [p[0] for p in part]
-        at = list(np.arange(ts[0], end - 0.03, 0.12)) + [end]
-        for t in at:
-            val = lambda k, i: float(np.interp(t, ts, [p[k][i] for p in part]))  # noqa: E731
-            j = [rnd.uniform(-amount, amount) for _ in range(3)]
-            s.cam(t, [val(1, i) + j[i] for i in range(3)], [val(2, i) + j[i] * 0.5 for i in range(3)], float(np.interp(t, ts, [p[3] for p in part])))
+def orbit(s, path):
+    """One unbroken camera move through [(t, angle, near, height, look, fov)]: 0 degrees is in front of the wagon, 180 behind it."""
+    for t, a, r, h, look, fov in path:
+        a = math.radians(a)
+        s.cam(t, (0.56 * r * math.sin(a), h, r * math.cos(a)), look, fov)
 
 
-def scared(m, a, b):
-    m.brow = 0.035
-    m.gape.append((a, b))
+STOP_LOOK = (0.70, 1.32, -0.6)
 
 
-def crowd(s, times):
-    """Robot townsfolk along the road, sliding past with the town."""
-    local(s, "folk")
-    for i in range(6):
-        side, loop, move, last = (-1) ** i, 30.0, [], None
-        for t in s.grid:
-            z = (times[0] + 5.0 * i - s.gone(t) + 23) % loop - 23
-            if last is not None and z > last + 1:  # back to the front of the queue, out of view
-                move += [(t - 0.05, AWAY), (t - 0.04, (side * 2.05, 0, z))]
-            last = z
-            move.append((t, (side * 2.05, 0.10 * abs(math.sin(6 * t + i)), z)))
-        s.put(f"folk:a{i}_", axis=[0, 1, 0], turn=[[0, -side * 25]], size=[[0, 1.1]], move=move, ease="linear")
+def arrive(s, far=5.4):
+    """From behind, under the sign, round to the front, then a slow push in."""
+    T, h = s.seconds, s.halt
+    orbit(s, [(0, 182, 5.6, 2.5, (0, 1.9, 2.5), 52), (0.9, 180, 5.5, 2.5, (0, 1.9, 2.5), 52), (1.9, 222, 5.3, 3.3, (0, 1.3, 0.9), 56), (2.9, 296, 5.4, 3.2, (0.15, 1.1, 0), 58),
+              (h + 0.1, 349, far + 0.5, 2.25, (0.60, 1.40, -0.6), 51), ((h + T) / 2, 356, far + 0.2, 2.0, STOP_LOOK, 51), (T, 361, far - 0.1, 1.9, STOP_LOOK, 51)])
+
+
+def stop_scene(shot, seed, light, gate, prop, agents):
+    s, m, b, p = cruise(shot, seed, light, gate, prop, agents)
+    h = s.halt - 0.5
+    p.burst("star", (0, 0.15, 0), h, 20, speed=2.6, life=1.0, size=1.1, pull=0, flat=True)
+    s.chime("C5 E5 G5", h, 0.2)
+    m.looks += [(h - 0.3, 0), (h + 0.2, 32), (h + 1.9, 32), (h + 2.4, 0)]
+    b.looks += [(h - 0.2, 0), (h + 0.3, 26), (h + 1.5, 26), (h + 1.9, 0)]
+    arrive(s)
+    return s, m, b, p, h
 
 
 # ---------------------------------------------------------------- the shots
-FRONT, FACE = ((0.35, 1.55, 4.3), (0, 1.35, -1.0), 48), ((0.15, 1.35, 2.35), (0, 1.00, -0.4), 48)
-REAR = ((0.3, 2.3, -5.0), (0, 1.7, 2.5), 54)
-
-
-def chase(shot):
+def hook(shot):
     T, t2 = shot["seconds"], shot["lines"][1][3]
-    turn = when(shot, "And that's")
-    s, m, b = ride(shot, 3, [("town", turn - 0.25, 0)], (10, 7.0))
-    for side in "LR":
-        m.arm(side, 0.1, 150, 0, hold=turn - 0.3, ease=0.2)
-        m.arm(side, turn + 0.5, 70, 50, hold=1.6, ease=0.2)
-    m.gape += [(0.1, turn - 0.2)]
-    scared(m, turn + 0.2, turn + 2.0)
-    b.looks += [(turn, 0), (turn + 0.3, 150), (t2, 150), (t2 + 0.3, 0)]
-    b.arm("R", t2, 130, 0, hold=1.3)
-    shaky(s, [(0, *REAR), (turn, (0.1, 2.2, -4.6), (0, 1.7, 2.5), 54), (turn + 0.05, *FRONT, 1), (t2, (0.2, 1.5, 3.9), (0, 1.45, -1), 50),
-              (t2 + 0.04, *FACE, 1), (T, (-0.15, 1.35, 2.15), (0, 1.0, -0.4), 48)])
-    return done(s)
-
-
-def agents(shot):
-    T, t2 = shot["seconds"], shot["lines"][1][3]
-    s, m, b = ride(shot, 5, [], (17, 14), speed=6.5)
-    crowd(s, [-4.0])
-    local(s, "money")
-    m.looks += [(0.3, 0), (0.7, 40), (1.6, 40), (2.0, -40), (3.2, -40), (3.6, 0)]
-    b.looks += [(0.3, 0), (0.6, -35), (2.0, 35), (3.4, 0)]
-    b.arm("R", 0.4, 120, 0, hold=1.4)
-    b.arm("L", 2.2, 120, 0, hold=1.2)
-    party = when(shot, "party", 1)
-    for i in range(30):
-        s.put(f"money:coin{i}", move=[(0, AWAY)])
-    confetti(s, party, 21)
-    m.happy.append((party, party + 1.3))
-    b.hop(party, 0.15)
-    for side in "LR":
-        m.arm(side, party, 140, 0, hold=1.2)
-    s.chime("C5 E5 G5 C6", party, 0.3)
-    shaky(s, [(0, (0.9, 2.5, 5.0), (0, 1.2, -1.5), 52), (t2 - 0.1, (-0.9, 2.4, 4.7), (0, 1.2, -1.5), 52), (t2, (0.5, 2.3, 4.4), (0, 1.25, -1.2), 52, 1), (T, (-0.2, 2.1, 3.9), (0, 1.2, -1.0), 52)], 0.015)
-    return done(s)
-
-
-def confetti(s, t, seed, n=40, y=0.0):
-    rnd = random.Random(seed)
-    for i in range(n):
-        x, h, z, late = rnd.uniform(-1.5, 1.5), rnd.uniform(1.2, 2.4), rnd.uniform(-1.3, 1.4), rnd.random() * 0.15
-        s.put(f"money:bit{i}", axis=[0.5, 1, 0.3], turn=[[0, 0], [s.seconds, rnd.uniform(400, 900) * s.seconds]], ease="linear")
-        s.put(f"money:bit{i}", move=[(0, AWAY), (t + late, AWAY), (t + late + 0.001, (0, y + 0.9, 0)), (t + late + 0.30, (x * 0.8, y + 0.9 + h, z * 0.8)), (t + late + 0.9, (x, y + 0.8 + h * 0.75, z)), (t + late + 2.4, (x * 1.2, y - 0.2, z)), (t + late + 2.41, AWAY)], ease="linear")
+    s, m, b, p = cruise(shot, 3, "day", "town", None, speed=2.2, halt=None, gate_at=2.2 * 1 + 1.5)
+    goal = when(shot, "goal", 1)
+    m.arm("R", 0.5, 20, 95, hold=1.3)
+    m.nod(t2 + 0.2)
+    b.looks += [(0.5, 0), (0.9, -25), (t2, -25), (t2 + 0.3, 0)]
+    b.hop(t2)
+    b.arm("R", t2, 130, 0, hold=1.4)
+    b.arm("L", goal - 0.2, 120, 0, hold=1.5)
+    p.fountain("star", (0, 0.9, 0.3), t2, t2 + 0.5, 30, up=3.0, out=1.1)
+    p.swirl("star", (0, 0.5, 0.1), goal - 0.1, T, 11, radius=1.1, height=2.4, size=1.1)
+    s.chime("G4 C5 E5 G5", goal, 0.25)
+    orbit(s, [(0, 14, 4.3, 1.65, (0, 1.42, -0.5), 48), (t2 * 0.9, 4, 3.9, 1.55, (0, 1.38, -0.5), 48), ((t2 + T) / 2, -14, 4.3, 1.85, (0, 1.40, -0.5), 49), (T, -26, 4.9, 2.2, (0, 1.42, -0.5), 50)])
+    return done(s, p)
 
 
 def video(shot):
-    T, t2 = shot["seconds"], shot["lines"][1][3]
-    s, m, b = ride(shot, 7, [("video", 1.5, 0), ("reel", 1.25, -2.0)], (12, 3.9))
-    b.arm("R", 0.2, 130, 0, hold=1.2)
-    gain = when(shot, "gaining", 1)
-    m.looks += [(t2, 0), (t2 + 0.3, 50), (t2 + 1.2, 50), (t2 + 1.5, 0)]
-    m.nod(0.4)
-    scared(m, gain - 0.5, T)
-    for side in "LR":
-        m.arm(side, gain - 0.5, 80, 60, hold=2, ease=0.2)
-    s.sfx("hit", gain, 0.35, pitch=0.6)
-    shaky(s, [(0, *REAR), (1.25, (0.1, 2.2, -4.6), (0, 1.8, 2.5), 54), (1.30, (0.2, 1.7, 4.6), (0, 1.7, -1.5), 52, 1), (t2 + 1.6, (0.35, 1.5, 4.0), (0, 1.5, -1.2), 52),
-              (gain - 0.5, (-0.25, 1.25, 2.7), (0, 1.35, -0.8), 54, 1), (T, (-0.1, 1.2, 2.3), (0, 1.35, -0.8), 54)], 0.025)
-    return done(s)
+    T = shot["seconds"]
+    s, m, b, p, h = stop_scene(shot, 7, "day", "video", "reel", [(1.02, -0.50, 15)])
+    ad, bad = when(shot, "shares", 1), when(shot, "But mass", 1)
+    p.fountain("play", (1.72, 2.1, -1.1), h + 0.2, ad + 0.6, 6, up=2.5, out=0.75, life=1.9)
+    p.swirl("star", (1.72, 0.3, -1.1), h, T, 9, radius=0.95, height=2.8)
+    p.stream("coin", (1.72, 1.9, -0.9), (0.36, 0.50, 0.12), ad, bad, 9, arch=0.9)
+    for k in range(4):
+        s.sfx("coin", ad + 0.9 + 0.5 * k, 0.16)
+    b.arm("R", ad, 120, 0, hold=1.6)
+    m.happy.append((ad + 0.9, ad + 2.3))
+    # a lump of copied junk pops up, and crumbles to dust
+    local(s, "slop")
+    s.put("slop:junk", move=[(0, AWAY)])
+    for d, (y, z) in enumerate([(0.9, 0.0), (2.5, -1.0), (4.2, -1.9)]):
+        s.put(f"slop:roll{d}_", hinge=[0, y, z], axis=[0, 0, 1], turn=[[t, 6 * math.sin(3 * t + d)] for t in np.arange(0, T, 0.2).round(2).tolist()])
+    gone = when(shot, "don't", 1) + 0.25
+    s.put("slop:", size=pop(bad, 0.17, gone=gone), move=[(0, (1.55, 0, 0.35))])
+    p.burst("pix", (1.55, 0.5, 0.4), gone + 0.05, 40, speed=2.4, life=1.3, size=0.8, pull=2.0)
+    s.sfx("hit", gone, 0.25, pitch=0.8)
+    m.looks += [(bad, 0), (bad + 0.3, 30), (gone + 0.6, 30), (gone + 1.0, 0)]
+    return done(s, p)
 
 
 def games(shot):
-    T, t2 = shot["seconds"], shot["lines"][1][3]
-    s, m, b = ride(shot, 9, [("games", 1.1, 0), ("cabinet", 1.85, -2.0)], (7, 7.5))
-    m.nods += [(0.1, 0), (0.3, 32), (1.0, 32), (1.3, 0)]
-    b.nods += [(0.1, 0), (0.3, 25), (1.0, 25), (1.3, 0)]
-    tell, slop = when(shot, "tell", 1), when(shot, "nobody", 1)
-    b.arm("R", tell - 0.2, 130, 0, hold=1.0)
+    T = shot["seconds"]
+    s, m, b, p, h = stop_scene(shot, 9, "sunset", "games", "cabinet", [(0.98, -0.45, 20)])
+    sell, tell = when(shot, "You sell", 1), when(shot, "tell", 1)
+    p.swirl("pix", (1.72, 0.2, -1.1), h, sell, 12, radius=1.0, height=3.0, turns=1.6)
+    p.fountain("pix", (1.72, 2.3, -1.1), h + 0.3, sell, 7, up=2.4, out=0.8)
+    p.stream("coin", (1.72, 1.6, -0.6), (0.36, 0.50, 0.12), sell - 0.2, sell + 1.5, 10, arch=1.0)
+    p.fountain("star", (1.72, 2.3, -1.1), tell, T, 10, up=2.2, out=0.9)
+    for k in range(3):
+        s.sfx("coin", sell + 0.9 + 0.4 * k, 0.16)
+    m.arm("L", h + 0.3, 110, 0, hold=1.2)
+    b.arm("R", tell - 0.1, 130, 0, hold=1.4)
     b.hop(tell)
-    b.looks += [(slop, 0), (slop + 0.15, 20), (slop + 0.35, -20), (slop + 0.55, 20), (slop + 0.75, 0)]
-    m.looks += [(slop, 0), (slop + 0.2, 16), (slop + 0.45, -16), (slop + 0.7, 0)]
-    shaky(s, [(0, *REAR), (1.0, (0.0, 2.0, -4.4), (0, 1.8, 2.5), 54), (1.05, (1.6, 1.6, 3.4), (-0.3, 1.25, -1.2), 52, 1), (t2, (1.2, 1.5, 3.3), (-0.1, 1.2, -1.2), 52),
-              (t2 + 0.04, *FACE, 1), (T, (-0.2, 1.4, 2.5), (0, 1.1, -0.5), 50)], 0.02)
-    return done(s)
+    m.nod(tell + 0.4)
+    return done(s, p)
+
+
+def work(shot):
+    T = shot["seconds"]
+    s, m, b, p, h = stop_scene(shot, 11, "sunset", "work", "desk", [(0.95, -0.45, 20), (1.85, -0.30, 185)])
+    more = when(shot, "34", 1)
+    p.fountain("tick", (1.72, 1.8, -1.0), h + 0.2, more, 5, up=2.2, out=0.8, life=2.0, size=1.2)
+    p.swirl("star", (1.72, 0.3, -1.0), h, T, 8, radius=1.1, height=2.6)
+    p.stream("coin", (1.72, 1.4, -0.9), (0.36, 0.50, 0.12), more - 0.3, T - 1.0, 13, arch=1.0)
+    p.burst("star", (0, 1.0, 0.1), more + 0.9, 24, speed=2.6)
+    for k in range(5):
+        s.sfx("coin", more + 0.8 + 0.35 * k, 0.16)
+    m.happy.append((more + 0.5, T))
+    for side in "LR":
+        m.arm(side, more + 0.3, 125, 0, hold=1.4)
+    b.hop(more + 0.9, 0.12)
+    b.arm("R", more - 0.6, 120, 0, hold=1.2)
+    return done(s, p)
 
 
 def shop(shot):
-    T, t2 = shot["seconds"], shot["lines"][1][3]
-    s, m, b = ride(shot, 11, [("shop", 1.0, 0), ("fridge", 1.35, 2.0)], (9, 9))
-    local(s, "money")
-    for i in range(40):
-        s.put(f"money:bit{i}", move=[(0, AWAY)])
-    lost, win = when(shot, "it lost"), when(shot, "losing", 1)
-    rnd = random.Random(8)
-    for i in range(30):  # money blows away, then lands in the wagon
-        x, h = rnd.uniform(-1.2, 1.2), rnd.uniform(0.9, 2.0)
-        t = lost + 0.03 * i if i < 15 else win + 0.05 * (i - 15)
-        out = [(t, (x * 0.2, 0.9, 0.2)), (t + 0.35, (x, 0.9 + h, -0.6)), (t + 1.0, (x * 2, 1.2 + h, -7))]
-        inn = [(t, (x, 4.0, 1.5)), (t + 0.55, (x * 0.28, 0.42, 0.05)), (T + 1, (x * 0.28, 0.42, 0.05))]
-        path = out if i < 15 else inn
-        s.put(f"money:coin{i}", axis=[1, 0, 0], turn=[[0, 0], [T, 500 * T]], ease="linear")
-        s.put(f"money:coin{i}", move=[(0, AWAY), (t - 0.01, AWAY), *path, *([(t + 1.01, AWAY)] if i < 15 else [])], ease="linear")
+    T = shot["seconds"]
+    s, m, b, p, h = stop_scene(shot, 13, "sunset", "shop", "fridge", [(0.95, -0.45, 20)])
+    lost, fix = when(shot, "it lost", 1), when(shot, "With better", 1)
+    p.swirl("star", (1.72, 0.3, -1.1), h, T, 8, radius=1.05, height=2.8)
+    r = p.rnd
+    for k in range(18):  # coins drift out of the wagon like balloons
+        x, z = r.uniform(0.30, 0.48), r.uniform(0.0, 0.4)
+        p.add("coin", lost + 0.05 * k, 1.8, lambda u, x=x, z=z: (x * (1 + 2 * u), 0.6 + 2.9 * u * u + 0.4 * u, z + 0.3 * math.sin(6 * u)), 1.0, 0.1, 0.35)
+    p.swirl("dust", (1.72, 0.2, -1.1), fix, T, 14, radius=1.2, height=2.6, size=1.8, turns=2)
+    p.stream("coin", (1.72, 1.5, -0.6), (0.36, 0.50, 0.12), fix + 0.9, T - 1.0, 8, arch=1.0)
     for k in range(4):
-        s.sfx("coin", win + 0.35 + 0.17 * k, 0.28)
-    s.sfx("hit", lost, 0.3, pitch=0.7)
-    scared(m, lost, lost + 0.7)
-    for side in "LR":
-        m.arm(side, lost, 60, 110, hold=0.7)
-        m.arm(side, win, 130, 0, hold=1.2)
-    m.happy.append((win + 0.3, T))
-    b.happy.append((win + 0.3, T))
-    b.hop(win + 0.3, 0.14)
-    shaky(s, [(0, *REAR), (0.9, (0.1, 2.2, -4.6), (0, 1.8, 2.5), 54), (0.95, (-1.3, 1.6, 3.9), (0.3, 1.3, -1.2), 50, 1), (t2, (-0.6, 1.5, 3.3), (0, 1.15, -0.8), 50), (T, (0.4, 1.6, 2.9), (0, 1.0, -0.4), 50)], 0.018)
-    return done(s)
+        s.sfx("coin", fix + 1.9 + 0.4 * k, 0.16)
+    s.chime("E4 C4", lost, 0.2)
+    m.nods += [(lost, 0), (lost + 0.3, -14), (lost + 1.2, -14), (lost + 1.6, 0)]
+    b.arm("R", fix, 120, 0, hold=1.6)
+    m.happy.append((fix + 2.0, T))
+    b.nod(fix + 0.6)
+    return done(s, p)
 
 
-def ramp(shot):
-    T, t = shot["seconds"], when(shot, "ramp")
-    up, t_cut = T - 0.42, t - 0.45
-    s, m, b = ride(shot, 13, [("ramp", up, 0), ("pit", up, 0)], lambda t: 6 - 0.9 * t if t < t_cut else 14, fly=lambda t: 0 if t < up - 0.06 else min(1.0, (t - up + 0.06) / 0.33) * 1.05)
-    m.looks += [(0.2, 0), (0.4, 50), (0.9, 50), (1.1, 0)]
-    scared(m, 0.3, T)
-    for side in "LR":
-        m.arm(side, t - 0.2, 80, 60, hold=2, ease=0.2)
-    b.arm("R", t - 0.3, 20, 90, hold=2)
-    shaky(s, [(0, (0.3, 1.4, 3.1), (0, 1.35, -1.0), 54), (t - 0.45, (0.1, 1.3, 2.6), (0, 1.35, -1.0), 54), (t - 0.4, (0.5, 2.3, -3.9), (0, 0.9, 3.5), 52, 1), (T, (0.3, 2.3, -3.3), (0, 1.3, 3.0), 54)], 0.03)
-    return done(s, lean=[(0, 0), (up - 0.1, 0), (up + 0.1, -19), (T, -19)])
+def end(shot):
+    T, t2, t3 = shot["seconds"], shot["lines"][1][3], shot["lines"][2][3]
+    s, m, b, p = cruise(shot, 17, "night", "bank", None, speed=2.0, halt=2.6)
+    idea, check, show = when(shot, "You bring", 1), when(shot, "you check", 1), shot["lines"][2][3] + 0.9
+    m.arm("R", 0.6, 20, 95, hold=1.4)
+    b.looks += [(t2, 0), (t2 + 0.15, 18), (t2 + 0.38, -18), (t2 + 0.6, 0)]
+    b.arm("R", when(shot, "AI does", 1), 120, 0, hold=1.3)
+    b.arm("L", idea, 120, 0, hold=1.3)
+    m.nod(check + 0.2)
+    p.swirl("star", (0, 0.6, -0.42), idea - 0.1, t3, 12, radius=0.85, height=2.2, size=1.1)
+    s.chime("C5 E5 G5", idea, 0.22)
+    s.lamp([0, 1.9, 1.6], [1.0, 0.8, 0.5], 5)
+    for k, (x, y, z, n) in enumerate([(-1.7, 5.2, -8, 34), (1.8, 6.0, -9, 34), (0.1, 6.6, -9, 34), (-1.3, 6.3, -8, 34), (1.4, 5.1, -8, 34), (0, 5.8, -7, 34)]):
+        t = show + 0.55 * k
+        p.add("star", t - 0.55, 0.55, lambda u, x=x, y=y, z=z: (x * 0.7 + x * 0.3 * u, 1.0 + (y - 1.0) * u, z), 1.6, 0.05, 0.1)
+        p.burst("fire", (x, y, z), t, n, speed=3.4, life=1.7, size=1.5, pull=1.5)
+        s.sfx("boom", t, 0.16, pitch=1.6)
+    p.fountain("star", (0, 0.9, 0.1), show, T - 0.6, 14, up=3.2, out=1.1)
+    for a in (m, b):
+        a.happy.append((show + 0.2, T))
+        for side in "LR":
+            a.arm(side, show, 135, 0, hold=1.9)
+    b.hop(show, 0.12)
+    b.hop(show + 0.45, 0.12)
+    s.chime("C5 E5 G5 C6:3", show, 0.28)
+    orbit(s, [(0, 16, 4.6, 1.75, (0, 1.38, -0.5), 48), (t2, 8, 4.1, 1.6, (0, 1.36, -0.5), 48), (idea, -8, 4.0, 1.6, (0, 1.38, -0.5), 48), (t3 + 0.2, -10, 4.2, 1.6, (0, 1.42, -0.5), 48),
+              (show + 1.0, -4, 5.4, 1.5, (0, 2.0, -0.8), 52), (T, 2, 6.2, 1.5, (0, 2.25, -0.8), 53)])
+    return done(s, p)
 
 
-def fly(shot):
-    T, t2 = shot["seconds"], shot["lines"][1][3]
-    s, m, b = ride(shot, 15, [], (9, 20), fly=lambda t: 7.0 + 1.6 * math.sin(math.pi * min(t / T, 1)), speed=6.0)
-    local(s, "money")
-    for i in range(30):
-        s.put(f"money:coin{i}", move=[(0, AWAY)])
-    confetti(s, t2, 31, y=8.0)
-    s.chime("C5 E5 G5 C6:2", t2, 0.35)
-    m.gape.append((0, t2 - 0.9))
-    for side in "LR":
-        m.arm(side, 0.05, 150, 0, hold=t2 - 0.3)
-    b.arm("R", t2, 140, 0, hold=1.4)
-    b.happy.append((t2, t2 + 1.2))
-    c = when(shot, "You check", 1)
-    m.nod(c + 0.1)
-    m.nod(c + 0.5)
-    m.arm("R", c, 20, 95, hold=1.2)
-    y = lambda t: s.fly(t)  # noqa: E731
-    shaky(s, [(0, (2.6, y(0) + 3.0, 4.2), (0, y(0) + 0.3, -1.0), 54), (t2 - 0.05, (1.4, y(t2) + 2.2, 3.7), (0, y(t2) + 0.6, -0.8), 52),
-              (t2, (0.3, y(t2) + 1.0, 2.9), (0, y(t2) + 0.95, -0.4), 48, 1), ((t2 + T) / 2, (0, y((t2 + T) / 2) + 1.2, 2.7), (0, y((t2 + T) / 2) + 0.97, -0.4), 48), (T, (-0.3, y(T) + 1.4, 2.6), (0, y(T) + 0.98, -0.4), 48)], 0.02)
-    return done(s, lean=[(0, -14), (T * 0.5, 0), (T, 9)])
+# ---------------------------------------------------------------- panels
+def extra(shot, W, H):
+    T, n = shot["seconds"], shot["name"]
+    finish.SOURCES = SOURCES
+    if n in PANELS:
+        head, sub, note = PANELS[n]
+        lines = note.split("\n")
+        im = finish.pill((W, H), (W * 0.08, H * 0.045, W * 0.92, H * (0.136 + 0.018 * len(lines))), 26, (14, 12, 36, 205))
+        d = ImageDraw.Draw(im)
+        d.text((W / 2, H * 0.070), head, font=finish.font(round(W * 0.034)), fill=finish.ORANGE, anchor="mm")
+        d.text((W / 2, H * 0.102), sub, font=finish.font(round(W * 0.050), "Bold"), fill=finish.WHITE, anchor="mm")
+        for i, line in enumerate(lines):
+            d.text((W / 2, H * (0.134 + 0.018 * i)), line, font=finish.font(round(W * 0.0265), "Medium"), fill=(214, 216, 236), anchor="mm")
+        return [(3.6, T, im)]
+    return []
 
 
-def bank(shot):
-    T, t2 = shot["seconds"], shot["lines"][1][3]
-    land = 0.55
-    s, m, b = ride(shot, 17, [("bank", 2.05, 0)], (40, 40), fly=lambda t: max(0, 2.6 * (1 - (t / land) ** 2)) if t < land else 0.28 * max(0, math.sin(math.pi * (t - land) / 0.35)) if t < land + 0.35 else 0, stop=2.3)
-    s.put("slop:", move=[(0, AWAY)])
-    local(s, "money")
-    rnd = random.Random(4)
-    confetti(s, 1.9, 41)
-    zero, sell = when(shot, "Maybe zero", 1), when(shot, "Anyone", 1)
-    for i in range(30):
-        x, z, t = rnd.uniform(-1.3, 1.3), rnd.uniform(-1.0, 1.4), t2 + 0.03 * i
-        s.put(f"money:coin{i}", axis=[1, 0.2, 0], turn=[[0, 0], [T, 420 * T]], ease="linear")
-        s.put(f"money:coin{i}", move=[(0, AWAY), (t - 0.01, AWAY), (t, (x, 4.5, z)), (zero + 0.1, (x, 1.3 + 0.05 * i, z)), (zero + 0.6, (x * 2, 4.5, z - 7)), (zero + 0.61, AWAY)], ease="linear")
-    s.sfx("boom", land, 0.4, pitch=1.2)
-    for k in range(3):
-        s.sfx("coin", t2 + 0.1 + 0.15 * k, 0.28)
-    s.sfx("hit", zero + 0.1, 0.3, pitch=0.7)
-    for side in "LR":
-        m.arm(side, 0.05, 150, 0, hold=1.6)
-        m.arm(side, zero, 60, 110, hold=0.8)
-    m.gape += [(0, 0.5), (zero, zero + 0.5)]
-    m.looks += [(sell, 0), (sell + 0.2, 16), (sell + 0.5, -16), (sell + 0.8, 14), (sell + 1.1, 0)]
-    b.hop(land + 0.5, 0.14)
-    b.looks += [(sell, 0), (sell + 0.2, -18), (sell + 0.5, 18), (sell + 0.8, 0)]
-    b.arm("R", sell + 0.2, 110, 20, hold=1.6)
-    fin = T - 2.3
-    m.happy.append((fin, T))
-    b.happy.append((fin, T))
-    m.arm("R", fin, 130, 10, hold=1.8)
-    b.hop(fin)
-    b.hop(fin + 0.35)
-    s.chime("C5 E5 G5 C6:3", fin, 0.35)
-    shaky(s, [(0, (0.4, 2.6, -5.0), (0, 2.0, 2.5), 52), (1.75, (0.2, 2.1, -4.4), (0, 1.9, 2.5), 52), (1.8, (0.8, 1.6, 4.4), (0, 1.5, -1.0), 50, 1), (t2, (0.4, 1.4, 3.4), (0, 1.1, -0.5), 48), (fin, (0.1, 1.35, 2.9), (0, 1.02, -0.4), 48), (T, (0, 1.4, 3.3), (0, 1.15, -0.4), 48)], 0.008)
-    return done(s)
-
-
-for f in (chase, agents, video, games, shop, ramp, fly, bank):
+finish.EXTRA = extra
+for f in (hook, video, games, work, shop, end):
     setattr(base, f.__name__, f)
 
 if __name__ == "__main__":
