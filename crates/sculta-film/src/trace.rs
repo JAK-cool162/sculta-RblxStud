@@ -494,6 +494,19 @@ impl Moment<'_> {
         sum
     }
 
+    /// A stand-in for light bounced around the scene, without tracing it: the sky's average, and a share of each
+    /// lamp that also reaches into its shadows.
+    fn fill(&self, s: &Surface) -> V3 {
+        let mut sum = self.stage.sky.ambient * (0.6 + 0.4 * s.n.y);
+        for lamp in &self.lamps {
+            let to = lamp.at - s.p;
+            let dist = to.len().max(0.5);
+            let side = 0.6 + 0.4 * s.n.dot(to * (1.0 / dist));
+            sum += lamp.lamp.colour * (lamp.power.max(0.0) / (dist * dist) * side * 0.05);
+        }
+        sum
+    }
+
     /// Light arriving at a surface along a bounce ray: the sky, or a simpler shading of what is in the way.
     fn bounce(&self, o: V3, d: V3, blur: f32, dice: &mut Dice) -> V3 {
         let sky = &self.stage.sky;
@@ -555,7 +568,9 @@ impl Moment<'_> {
             if matte.max_part() > 0.002 || dull {
                 let up = (1.0 - r.0 * r.0 - r.1 * r.1).max(0.0).sqrt();
                 let dir = h.0 * r.0 + h.1 * r.1 + s.n * up;
-                if dir.dot(s.face) > 0.0 {
+                if self.stage.shot.simple {
+                    here += (matte + share) * self.fill(&s);
+                } else if dir.dot(s.face) > 0.0 {
                     let soft = if dull { matte + share } else { matte };
                     here += soft * self.bounce(start, dir, 1.0, dice).min(V3::splat(6.0));
                 }
@@ -574,7 +589,9 @@ impl Moment<'_> {
                 }
                 self.bounce(start, dir, blur + a * 0.5, dice).min(V3::splat(12.0))
             };
-            if !dull && share.max_part() > 0.01 && !(s.coat > 0.0 && s.metallic < 0.3) {
+            // simple light keeps real reflections only where they make the look: on metal
+            let mirrors = !self.stage.shot.simple || s.metallic > 0.3;
+            if mirrors && !dull && share.max_part() > 0.01 && !(s.coat > 0.0 && s.metallic < 0.3) {
                 here += share * mirror(s.rough, dice);
             }
             let mut glance = 0.04 + 0.96 * (1.0 - facing).powi(5);

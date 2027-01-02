@@ -580,7 +580,7 @@ def main():
         shot = next(s for s in shots if s["name"] == rest[0])
         return subprocess.run([FILM, write(shot), rest[2], "--at", rest[1], "--size", "360x640"], check=True)
     if what == "render":
-        draft = ["--size", "270x480", "--samples", "4", "--fps", "6"] if "--draft" in rest else ["--size", "504x896", "--samples", "3"] if "--fast" in rest else []
+        draft = ["--size", "270x480", "--samples", "4", "--fps", "6"] if "--draft" in rest else ["--size", "504x896", "--samples", "3", "--simple"] if "--fast" in rest else []
         only = rest[rest.index("--only") + 1].split(",") if "--only" in rest else [s["name"] for s in shots]
         for s in shots:
             if s["name"] in only:

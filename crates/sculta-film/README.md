@@ -39,6 +39,7 @@ The car film (1280x720, 10 samples) takes 2 to 5 seconds a frame on 4 cores. `--
 | `--at SECONDS` | The moment a `.png` shows | 0 |
 | `--smooth DEGREES` | Round off edges flatter than this; 0 keeps the file's normals | 32 for Sculta's own exports, else 0 |
 | `--no-denoise` | Keep the raw samples | |
+| `--simple` | Estimate bounced light instead of tracing it: much faster and flatter. Shadows, glow and reflections in metal stay | off |
 | `--pixel N` | Pixel-art look for 3D models: each N x N block becomes one big pixel (much faster to render) | off |
 | `--shades N` | Shades in each colour channel with `--pixel` | 8 |
 | `--sound FILE` | Play an audio file over the video, repeating if it is shorter | |

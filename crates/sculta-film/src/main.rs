@@ -39,6 +39,8 @@ OPTIONS:
   --at SECONDS        the moment to show in a .png (default 0)
   --smooth DEGREES    round off edges flatter than this; 0 keeps the file's normals
                       (default: 32 for Sculta's flat-shaded exports, 0 for other files)
+  --simple            estimate bounced light instead of tracing it: much faster, flatter;
+                      keeps shadows, glow and reflections in metal
   --no-denoise        keep the raw samples
   --pixel N           pixel-art look for 3D models: every N x N block is one big pixel
   --shades N          shades in each colour channel with --pixel (default 8)
@@ -56,6 +58,7 @@ struct Options {
     at: f32,
     smooth: Option<f32>,
     denoise: bool,
+    simple: bool,
     pixel: Option<usize>,
     shades: Option<u32>,
     sound: Option<PathBuf>,
@@ -92,6 +95,7 @@ fn options(args: &[String]) -> Result<(Vec<PathBuf>, Options), String> {
         at: 0.0,
         smooth: None,
         denoise: true,
+        simple: false,
         pixel: None,
         shades: None,
         sound: None,
@@ -102,6 +106,10 @@ fn options(args: &[String]) -> Result<(Vec<PathBuf>, Options), String> {
     while let Some(a) = it.next() {
         if a == "--no-denoise" {
             o.denoise = false;
+            continue;
+        }
+        if a == "--simple" {
+            o.simple = true;
             continue;
         }
         if a == "--sound-only" {
@@ -154,6 +162,7 @@ fn run(args: &[String]) -> Result<(), String> {
         s.light = o.light.unwrap_or(s.light);
         s.ground = o.ground.unwrap_or(s.ground);
         s.seconds = o.seconds.or(s.seconds);
+        s.simple = o.simple;
         s.pixel = o.pixel.or(s.pixel);
         s.shades = o.shades.unwrap_or(s.shades);
     }

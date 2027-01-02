@@ -35,6 +35,8 @@ pub struct Shot {
     /// Part of each frame the shutter is open (0 = no motion blur).
     pub shutter: f32,
     pub exposure: f32,
+    /// Estimate bounced light instead of tracing it: much faster, flatter.
+    pub simple: bool,
     /// Height of the ground; by default it touches the lowest part at the start.
     pub floor: Option<f32>,
 }
@@ -250,6 +252,7 @@ impl Shot {
             follow: None,
             shutter: 0.5,
             exposure: 1.0,
+            simple: false,
             floor: None,
         }
     }
