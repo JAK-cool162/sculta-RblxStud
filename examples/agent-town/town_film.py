@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "what-is-ai"))
 os.environ.setdefault("WORK", os.path.join(HERE, "work"))
 import film as base  # noqa: E402
 import finish  # noqa: E402
+from town_models import PIECES  # noqa: E402
 from film import Scene, keys, pop, when  # noqa: E402
 
 base.OUT = os.path.join(HERE, "ai-money.mp4")
@@ -46,7 +47,7 @@ finish.TITLE = ("WELCOME TO AGENT TOWN", "HOW CAN AI MAKE\nYOU MONEY?", 0.098)
 finish.CAPTION.update(y=0.735, upper=True, red={"copies", "don't", "lost", "nope", "nobody"}, green={"money", "paid", "earn", "sell", "34%", "rich"})
 finish.KEY = {"ai", "agent", "town", "goal", "steps", "videos", "games", "jobs", "shop", "youtube", "1,000", "subscribers", "steam", "100", "dollars", "tell", "upwork", "more", "real", "tools", "rules", "stopped", "idea", "check", "want", "stop", "one", "two", "three", "four"}
 SOURCES = ["Sources", "YouTube Help: Partner Program and its 2027 update", "Steamworks: Steam Direct fee, Content Survey", "Upwork: Future Workforce Index 2026", "Anthropic: Project Vend, phases 1 and 2"]
-LENGTH, AWAY = 144.0, (0, -60, 0)
+AWAY = (0, -60, 0)
 THINGS = ["town", "video", "games", "shop", "work", "bank", "ramp", "pit", "reel", "cabinet", "fridge", "desk"]
 
 
@@ -132,7 +133,7 @@ def local(s, name):
     s.models.append({"file": os.path.join(HERE, name + ".glb"), "name": name})
 
 
-def cruise(shot, seed, light, gate=None, prop=None, agents=(), speed=4.2, halt=4.0, start=0.0, gate_at=-9.0):
+def cruise(shot, seed, light, gate=None, prop=None, agents=(), speed=4.2, halt=4.0, gate_at=-9.0):
     """Wagon, riders and town. The town eases to a stop at `halt`; `gate` ends up behind the wagon and `prop` beside it."""
     s, T = Scene(shot), shot["seconds"]
     s.light, slow = light, 2.4
@@ -148,9 +149,9 @@ def cruise(shot, seed, light, gate=None, prop=None, agents=(), speed=4.2, halt=4
     grid, total = np.arange(0, T + 0.2, 0.1), gone(T + 1)
     s.gone, s.halt, s.grid = gone, halt, grid
     local(s, "far")
-    for k in range(2):
-        s.models.append({"file": os.path.join(HERE, "town.glb"), "name": f"town{k}"})
-        s.put(f"town{k}:", move=[(t, (0, 0, k * LENGTH - start - gone(t))) for t in grid], ease="linear")
+    for c in range(PIECES):
+        local(s, f"town{c}")
+        s.put(f"town{c}:", move=[(t, (0, 0, -gone(t))) for t in grid], ease="linear")
     local(s, "gates")
     spots = {gate: (1.0 if prop else 0, gate_at), prop: (1.72, -1.15)}
     for g in THINGS:
@@ -289,7 +290,7 @@ def games(shot):
 
 def work(shot):
     T = shot["seconds"]
-    s, m, b, p, h = stop_scene(shot, 11, "sunset", "work", "desk", [(0.95, -0.45, 20), (1.85, -0.30, 185)])
+    s, m, b, p, h = stop_scene(shot, 11, "sunset", "work", "desk", [(0.95, -0.45, 20)])
     more = when(shot, "34", 1)
     p.fountain("tick", (1.72, 1.8, -1.0), h + 0.2, more, 5, up=2.2, out=0.8, life=2.0, size=1.2)
     p.swirl("star", (1.72, 0.3, -1.0), h, T, 8, radius=1.1, height=2.6)

@@ -17,6 +17,7 @@ class Model:
         self.name, self.lines = name, []
 
     def add(self, part, shape, colour, rough=0.6, glow=0, metal=0, smooth=True):
+        part = part.replace("-", "m").replace(".", "p")  # names made from numbers
         tag = f"{part.split('_')[0]}_{len(self.lines)}"
         glow = f", emissive={v(*colour)}, emissive_strength={glow}" if glow else ""
         self.lines.append(f'{part} = {shape}{" | smooth(40)" if smooth else ""} | mat("{tag}", color={v(*colour)}, roughness={rough}, metallic={metal}{glow})')
