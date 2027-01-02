@@ -2,7 +2,7 @@
 """Make what-is-ai.mp4: a short vertical explainer, modelled and ray traced with Sculta.
 
   python3 film.py voices            speak the script into work/ (needs kokoro-onnx, see README)
-  python3 film.py render [--draft] [--only 3,4]   ray trace the shots into work/
+  python3 film.py render [--draft | --fast] [--only net,token]   ray trace the shots into work/
   python3 film.py still SHOT SECONDS [out.png]    one quick picture, to check a pose
   python3 film.py finish            captions, panels, sound mix -> what-is-ai.mp4
 """
@@ -580,7 +580,7 @@ def main():
         shot = next(s for s in shots if s["name"] == rest[0])
         return subprocess.run([FILM, write(shot), rest[2], "--at", rest[1], "--size", "360x640"], check=True)
     if what == "render":
-        draft = ["--size", "270x480", "--samples", "4", "--fps", "6"] if "--draft" in rest else []
+        draft = ["--size", "270x480", "--samples", "4", "--fps", "6"] if "--draft" in rest else ["--size", "504x896", "--samples", "3"] if "--fast" in rest else []
         only = rest[rest.index("--only") + 1].split(",") if "--only" in rest else [s["name"] for s in shots]
         for s in shots:
             if s["name"] in only:
