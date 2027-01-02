@@ -1,0 +1,7 @@
+# Written by models.py
+box = box(1.0000,0.6200,0.7200) | bevel(all, 0.11, segs=4) | move(0.0000,0.0000,0.0000) | smooth(40) | mat("box_0", color=(0.9000,0.9200,0.9700), roughness=0.25, metallic=0)
+box_face = box(0.7400,0.0600,0.4600) | bevel(all, 0.025, segs=4) | move(0.0000,-0.3000,0.0000) | smooth(40) | mat("box_1", color=(0.0300,0.0500,0.1100), roughness=0.12, metallic=0)
+box_ai = text3d("AI", height=0.3, depth=0.02) | rot(90,0,0) | align(x, center, 0.0000) | align(y, max, -0.3280) | align(z, center, 0.0000) | mat("box_2", color=(0.3500,0.9500,1.0000), roughness=0.6, metallic=0, emissive=(0.3500,0.9500,1.0000), emissive_strength=2.2)
+box_funnel = pipe(0.25, 0.20, 0.16) | move(0,0,0.42) | smooth(40) | mat("box_3", color=(0.1200,0.7200,0.7000), roughness=0.35, metallic=0)
+box_sideL = pipe(0.16, 0.12, 0.16) | rot(0,90,0) | move(-0.5400,0.0000,-0.1400) | smooth(40) | mat("box_4", color=(0.1200,0.7200,0.7000), roughness=0.35, metallic=0)
+box_sideR = pipe(0.16, 0.12, 0.16) | rot(0,90,0) | move(0.5400,0.0000,-0.1400) | smooth(40) | mat("box_5", color=(0.1200,0.7200,0.7000), roughness=0.35, metallic=0)
