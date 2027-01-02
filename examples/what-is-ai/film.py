@@ -39,6 +39,7 @@ SCRIPT = [
     ("end", "mia", "So modern AI learns patterns, makes predictions, and I check the important stuff.", "So modern A I learns patterns, makes predictions, and I check the important stuff."),
     ("end", "bit", "Exactly. Now you know what AI is!", "Exactly. Now you know what A I is!"),
 ]
+VOICE = {"mia": ("af_bella", 1.06), "bit": ("am_puck", 1.04)}  # Kokoro voice and speed
 LEAD = {"learn": 0.5, "year": 0.25, "define": 0.35, "net": 0.35, "token": 0.35}
 TAIL = {"end": 2.8, "define": 0.6, "year": 0.5, "learn": 1.9, "net": 0.7, "token": 1.3, "wrong": 0.8}
 PANEL = {"define": ("WHAT IT IS", "A goal in, a prediction out"), "year": ("WHERE THE NAME CAME FROM", "Coined 1955, workshop 1956"), "learn": ("MACHINE LEARNING", "Patterns from examples"),
@@ -52,7 +53,7 @@ def voices():
     k = Kokoro(os.environ["KOKORO_MODEL"], os.environ["KOKORO_VOICES"])
     os.makedirs(WORK, exist_ok=True)
     for i, (_, who, text, said) in enumerate(SCRIPT):
-        a, rate = k.create(said or text, voice="af_bella" if who == "mia" else "am_puck", speed=1.06 if who == "mia" else 1.04)
+        a, rate = k.create(said or text, voice=VOICE[who][0], speed=VOICE[who][1])
         loud = np.flatnonzero(np.abs(a) > 0.01)
         a = a[max(loud[0] - 400, 0):loud[-1] + 1600]
         if who == "bit":  # a touch higher, with a faint metallic double
@@ -132,6 +133,7 @@ class Actor:
         self.arms = {"L": [(0, 0)], "R": [(0, 0)]}
         self.lift = {"L": [(0, 0)], "R": [(0, 0)]}
         self.hops, self.happy, self.brow = [], [], 0
+        self.gape = []  # times with the mouth wide open, without speaking
         scene.models.append({"file": f"{name}.glb", "name": name})
 
     def arm(self, side, t, out=0, fwd=0, hold=1.0, ease=0.28):
@@ -161,6 +163,8 @@ class Actor:
                     w = a[int((t - at) * RATE):int((t - at + 0.05) * RATE)]
                     loud = float(np.sqrt((w ** 2).mean())) if len(w) else 0
             x = min(1.25, 0.35 + loud * 5) if loud > 0.022 else 0
+            if any(a <= t < b for a, b in self.gape):
+                x = 1.45
             open_.append((t, round(x, 3)))
             shut.append((t, 0 if x else 1))
         self.track("head_talk", hinge=i["mouth"], size=keys(open_), ease="linear")
@@ -202,7 +206,7 @@ class Scene:
     def __init__(self, shot):
         self.shot, self.seconds = shot, shot["seconds"]
         self.models, self.tracks, self.actors, self.camera, self.lamps, self.sounds = [], [], [], [], [], []
-        self.exposure = 1.0
+        self.exposure, self.light = 1.0, "night"
 
     def actor(self, *a, **k):
         self.actors.append(Actor(self, *a, **k))
@@ -233,7 +237,7 @@ class Scene:
             a.finish()
         for i, *_, at, _, _ in self.shot["lines"]:
             self.sounds.append({"file": os.path.join(WORK, f"line{i:02}.wav"), "at": round(at, 3), "volume": 1.0})
-        return {"models": [{**m, "file": os.path.join(HERE, m["file"])} for m in self.models], "seconds": self.seconds, "light": "night", "ground": "none",
+        return {"models": [{**m, "file": os.path.join(HERE, m["file"])} for m in self.models], "seconds": self.seconds, "light": self.light, "ground": "none",
                 "tracks": self.tracks, "camera": self.camera, "lamps": self.lamps, "sounds": self.sounds, "exposure": self.exposure, "shutter": 0.35}
 
 

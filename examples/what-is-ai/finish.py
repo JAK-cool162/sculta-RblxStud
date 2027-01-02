@@ -13,6 +13,7 @@ ORANGE, WHITE = (255, 190, 60), (255, 255, 255)
 KEY = {"ai", "magic", "brain", "goal", "predictions", "recommendations", "decisions", "1955", "dartmouth", "patterns", "examples", "mistakes", "better",
        "neural", "network", "layers", "connections", "training", "errors", "predict", "next", "text", "right", "confident", "wrong", "hallucination", "check"}
 TITLE = ("A ONE-MINUTE GUIDE", "WHAT IS AI?", 0.125)  # small line, big line, size of the big line
+CAPTION = dict(y=0.655, upper=False, red=set(), green=set())  # height on screen, capitals, words in other colours
 EXTRA = None  # another film's own overlays: (shot, W, H) -> [(from, to, picture)]
 SOURCES = ["Sources", "NIST glossary: artificial intelligence", "Dartmouth / Stanford: 1955 proposal, 1956 workshop", "MIT News: Explained: Neural networks", "OpenAI: Why language models hallucinate"]
 
@@ -39,19 +40,23 @@ def pill(size, box, radius, colour):
 
 
 def caption(words, W, H):
-    f = font(round(W * 0.078))
+    if CAPTION["upper"]:
+        words = [w.upper() for w in words]
+    f = font(round(W * 0.078), "Black" if CAPTION["upper"] else "ExtraBold")
     d = ImageDraw.Draw(Image.new("L", (1, 1)))
     gap, widths = d.textlength(" ", f), [d.textlength(w, f) for w in words]
     total = sum(widths) + gap * (len(words) - 1)
     if total > W * 0.92:
-        f = font(round(W * 0.078 * W * 0.92 / total))
+        f = font(round(W * 0.078 * W * 0.92 / total), "Black" if CAPTION["upper"] else "ExtraBold")
         gap, widths = d.textlength(" ", f), [d.textlength(w, f) for w in words]
         total = sum(widths) + gap * (len(words) - 1)
     shade, im = Image.new("RGBA", (W, H)), Image.new("RGBA", (W, H))
-    x, y = (W - total) / 2, H * 0.655
+    x, y = (W - total) / 2, H * CAPTION["y"]
     for w, n in zip(words, widths):
+        bare = w.strip(".,?!:'").lower()
+        ink = (255, 84, 74) if bare in CAPTION["red"] else (92, 240, 140) if bare in CAPTION["green"] else ORANGE if bare in KEY else WHITE
         ImageDraw.Draw(shade).text((x, y + 4), w, font=f, fill=(0, 0, 0, 230), stroke_width=10, stroke_fill=(0, 0, 0, 230))
-        ImageDraw.Draw(im).text((x, y), w, font=f, fill=ORANGE if w.strip(".,?!:'").lower() in KEY else WHITE, stroke_width=4, stroke_fill=(18, 14, 40))
+        ImageDraw.Draw(im).text((x, y), w, font=f, fill=ink, stroke_width=7 if CAPTION["upper"] else 4, stroke_fill=(18, 14, 40))
         x += n + gap
     shade = shade.filter(ImageFilter.GaussianBlur(9))
     shade.alpha_composite(im)
