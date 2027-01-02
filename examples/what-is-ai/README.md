@@ -13,7 +13,7 @@ cargo build --release -p sculta-cli -p sculta-film
 pip install numpy pillow soundfile kokoro-onnx
 python3 models.py
 KOKORO_MODEL=kokoro-v1.0.onnx KOKORO_VOICES=voices-v1.0.bin python3 film.py voices
-python3 film.py render --draft      # leave out --draft for full quality: slow
+python3 film.py render --draft      # quick and grainy; --fast is how the video here was mostly made; neither = full quality, slow
 python3 film.py finish
 ```
 

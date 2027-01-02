@@ -97,7 +97,7 @@ def overlays(shot, panels, W, H):
         out.append((0.15, T, panel(*panels[shot["name"]], W, H)))
     if shot["name"] == "token":
         im = Image.new("RGBA", (W, H))
-        ImageDraw.Draw(im).text((W / 2, H * 0.615), "made-up example scores", font=font(round(W * 0.030), "Medium"), fill=(255, 255, 255, 190), anchor="mm")
+        ImageDraw.Draw(im).text((W * 0.72, H * 0.612), "made-up example scores", font=font(round(W * 0.030), "Medium"), fill=(255, 255, 255, 235), anchor="mm")
         out.append((2.2, T, im))
     if shot["name"] == "end":
         out.append((T - 3.9, T, sources(W, H)))
